@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12203A">
+<title>SOWEARS F-10 Stock Scanner</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FA;--card:#fff;--ink:#14233B;--mut:#6C7A90;--line:#E5EAF2;--acc:#0F9FA8;--acc2:#0A7E86;--bad:#E5533A;--good:#1F9D62;--amb:#C98A0B;--vio:#7A4FD1;--side:#0C3558;--side2:#082742;--shadow:0 1px 2px rgba(16,40,70,.05),0 4px 14px rgba(16,40,70,.04)}
+@media(prefers-color-scheme:dark){:root{--bg:#0A1626;--card:#10233A;--ink:#E6EEF8;--mut:#8EA2BD;--line:#1D3351;--acc:#2CC4CD;--acc2:#1AA3AC;--bad:#F27A63;--good:#4CC58C;--amb:#F0B83F;--vio:#A98BFF;--side:#0A2540;--side2:#061A2E;--shadow:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+.shell{min-height:100vh}
+.side{display:none}
+.mbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:linear-gradient(180deg,var(--side),var(--side2));color:#F3F7FB}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:34px;height:34px;border-radius:10px;background:var(--acc);display:grid;place-items:center;font-weight:800;color:#fff;font-size:18px}
+.brand b{display:block;font-size:16px;font-weight:800;letter-spacing:.2px;line-height:1.15}.brand small{display:block;opacity:.7;font-size:11.5px;font-weight:600}
+.asof{font-size:11.5px;text-align:right;opacity:.9;line-height:1.3}
+.top{display:none}
+main{padding:12px;max-width:1280px;margin:auto}
+.cols{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "r" "x"}
+.as{grid-area:s}.ar{grid-area:r;min-width:0}.ax{grid-area:x;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+#q{width:100%;font:inherit;font-size:20px;font-weight:700;letter-spacing:.4px;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+#q:focus{outline:none;border-color:var(--acc)}
+.btns{display:flex;gap:8px;margin-top:10px}
+.b{flex:1;min-height:48px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:15px;color:#fff;background:var(--acc);cursor:pointer}
+.b:hover{filter:brightness(1.06)}.b.dk{background:#12335B}.b.gr{background:#8794A8;flex:.55}.b:active{transform:scale(.98)}.b:disabled{opacity:.6}
+.opt{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--mut);font-size:13px}.opt label{display:inline-flex;gap:6px;align-items:center}
+#lkv{display:none;width:100%;max-height:230px;object-fit:cover;border-radius:12px;background:#000;margin-top:10px}#lkv.on{display:block}
+#msg{color:var(--bad);font-size:13px;margin:8px 0 0}
+.hist{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;margin-top:8px}
+.hist button{flex:none;border:0;border-radius:99px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;color:#fff;background:var(--acc)}.hist button.x{background:var(--bad)}
+.note{color:var(--mut);font-size:13px;margin:0}
+h3{margin:0 0 10px;font-size:15px}
+.hero{display:flex;gap:14px;align-items:stretch}
+.pic{flex:none;width:112px;min-height:150px;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;cursor:zoom-in;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.pic.no{cursor:default;color:var(--mut);font-size:11px;padding:6px;flex-direction:column;gap:4px}.pic.no big{font-size:30px}
+.hinfo{min-width:0;flex:1}
+.hinfo .bc{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:700;background:#1F9D6222;color:var(--good);padding:3px 10px;border-radius:99px}
+.hinfo h2{margin:8px 0 4px;font-size:21px;line-height:1.2;overflow-wrap:anywhere}.hinfo div{color:var(--mut);font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 64px;box-shadow:var(--shadow);min-height:78px}
+.st::before{content:'';position:absolute;left:12px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--c,var(--acc))}
+.st::after{content:'';position:absolute;left:23px;top:25px;width:18px;height:18px;border-radius:50%;border:3px solid #fff}
+.st b{display:block;font-size:26px;line-height:1.1;color:var(--ink)}.st span{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}.st em{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--acc)) 16%,transparent);color:var(--c,var(--ink))}
+.st.g{--c:var(--good)}.st.r{--c:var(--bad)}.st.a{--c:var(--amb)}.st.p{--c:var(--acc)}.st.wide{grid-column:1/-1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.sz{position:relative;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--c);border-radius:14px;padding:10px 12px;min-height:76px;cursor:pointer}
+.sz small{display:block;color:var(--mut);font-size:12px;font-weight:700}.sz b{display:block;font-size:28px;line-height:1.1;color:var(--c)}
+.sz.on{background:var(--c);color:#fff}.sz.on b,.sz.on small{color:#fff}.sz i{position:absolute;top:5px;right:8px;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.5px}
+.legend{margin:10px 0 0;color:var(--mut);font-size:12px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:800;padding:2px 0}
+.wrap{overflow-x:auto;margin-top:8px}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.n{text-align:right}
+.err{border-left:6px solid var(--bad)}.err b{font-size:18px}
+.mt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px;cursor:pointer}
+.mt>div{flex:1;min-width:0}.mt span{font-size:13px;color:var(--mut)}.mt strong{display:block;font-size:15px}
+.th{flex:none;width:46px;height:60px;border-radius:8px;object-fit:cover;background:var(--bg);display:grid;place-items:center;font-size:20px}
+.pill{flex:none;min-width:38px;text-align:center;font-weight:800;border-radius:99px;padding:3px 10px;font-size:14px;color:#fff;background:var(--c)}
+.pill.g{--c:var(--good)}.pill.a{--c:var(--amb)}.pill.r{--c:var(--bad)}
+#lock{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px}
+#lock .card{width:min(360px,100%)}#lock input{width:100%;font:inherit;font-size:18px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:8px 0}
+#zoom{position:fixed;inset:0;z-index:30;background:#000c;display:none;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}#zoom img{max-width:100%;max-height:100%;border-radius:12px;background:#fff}
+@media(min-width:980px){
+ .shell{display:grid;grid-template-columns:236px minmax(0,1fr)}
+ .side{display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;padding:20px 14px;background:linear-gradient(180deg,var(--side),var(--side2));color:#EAF2FA}
+ .side .nv{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:10px;font-weight:600;background:var(--acc);color:#fff}
+ .sidefoot{margin-top:auto;font-size:12.5px;line-height:1.6;opacity:.85;border-top:1px solid #ffffff22;padding-top:12px}
+ .mbar{display:none}
+ .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:22px 24px 4px;max-width:1280px;margin:auto}
+ .top .ttl{font-size:26px;font-weight:800}.top .tsub{color:var(--mut);font-size:14px}
+ .top .asof{color:var(--mut);opacity:1}
+ main{padding:14px 24px 40px}
+ .cols{grid-template-columns:400px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"s r" "x r";align-items:start}
+ .pic{width:160px;min-height:210px}.hinfo h2{font-size:26px}
+ #q{font-size:22px}
+}
+</style></head><body>
+<div class="shell">
+<aside class="side"><div class="brand"><span class="logo">S</span><div><b>SOWEARS F-10</b><small>Stock Scanner</small></div></div><div class="nv">📷&nbsp; Scan / Lookup</div><div class="sidefoot" id="sfoot"></div></aside>
+<div class="content">
+<div class="mbar"><div class="brand"><span class="logo">S</span><div><b>SOWEARS F-10</b><small>Stock Scanner</small></div></div><div class="asof"></div></div>
+<div class="top"><div><div class="ttl">Scan / Lookup</div><div class="tsub">Check stock, store price and online price</div></div><div class="asof"></div></div>
+<main id="app"></main></div></div>
+<div id="zoom" onclick="this.style.display='none'"><img id="zimg" alt=""></div>
+<div id="lock"><div class="card"><h3>Enter access code</h3><input id="lc" type="password" autocomplete="off" placeholder="Access code"><p id="le" class="note" style="color:var(--bad)"></p><button class="b" id="lok" style="width:100%">Open</button></div></div>
+<script>/*LKDATA*/</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f0=n=>Math.round(n||0).toLocaleString('en-US');
+const nbc=x=>String(x==null?'':x).trim().replace(/^['"`]+|['"`]+$/g,'').replace(/\s+/g,'').replace(/\.0+$/,'').toUpperCase();
+const nz=x=>/^\d+$/.test(x)?x.replace(/^0+(?=\d)/,''):x;
+const lkn=x=>nz(nbc(x));
+const SZO=['XS','S','M','L','XL','XXL'];
+const szK=s=>{const i=SZO.indexOf(s);return i>=0?i:(/^\d+$/.test(s)?10+Number(s)/1000:20)};
+const szS=(a,b)=>szK(a)-szK(b)||(a<b?-1:1);
+const tag=n=>n<=0?['r','Out of stock']:n<=2?['a','Low stock']:['g','In stock'];
+const tc=n=>n<=0?'var(--bad)':n<=2?'var(--amb)':'var(--good)';
+
+let OH=[],BY=new Map(),ASOF='',GEN='',NAME='',LKQ='',LKH=[],LKB=true;
+// ---- online store prices (sowears.net) ----
+const LSO='sw_f10_online',nrm=s=>String(s||'').toLowerCase().replace(/\bv\d\b/g,' ').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+let ONL=null,ONI=new Map();
+const imgU=(u,w)=>u+(u.indexOf('?')<0?'?':'&')+'width='+w;
+window.lkpZoom=u=>{const z=$('#zoom'),i=$('#zimg');if(!z||!i)return;i.src=imgU(u,1100);z.style.display='flex'};
+function setOnline(o){ONL=o;ONI=new Map();(o.items||[]).forEach(a=>{const k=nrm(a[0]);if(k&&!ONI.has(k))ONI.set(k,a)})}
+async function fetchOnline(cb){const out=[];for(let pg=1;pg<=15;pg++){const r=await fetch('https://sowears.net/products.json?limit=250&page='+pg);if(!r.ok)throw new Error('The website answered with error '+r.status);const j=await r.json(),ps=j.products||[];if(!ps.length)break;
+  ps.forEach(p=>{if(!p.title)return;const vs=p.variants||[],av=vs.filter(v=>v.available),use=av.length?av:vs;let best=null;use.forEach(v=>{if(!best||+v.price<+best.price)best=v});const pr=best?+best.price:0,pm=use.reduce((m,v)=>Math.max(m,+v.price||0),0),cp=best&&+best.compare_at_price>pr?+best.compare_at_price:0,multi=vs.length>1||(vs[0]&&vs[0].title&&vs[0].title!=='Default Title');
+   out.push([p.title,Math.round(pr),Math.round(pm),Math.round(cp),multi?vs.map(v=>String(v.option1||v.title).replace(/[:,]/g,'')+':'+(v.available?1:0)).join(','):'',p.handle||'',((p.images&&p.images[0]&&p.images[0].src)||'').split('?')[0]])});
+  if(cb)cb(out.length);if(ps.length<250)break}
+ if(!out.length)throw new Error('No products came back from the website');return out}
+window.lkpSync=async()=>{const m=$('#omsg'),b=$('#osync');if(b)b.disabled=true;if(m){m.style.color='var(--mut)';m.textContent='Reading prices from sowears.net… this can take a minute on mobile data'}
+ try{const items=await fetchOnline(n=>{if(m)m.textContent='Reading prices… '+n+' products'});const o={asof:new Date().toISOString().slice(0,10),items};setOnline(o);try{localStorage.setItem(LSO,JSON.stringify(o))}catch(e){}render()}
+ catch(e){if(b)b.disabled=false;if(m){m.style.color='var(--bad)';m.textContent='Could not read the website: '+(e&&e.message==='Failed to fetch'?'no internet, or the website blocked the request. Connect to Wi-Fi and try again.':(e&&e.message||e))}}};
+const onlineCard=()=>'<div class="card"><h3>Online store prices</h3><p class="note" style="margin-bottom:10px">'+(ONL?esc(f0(ONL.items.length))+(ONL.items.length===1?' product':' products')+' from sowears.net, read on <b>'+esc(ONL.asof)+'</b>.':'Not loaded yet.')+' Prices change, so update now and then.</p><button class="b dk" id="osync" style="width:100%" onclick="lkpSync()">'+(ONL?'Update online prices':'Load online prices')+'</button><p id="omsg" class="note" style="margin-top:8px"></p></div>';
+function onTile(on,r0){
+ if(!ONL)return '';
+ if(!on)return '<div class="st wide" style="--c:var(--mut)"><b style="font-size:19px;color:var(--mut)">Not found on the website</b><span>No online product has this item name (website read '+esc(ONL.asof)+')</span></div>';
+ const p=on[1],pm=on[2],cp=on[3],szs=on[4]?on[4].split(',').map(x=>x.split(':')):[],av=szs.filter(x=>x[1]==='1').map(x=>x[0]),diff=r0.pr&&Math.abs(p-r0.pr)>0.5;
+ return '<div class="st wide" style="--c:#7A4FD1"><b>Rs '+f0(p)+(pm>p?' – '+f0(pm):'')+'</b><span>'+(cp?'<s>Rs '+f0(cp)+'</s> now on sale online':'Online store price')+'</span>'
+ +(szs.length?'<em>'+(av.length?'Online sizes: '+esc(av.join(' ')):'Sold out online')+'</em>':'')
+ +(diff?'<span style="color:var(--amb);font-weight:700;margin-top:6px">Store price Rs '+f0(r0.pr)+' · online Rs '+f0(p)+'</span>':'')
+ +(on[5]?'<a href="https://sowears.net/products/'+encodeURIComponent(on[5])+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;color:var(--acc);font-weight:700">Open on website ›</a>':'')+'</div>'}
+const CAM={run:false},DESK=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+function load(D){
+ OH=(D.rows||[]).map(a=>({bc:String(a[0]),des:String(a[1]||''),nm:String(a[2]||''),col:String(a[3]||''),sz:String(a[4]||''),cat:String(a[5]||''),dep:String(a[6]||''),bal:+a[7]||0,hold:+a[8]||0,pr:+a[9]||0}));
+ BY=new Map();
+ OH.forEach(r=>{r.k=lkn(r.bc);r.h=(r.bc+' '+r.des+' '+r.nm+' '+r.col+' '+r.sz+' '+r.cat).toLowerCase();r.w=new Set(r.h.split(/[^a-z0-9]+/));let a=BY.get(r.k);if(!a)BY.set(r.k,a=[]);a.push(r)});
+ ASOF=D.asof||'';GEN=D.gen||'';NAME=D.name||'';if(D.on&&D.on.items)setOnline(D.on);
+}
+function lkText(q){const t=q.trim().toLowerCase().split(/\s+/).filter(Boolean);if(!t.length)return[];return OH.filter(r=>t.every(x=>x.length<=2?r.w.has(x):r.h.includes(x)))}
+
+function beep(ok){if(!LKB)return;try{const c=beep.c=beep.c||new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=ok?1000:220;o.type=ok?'sine':'square';g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+(ok?.09:.25))}catch(e){}try{if(navigator.vibrate)navigator.vibrate(ok?40:[80,60,80])}catch(e){}}
+
+function lkRes(){
+ const raw=LKQ.trim();
+ if(!raw)return '<div class="card"><p class="note">Scan a barcode with the camera, or type it and press <b>Check stock</b>. You can also type part of an item name, colour or size. Leading zeros are removed automatically.</p></div>';
+ const k=lkn(raw),rows=BY.get(k)||[];
+ const zn=raw!==k&&/^\d+$/.test(raw)?'<p class="note" style="margin:0 0 8px">Entered <b>'+esc(raw)+'</b> → searching <b>'+esc(k)+'</b> (zeros removed).</p>':'';
+ if(!rows.length){
+  const tm=/^\d+$/.test(raw)?[]:lkText(raw);
+  const list=tm.length?'<h3 style="margin:14px 0 0">Items matching “'+esc(raw)+'” ('+tm.length+')</h3>'+tm.slice(0,20).map(r=>{const t=tag(r.bal);const oi=ONL?ONI.get(nrm(r.nm)):null,th=oi&&oi[6]?'<img class="th" src="'+esc(imgU(oi[6],160))+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=th>👗</span>\'">':'<span class="th">👗</span>';return '<button class="mt" onclick="lkpGo(\''+esc(r.bc).replace(/'/g,'')+'\')">'+th+'<div><strong>'+esc(r.nm||r.des)+'</strong><span>'+esc([r.sz,r.col,r.bc].filter(Boolean).join(' · '))+'</span></div><i class="pill '+t[0]+'" style="font-style:normal">'+f0(r.bal)+'</i></button>'}).join('')+(tm.length>20?'<p class="note" style="margin-top:8px">Showing 20. Type more words to narrow down.</p>':''):'';
+  return zn+'<div class="card err"><b>'+(tm.length?'Not a barcode: showing name matches':'Barcode '+esc(k)+' not found')+'</b>'+(tm.length?'':'<p class="note" style="margin-top:6px">Check the number and try again. If it keeps failing, tell your manager.</p>')+'</div>'+list;
+ }
+ const r0=rows[0],on=ONL?ONI.get(nrm(r0.nm)):null,grp=OH.filter(r=>r.des===r0.des&&r.nm===r0.nm),tot=grp.reduce((a,r)=>a+r.bal,0),bal=rows.reduce((a,r)=>a+r.bal,0),hold=rows.reduce((a,r)=>a+r.hold,0),t=tag(bal),tt=tag(tot),
+  cols=new Set(grp.map(r=>r.col)).size>1;
+ const tiles=grp.slice().sort((a,b)=>szS(a.sz,b.sz)||String(a.col).localeCompare(String(b.col))).map(r=>{const on=r.k===k;return '<button class="sz'+(on?' on':'')+'" style="--c:'+tc(r.bal)+'" onclick="lkpGo(\''+esc(r.bc).replace(/'/g,'')+'\')">'+(on?'<i>ACTIVE</i>':'')+'<small>'+esc(r.sz||'-')+(cols?' · '+esc(r.col):'')+'</small><b>'+f0(r.bal)+'</b><small>on hand</small></button>'}).join('');
+ const img=on&&on[6]?on[6]:'',pic=img?'<div class="pic" title="Tap to enlarge" onclick="lkpZoom(\''+esc(img)+'\')"><img src="'+esc(imgU(img,520))+'" alt="" loading="lazy" onerror="this.parentNode.className=\'pic no\';this.parentNode.innerHTML=\'<big>👗</big>Picture could not load\'"></div>':'<div class="pic no"><big>👗</big>'+(ONL?'No picture on the website':'Load online prices to see pictures')+'</div>';
+ return zn+'<div class="card hero">'+pic+'<div class="hinfo"><span class="bc">'+esc(r0.bc)+'</span><h2>'+esc(r0.nm||'(no item name)')+'</h2><div>Size: '+esc(r0.sz||'-')+' · Colour: '+esc(r0.col||'-')+'</div><div style="margin-top:2px">Design '+esc(r0.des||'-')+(r0.cat?' · '+esc(r0.cat):'')+'</div></div></div>'
+ +'<div class="stats"><div class="st '+t[0]+'"><b>'+f0(bal)+'</b><span>This barcode on hand</span><em>'+t[1]+(rows.length>1?' · '+rows.length+' rows':'')+'</em></div>'
+ +'<div class="st '+tt[0]+'"><b>'+f0(tot)+'</b><span>All sizes together</span><em>'+grp.length+' barcodes</em></div>'
+ +'<div class="st p wide"><b>Rs '+f0(r0.pr)+'</b><span>Store price</span>'+(hold?'<em>On hold: '+f0(hold)+'</em>':'')+'</div>'+onTile(on,r0)+'</div>'
+ +'<div class="card" style="margin-top:12px"><h3>Size-wise on hand · '+grp.length+' variant'+(grp.length>1?'s':'')+'</h3><div class="tiles">'+tiles+'</div><p class="legend">Tap a size to open its barcode. <span style="color:var(--good)">●</span> 3 or more <span style="color:var(--amb)">●</span> 1 to 2 <span style="color:var(--bad)">●</span> none</p></div>'
+ +'<details class="card"><summary>View all '+grp.length+' barcodes</summary><div class="wrap"><table><tr><th>Barcode</th><th>Size</th><th>Colour</th><th class="n">On hand</th><th class="n">Hold</th><th class="n">Price</th></tr>'+grp.map(r=>'<tr><td>'+esc(r.bc)+'</td><td>'+esc(r.sz)+'</td><td>'+esc(r.col)+'</td><td class="n" style="font-weight:800;color:'+tc(r.bal)+'">'+f0(r.bal)+'</td><td class="n">'+(r.hold?f0(r.hold):'—')+'</td><td class="n">'+f0(r.pr)+'</td></tr>').join('')+'</table></div></details>';
+}
+function lkHist(){return LKH.length?LKH.map(h=>'<button class="'+(h.ok?'':'x')+'" onclick="lkpGo(\''+h.k+'\')">'+esc(h.k)+(h.nm?' · '+esc(h.nm.slice(0,18)):'')+'</button>').join(''):'<span class="note">Nothing scanned yet.</span>'}
+function lkRefresh(){const r=$('#res'),h=$('#hist');if(r)r.innerHTML=lkRes();if(h)h.innerHTML=lkHist()}
+window.lkpGo=(raw,scan)=>{raw=String(raw==null?'':raw).trim();if(!raw)return;LKQ=/^\d+$/.test(raw)?lkn(raw):raw;const i=$('#q');if(i){i.value=LKQ;if(DESK){i.focus();i.select()}else if(!scan)i.blur()}
+ const k=lkn(raw),rows=BY.get(k)||[],ok=rows.length>0;
+ if(/^[\dA-Za-z-]+$/.test(raw)){LKH=LKH.filter(h=>h.k!==k);LKH.unshift({k,ok,nm:ok?rows[0].nm:''});LKH=LKH.slice(0,12)}
+ beep(ok||!/^\d+$/.test(raw));lkRefresh();const r=$('#res');if(r&&scan)r.scrollIntoView({block:'nearest'})};
+window.lkpClear=()=>{LKQ='';const i=$('#q');if(i){i.value='';i.focus()}lkRefresh()};
+function camUI(){const b=$('#cam'),v=$('#lkv');if(b)b.textContent=CAM.run?'■ Stop camera':'📷 Scan with camera';if(v)v.classList.toggle('on',!!CAM.run)}
+function camStop(){CAM.run=false;try{clearTimeout(CAM.t)}catch(e){}try{CAM.rd&&CAM.rd.reset()}catch(e){}CAM.rd=null;try{CAM.s&&CAM.s.getTracks().forEach(t=>t.stop())}catch(e){}CAM.s=null;const v=$('#lkv');if(v){try{v.srcObject=null}catch(e){}}camUI()}
+function camHit(code){const now=Date.now();if(code===CAM.last&&now-CAM.lt<2500)return;CAM.last=code;CAM.lt=now;lkpGo(code,1)}
+function loadZX(){return window.ZXing?Promise.resolve():new Promise((res,rej)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';e.onload=res;e.onerror=()=>rej(new Error('Camera scanner library could not load (needs internet once)'));document.head.appendChild(e)})}
+window.lkpCam=async()=>{if(CAM.run){camStop();return}const v=$('#lkv'),m=$('#msg');if(m)m.textContent='';
+ try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('This browser blocks camera access for this page. Open the page from its https link, or type the barcode.');
+  if('BarcodeDetector' in window){let bd;try{bd=new BarcodeDetector({formats:['ean_13','ean_8','code_128','code_39','upc_a','upc_e','itf','codabar']})}catch(e){bd=new BarcodeDetector()}
+   CAM.s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=CAM.s;await v.play();CAM.run=true;camUI();
+   const loop=async()=>{if(!CAM.run)return;try{const r=await bd.detect(v);if(r.length)camHit(r[0].rawValue)}catch(e){}CAM.t=setTimeout(loop,180)};loop()}
+  else{await loadZX();CAM.rd=new ZXing.BrowserMultiFormatReader();CAM.run=true;v.classList.add('on');await CAM.rd.decodeFromVideoDevice(null,'lkv',r=>{if(r)camHit(r.getText())});camUI()}}
+ catch(e){camStop();if(m){const den=/denied|permission|notallowed|secure|insecure|blocks camera/i.test(((e&&e.name)||'')+' '+((e&&e.message)||''));m.style.color='var(--bad)';
+  m.innerHTML=den?'<b>The live camera is blocked on this page.</b><br>Use <b>Take photo of barcode</b> below: it opens your phone camera and works without this permission.<br><span style="color:var(--mut)">To enable live scanning: save this file to the phone and open it from Downloads (not from WhatsApp), then allow Camera for your browser in Android Settings → Apps → your browser → Permissions.</span>':'Camera could not start: '+esc(e&&e.message||e)}}};
+
+window.lkpPhoto=async el=>{const f=el.files&&el.files[0];if(!f)return;const m=$('#msg');m.style.color='var(--mut)';m.textContent='Reading the barcode from your photo…';
+ try{let code=null;
+  if('BarcodeDetector' in window){try{let bd;try{bd=new BarcodeDetector({formats:['ean_13','ean_8','code_128','code_39','upc_a','upc_e','itf','codabar']})}catch(e){bd=new BarcodeDetector()}const r=await bd.detect(await createImageBitmap(f));if(r.length)code=r[0].rawValue}catch(e){}}
+  if(!code){let url;try{await loadZX();url=URL.createObjectURL(f);code=(await new ZXing.BrowserMultiFormatReader().decodeFromImageUrl(url)).getText()}catch(e){code=null}finally{if(url)URL.revokeObjectURL(url)}}
+  if(!code)throw new Error('none');
+  m.textContent='';lkpGo(code,1)}
+ catch(e){m.style.color='var(--bad)';m.textContent='Could not read a barcode from that photo. Hold the phone steady, fill the frame with the barcode, keep it sharp and well lit, then try again. Or type the number.'}
+ el.value=''};
+
+
+// ---- stock file loader (used when the file has no built-in stock) ----
+const LS='sw_f10_scan',isXL=f=>/\.(xlsx|xlsm|xlsb|xls)$/i.test(f.name||'');
+const nkey=x=>String(x==null?'':x).toLowerCase().replace(/[^a-z0-9]/g,''),num=v=>{const x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(x)?0:x};
+const ALI={bc:['barcode','barcodeno','barcodenumber','barcodes','itemcode','ean','sku','upc','code','productcode','bcode'],des:['designno','design','designcode','stylecode','style','designnumber'],nm:['itemname','designdesc','item','description','name','productname','articlename','article'],col:['colorname','color','colour'],sz:['sizes','size','sizename'],cat:['category','categoryname','subcategory'],dep:['department','departmentname','dept'],bal:['balancestock','balance','closingstock','closing','onhand','currentstock','stock','balqty','balanceqty','closingqty','qty','quantity'],hold:['hold','holdqty'],pr:['retailprice','price','mrp','rate','sellingprice','saleprice']};
+const FZ={bc:/barcode|itemcode|ean|sku|upc/,bal:/balance|closing|onhand|stock|qty|quantity/,pr:/price|mrp|rate/,nm:/itemname|description|designdesc|productname|name/};
+function guess(H){const C={};for(const k in ALI){let i=-1;for(const a of ALI[k]){i=H.indexOf(a);if(i>=0)break}if(i<0&&FZ[k])i=H.findIndex(h=>h&&FZ[k].test(h));C[k]=i}if(C.bal>=0&&C.bal===C.bc)C.bal=-1;return C}
+function findHeader(a){const lim=Math.min(a.length,80);for(let i=0;i<lim;i++){if(a[i].filter(c=>String(c).trim()!=='').length<3)continue;const C=guess(a[i].map(nkey));if(C.bc>=0&&C.bal>=0)return{hi:i,C,ok:true}}
+ let hi=0,mx=0;for(let i=0;i<lim;i++){const n=a[i].filter(c=>String(c).trim()!=='').length;if(n>mx){mx=n;hi=i}}return{hi,C:guess((a[hi]||[]).map(nkey)),ok:false}}
+function csvRows(tx,d){tx=tx.replace(/^\ufeff/,'');const out=[];let row=[],c='',q=false;for(let i=0;i<tx.length;i++){const ch=tx[i];if(q){if(ch==='"'){if(tx[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===d){row.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&tx[i+1]==='\n')i++;row.push(c);out.push(row);row=[];c=''}else c+=ch}if(c!==''||row.length){row.push(c);out.push(row)}return out}
+function loadXL(){return window.XLSX?Promise.resolve():new Promise((res,rej)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';e.onload=res;e.onerror=()=>rej(new Error('The Excel reader needs internet once. Connect to the internet and try again, or save the stock file as CSV and load that.'));document.head.appendChild(e)})}
+const cell=v=>v instanceof Date?v.toISOString().slice(0,10):v==null?'':String(v);
+async function readSheets(f){const buf=await f.arrayBuffer(),u=new Uint8Array(buf.slice(0,8));
+ let bytes=u,txt0='';const zip=u[0]===0x50&&u[1]===0x4B,ole=u[0]===0xD0&&u[1]===0xCF&&u[2]===0x11,u16=(u[0]===0xFF&&u[1]===0xFE)||(u[0]===0xFE&&u[1]===0xFF);
+ if(!u16)txt0=new TextDecoder('utf-8').decode(new Uint8Array(buf.slice(0,300))).trimStart().toLowerCase();
+ if(zip||ole||isXL(f)||txt0.startsWith('<')){await loadXL();const wb=XLSX.read(new Uint8Array(buf),{type:'array',cellDates:true});return wb.SheetNames.map(n=>({n,a:XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:'',blankrows:true}).map(r=>r.map(cell))}))}
+ let tx=u16?new TextDecoder(u[0]===0xFF?'utf-16le':'utf-16be').decode(buf):new TextDecoder('utf-8').decode(buf);
+ const ls=tx.split(/\r?\n/).filter(l=>l.trim()).slice(0,8),cnt=d=>ls.reduce((s,l)=>s+l.split(d).length-1,0);let d=',';[';','\t','|'].forEach(x=>{if(cnt(x)>cnt(d))d=x});
+ return[{n:'',a:csvRows(tx,d)}]}
+function buildRows(a,hi,C){const g=(r,k)=>C[k]<0?'':(r[C[k]]==null?'':r[C[k]]),seen=new Set(),m=new Map();
+ for(const r of a.slice(hi+1)){if(!r.some(c=>String(c).trim()!==''))continue;const bc=String(g(r,'bc')).trim().replace(/\.0+$/,'');if(!bc||/total/i.test(r.slice(0,4).join(' ')))continue;
+  const id=JSON.stringify(r.map(x=>String(x).trim()));if(seen.has(id))continue;seen.add(id);
+  const o=[bc,String(g(r,'des')||'').trim(),String(g(r,'nm')||'').trim(),String(g(r,'col')),String(g(r,'sz')).trim(),String(g(r,'cat')),String(g(r,'dep')),num(g(r,'bal')),num(g(r,'hold')),num(g(r,'pr'))],k=nbc(bc);
+  if(!m.has(k))m.set(k,o);else{const p=m.get(k);p[7]+=o[7];p[8]+=o[8]}}
+ const rows=[...m.values()];if(!rows.length)throw new Error('No stock rows found under the header row');return rows}
+let PEND=null;
+function finish(rows,name){const D={asof:new Date().toISOString().slice(0,10),gen:new Date().toLocaleString(),name,rows};load(D);try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}LKQ='';LKH=[];PEND=null;render()}
+const FLD=[['bc','Barcode *'],['bal','Balance / On hand *'],['nm','Item name'],['sz','Size'],['col','Colour'],['pr','Retail price'],['des','Design no'],['cat','Category'],['hold','Hold']];
+function mapUI(hi,C){const a=PEND.a,H=(a[hi]||[]).map(x=>String(x).trim()),opt=(k)=>'<option value="-1">— none —</option>'+H.map((h,i)=>h?'<option value="'+i+'"'+(C&&C[k]===i?' selected':'')+'>'+esc(h)+'</option>':'').join('');
+ const hr=Array.from({length:Math.min(30,a.length)},(_,i)=>'<option value="'+i+'"'+(i===hi?' selected':'')+'>Row '+(i+1)+'</option>').join('');
+ $('#lmap').innerHTML='<div style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><p class="note" style="margin-bottom:8px"><b>Tell me which column is which.</b> Pick the row that holds the column titles, then match the columns marked *.</p><label class="note" style="display:block;margin:6px 0 2px">Header row</label><select id="mh" style="width:100%;padding:10px;font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)" onchange="lkpHdr(this.value)">'+hr+'</select>'
+ +FLD.map(([k,l])=>'<label class="note" style="display:block;margin:8px 0 2px">'+l+'</label><select data-k="'+k+'" style="width:100%;padding:10px;font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">'+opt(k)+'</select>').join('')
+ +'<button class="b" style="width:100%;margin-top:14px" onclick="lkpMap()">Load stock</button></div>'}
+window.lkpHdr=v=>{const hi=+v,C=guess((PEND.a[hi]||[]).map(nkey));mapUI(hi,C)};
+window.lkpMap=()=>{const m=$('#lmsg'),C={};document.querySelectorAll('#lmap select[data-k]').forEach(s=>{C[s.dataset.k]=+s.value});['des','nm','col','sz','cat','dep','hold','pr','bc','bal'].forEach(k=>{if(C[k]==null)C[k]=-1});
+ try{if(C.bc<0||C.bal<0)throw new Error('Please choose both the Barcode and the Balance / On hand columns');finish(buildRows(PEND.a,+$('#mh').value,C),PEND.name)}catch(e){m.style.color='var(--bad)';m.textContent=e&&e.message||e}};
+window.lkpPick=async el=>{const f=el.files&&el.files[0];if(!f)return;const m=$('#lmsg');if($('#lmap'))$('#lmap').innerHTML='';if(m){m.style.color='var(--mut)';m.textContent='Reading '+f.name+'…'}
+ try{const sh=(await readSheets(f)).filter(s=>s.a.some(r=>r.some(c=>String(c).trim()!=='')));if(!sh.length)throw new Error('The file is empty');
+  let pick=null;for(const s of sh){const h=findHeader(s.a);if(h.ok){pick={s,h};break}}
+  if(pick){finish(buildRows(pick.s.a,pick.h.hi,pick.h.C),f.name);}
+  else{const s=sh.slice().sort((x,y)=>y.a.length-x.a.length)[0],h=findHeader(s.a);PEND={a:s.a,name:f.name};if(m){m.style.color='var(--amb)';m.textContent='I could not recognise the columns automatically in '+f.name+(s.n?' (sheet "'+s.n+'")':'')+'.'}mapUI(h.hi,h.C)}}
+ catch(e){if(m){m.style.color='var(--bad)';m.textContent='Could not load: '+(e&&e.message||e)}}el.value=''};
+const loaderCard=()=>'<div class="card"><h3>Load your stock file</h3><p class="note" style="margin-bottom:10px">Pick the latest OH stock file (Excel or CSV) with Barcode, Item name, Size, Colour, Retail price and Balance / On hand columns. It is read on this phone only and saved here, so you only do this when the stock changes.</p><label class="b" style="display:flex;align-items:center;justify-content:center"><input type="file" style="display:none" onchange="lkpPick(this)">Choose stock file</label><p id="lmsg" class="note" style="margin-top:8px"></p><div id="lmap"></div></div>';
+function render(){
+ const ao=ASOF?'Stock as of<br><b>'+esc(ASOF)+'</b>':'';document.querySelectorAll('.asof').forEach(e=>{e.innerHTML=ao});const sf=$('#sfoot');if(sf)sf.innerHTML=(ASOF?'Stock as of <b>'+esc(ASOF)+'</b><br>':'')+(OH.length?f0(OH.length)+' barcodes<br>':'')+(ONL?f0(ONL.items.length)+' online products<br>':'')+'View only';
+ if(!OH.length){$('#app').innerHTML=window.LK_ENC||window.LK_DATA?'<div class="card"><h3>No stock loaded</h3><p class="note">This scanner has no stock data. Ask your manager for the latest scanner file.</p></div>':loaderCard();return}
+ $('#app').innerHTML='<div class="cols"><div class="as"><div class="card"><input id="q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Barcode or item name" value="'+esc(LKQ)+'"><div class="btns"><button class="b" id="chk">Check stock</button><button class="b gr" id="clr">Clear</button></div><div class="btns"><button class="b dk" id="cam">📷 Scan with camera</button></div><div class="btns"><label class="b" style="display:flex;align-items:center;justify-content:center;background:#C2570C"><input type="file" accept="image/*" capture="environment" style="display:none" onchange="lkpPhoto(this)">📸 Take photo of barcode</label></div><video id="lkv" playsinline muted></video><p id="msg"></p><div class="opt"><label><input type="checkbox" id="bp" '+(LKB?'checked':'')+'> Beep &amp; vibrate</label><span>'+f0(OH.length)+' barcodes</span></div><div class="hist" id="hist">'+lkHist()+'</div></div></div><div class="ar" id="res">'+lkRes()+'</div><div class="ax">'
+  +onlineCard()+'<p class="note" style="text-align:center;margin-top:18px">View only · stock figures are from the date above'+(NAME?' · '+esc(NAME):'')+(GEN?' · loaded '+esc(GEN):'')+'</p>'+(window.LK_DATA||window.LK_ENC?'':'<div style="margin-top:10px">'+loaderCard().replace('Load your stock file','Update stock').replace(/<p class="note" style="margin-bottom:10px">.*?<\/p>/,'<p class="note" style="margin-bottom:10px">Choose a newer stock file when your stock changes.</p>')+'</div>')+'</div></div>';
+ const q=$('#q');if(DESK)q.focus();
+ q.addEventListener('input',()=>{const v=q.value;if(/^0+[^0\s]/.test(v)||/^0+$/.test(v)&&v.length>1)q.value=v.replace(/^0+(?=.)/,'')});
+ q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lkpGo(q.value)}});
+ $('#chk').onclick=()=>lkpGo(q.value);$('#clr').onclick=()=>lkpClear();$('#cam').onclick=()=>lkpCam();$('#bp').onchange=e=>{LKB=e.target.checked};
+}
+
+// optional access code
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function cKey(code,salt){const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function decPack(p,code){const k=await cKey(code,unb64(p.s));return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(p.i)},k,unb64(p.c)))}
+function boot(){
+ if(window.LK_ENC){
+  const L=$('#lock');L.style.display='flex';
+  const go=async()=>{const c=$('#lc').value;$('#le').textContent='';
+   try{load(JSON.parse(await decPack(window.LK_ENC,c)));L.style.display='none';render()}catch(e){$('#le').textContent='Wrong code, try again'}};
+  $('#lok').onclick=go;$('#lc').onkeydown=e=>{if(e.key==='Enter')go()};return}
+ if(window.LK_DATA)load(window.LK_DATA);else{try{const s=localStorage.getItem(LS);if(s)load(JSON.parse(s))}catch(e){}}
+ try{const s=JSON.parse(localStorage.getItem(LSO)||'null');if(s&&s.items&&(!ONL||String(s.asof)>String(ONL.asof)))setOnline(s)}catch(e){}
+ render();
+}
+boot();
+})();
+</script></body></html>

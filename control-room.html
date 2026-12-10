@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOWEARS F-10 Control Room</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#F3F5F7;--card:#fff;--ink:#12203A;--mut:#6B778C;--line:#E1E6EC;--acc:#0E7C86;--acc2:#E3A21A;--bad:#C8412B;--good:#2E8B57;--soft:#E7F3F4;--amb:#A8740B;--blu:#2F6FDE;--vio:#7A4FD1;--org:#D9622B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1624;--card:#17203300;--card:#172033;--ink:#E8EDF5;--mut:#93A0B8;--line:#27324A;--acc:#35B6C1;--acc2:#F0B83F;--bad:#EF7A63;--good:#5CC58A;--soft:#17303A;--amb:#F0B83F;--blu:#6E9BFF;--vio:#A98BFF;--org:#FF9A62}}
+:root[data-theme="dark"]{--bg:#0F1624;--card:#172033;--ink:#E8EDF5;--mut:#93A0B8;--line:#27324A;--acc:#35B6C1;--acc2:#F0B83F;--bad:#EF7A63;--good:#5CC58A;--soft:#17303A;--amb:#F0B83F;--blu:#6E9BFF;--vio:#A98BFF;--org:#FF9A62}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 22px;background:var(--ink);color:var(--bg)}
+header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:.3px}
+header select,header button{font:inherit}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav button{background:transparent;color:inherit;border:0;padding:7px 12px;border-radius:8px;cursor:pointer;opacity:.75;font-weight:600}
+nav button.on{background:var(--acc);color:#fff;opacity:1}
+main{padding:18px 22px;max-width:1300px;margin:auto}
+.grid{display:grid;gap:14px}.k{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{margin:0 0 10px;font-size:15px}.kpi b{display:block;font-size:24px;font-weight:800}.kpi span{color:var(--mut);font-size:12.5px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.n{text-align:right}
+.tag{padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:600;background:var(--soft);color:var(--acc)}
+.tag.bad{background:#C8412B22;color:var(--bad)}.tag.good{background:#2E8B5722;color:var(--good)}.tag.warn{background:#E3A21A25;color:#A8740B}
+.bar{height:8px;background:var(--line);border-radius:9px;min-width:90px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:5px 8px}
+input[type=number]{width:96px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:7px 13px;font-weight:600;cursor:pointer}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center}
+.drop p{margin:4px 0 10px;color:var(--mut);font-size:12.5px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.note{color:var(--mut);font-size:12.5px;margin:0 0 10px}h2{margin:4px 0 12px;font-size:18px}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}.sub button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:99px;cursor:pointer;font:inherit;font-weight:600}.sub button.on{background:var(--acc);border-color:var(--acc);color:#fff}.card.kpi{border-left:5px solid var(--kc,var(--line));background-image:linear-gradient(120deg,var(--kt,transparent),transparent 70%)}.kpi b{color:var(--kc,inherit)}
+.kpi.g{--kc:var(--good);--kt:#2E8B5726}.kpi.r{--kc:var(--bad);--kt:#C8412B26}.kpi.a{--kc:var(--amb);--kt:#E3A21A2B}.kpi.t{--kc:var(--acc);--kt:#0E7C8622}.kpi.b{--kc:var(--blu);--kt:#2F6FDE20}.kpi.v{--kc:var(--vio);--kt:#7A4FD120}.kpi.o{--kc:var(--org);--kt:#D9622B20}
+.chip{display:inline-block;margin-top:7px;font-style:normal;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--line);color:var(--ink)}.kpi .chip{display:table}
+.chip.g{background:#2E8B5726;color:var(--good)}.chip.r{background:#C8412B26;color:var(--bad)}.chip.a{background:#E3A21A30;color:var(--amb)}
+.sec{border-left:5px solid var(--sc,var(--acc));padding-left:11px}.bar{height:10px}
+label{display:inline-flex;gap:6px;align-items:center;color:var(--mut);font-size:13px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:8px 0 0}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.szt{min-width:112px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--sc);background:var(--card);cursor:pointer;text-align:left;font:inherit;color:var(--ink);position:relative}.szt b{display:block;font-size:24px;color:var(--sc);line-height:1.1}.szt small{color:var(--mut);font-size:11.5px;font-weight:600}.szt.on{background:var(--sc);color:#fff}.szt.on b,.szt.on small{color:#fff}.szt i{position:absolute;top:6px;right:8px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.5px}
+.lkhero{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px 20px}.lkhero h2{color:inherit;font-size:25px;margin:10px 0 4px}.lkq{flex:1;min-width:220px;font-size:20px!important;padding:12px 14px!important;font-weight:700;letter-spacing:.5px}
+#lkv{width:100%;max-height:260px;border-radius:12px;background:#000;display:none}#lkv.on{display:block}
+
+/* ===== CRM theme ===== */
+:root{--bg:#F4F6FA;--ink:#14233B;--mut:#6C7A90;--line:#E5EAF2;--acc:#0F9FA8;--acc2:#E3A21A;--bad:#E5533A;--good:#1F9D62;--soft:#E3F4F5;--blu:#2F78D1;--vio:#7A4FD1;--org:#F26A4B;--side:#0C3558;--side2:#082742}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1626;--card:#10233A;--ink:#E6EEF8;--mut:#8EA2BD;--line:#1D3351;--acc:#2CC4CD;--soft:#123447;--side:#0A2540;--side2:#061A2E}}
+:root[data-theme="dark"]{--bg:#0A1626;--card:#10233A;--ink:#E6EEF8;--mut:#8EA2BD;--line:#1D3351;--acc:#2CC4CD;--soft:#123447;--side:#0A2540;--side2:#061A2E}
+.shell{min-height:100vh}
+.side{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--side),var(--side2));color:#EAF2FA}
+.brand{display:flex;gap:10px;align-items:center;padding:16px 16px 12px}
+.logo{flex:none;width:36px;height:36px;border-radius:10px;background:var(--acc);display:grid;place-items:center;font-weight:800;color:#fff;font-size:19px}
+.brand h1{margin:0;font-size:14.5px;line-height:1.2;font-weight:800;letter-spacing:.2px}
+nav#nav{display:flex;flex-direction:column;gap:3px;margin:0;padding:4px 10px;flex:1}
+nav#nav button{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:10px 12px;border-radius:10px;opacity:.88;font-weight:600;color:#EAF2FA;background:transparent}
+nav#nav button .ic{width:20px;text-align:center}
+nav#nav button:hover{background:#ffffff14;opacity:1}
+nav#nav button.on{background:var(--acc);opacity:1;color:#fff}
+.qa{padding:12px 14px 18px;border-top:1px solid #ffffff1c;margin:8px 10px 0}
+.qa h4{margin:0 0 4px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;opacity:.7}
+.qa .btn{display:block;width:100%;margin-top:7px;background:#ffffff12;color:#EAF2FA;border:1px solid #ffffff24;border-radius:9px;padding:8px 10px;font:inherit;font-size:12.5px;font-weight:600;text-align:left}
+.qa .btn:hover{background:#ffffff22}
+.top{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;padding:18px 24px 0;max-width:1420px;margin:auto}
+.top .ttl{font-size:25px;font-weight:800;margin-right:auto}
+.top select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-weight:600;color:var(--ink)}
+#sy{font-size:12px;color:var(--mut)}
+main{padding:14px 24px 44px;max-width:1420px;margin:auto}
+.card{border-radius:14px;box-shadow:0 1px 2px rgba(16,40,70,.05),0 4px 14px rgba(16,40,70,.04)}
+@media(prefers-color-scheme:dark){.card{box-shadow:none}}
+.btn{border-radius:10px;background:var(--acc)}
+.k{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card.kpi{position:relative;padding:14px 14px 14px 72px;border-left:1px solid var(--line);background-image:none;min-height:86px;display:flex;flex-direction:column;justify-content:center}
+.card.kpi::before{content:'';position:absolute;left:15px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:var(--kc,var(--acc))}
+.card.kpi::after{content:'';position:absolute;left:27px;top:50%;margin-top:-10px;width:20px;height:20px;border-radius:50%;border:3px solid #fff}
+.kpi b{color:var(--ink)}
+.sub button.on{background:var(--acc);border-color:var(--acc)}
+.lkhero{background:#0C3558;color:#F1F6FB}
+@media(min-width:900px){.shell{display:grid;grid-template-columns:244px minmax(0,1fr)}.side{position:sticky;top:0;height:100vh;overflow:auto}.content{min-width:0}}
+@media(max-width:899px){
+ .side{display:contents}
+ .brand{background:linear-gradient(180deg,var(--side),var(--side2));color:#EAF2FA;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 8px}
+ nav#nav{position:sticky;top:0;z-index:20;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;background:var(--side2);padding:6px 8px;gap:4px;flex:none;-webkit-overflow-scrolling:touch}
+ nav#nav button{width:auto;white-space:nowrap;padding:8px 12px;flex:none}
+ .qa{display:flex;gap:6px;overflow-x:auto;margin:0;padding:8px;background:var(--side2);border-top:0;color:#EAF2FA}
+ .qa h4{display:none}.qa .btn{width:auto;white-space:nowrap;margin:0;flex:none}
+ .top{padding:12px 14px 0}.top .ttl{font-size:20px;width:100%}.top select{flex:1;min-width:120px}
+ main{padding:12px 14px 40px}
+}
+</style></head><body>
+<div class="shell">
+<aside class="side"><div class="brand"><span class="logo">S</span><h1>SOWEARS F-10 Control Room</h1></div>
+<nav id="nav"></nav>
+<div class="qa"><h4>Quick actions</h4><button id="ro" class="btn" onclick="toggleRO()"></button><button class="btn" onclick="xTab()">⬇ This tab (Excel)</button><button class="btn" onclick="xAll()">⬇ Everything (Excel)</button></div></aside>
+<div class="content"><div class="top"><div class="ttl" id="ttl"></div>
+<select id="pt" aria-label="View by"><option value="day">Day</option><option value="week">Week</option><option value="month" selected>Month</option><option value="year">Year</option></select><select id="mon" aria-label="Period"></select>
+<select id="gst" aria-label="Sales basis"><option value="net">Sales incl. GST</option><option value="ex">Sales excl. GST</option></select><span id="sy"></span></div>
+<main id="app"></main></div></div>
+<div id="md" style="display:none;position:fixed;inset:0;background:#0009;z-index:99;align-items:center;justify-content:center"><div class="card" style="width:min(330px,90%)"><h3 id="mt"></h3><input id="mi" style="width:100%" autocomplete="off"><p id="me" class="note"></p><div class="row" style="margin:0"><button class="btn" id="mok">OK</button><button class="btn" id="mcx" style="background:var(--mut)">Cancel</button></div></div></div>
+<script type="text/plain" id="stpl"><!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12203A">
+<title>SOWEARS F-10 Stock Scanner</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FA;--card:#fff;--ink:#14233B;--mut:#6C7A90;--line:#E5EAF2;--acc:#0F9FA8;--acc2:#0A7E86;--bad:#E5533A;--good:#1F9D62;--amb:#C98A0B;--vio:#7A4FD1;--side:#0C3558;--side2:#082742;--shadow:0 1px 2px rgba(16,40,70,.05),0 4px 14px rgba(16,40,70,.04)}
+@media(prefers-color-scheme:dark){:root{--bg:#0A1626;--card:#10233A;--ink:#E6EEF8;--mut:#8EA2BD;--line:#1D3351;--acc:#2CC4CD;--acc2:#1AA3AC;--bad:#F27A63;--good:#4CC58C;--amb:#F0B83F;--vio:#A98BFF;--side:#0A2540;--side2:#061A2E;--shadow:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+.shell{min-height:100vh}
+.side{display:none}
+.mbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:linear-gradient(180deg,var(--side),var(--side2));color:#F3F7FB}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:34px;height:34px;border-radius:10px;background:var(--acc);display:grid;place-items:center;font-weight:800;color:#fff;font-size:18px}
+.brand b{display:block;font-size:16px;font-weight:800;letter-spacing:.2px;line-height:1.15}.brand small{display:block;opacity:.7;font-size:11.5px;font-weight:600}
+.asof{font-size:11.5px;text-align:right;opacity:.9;line-height:1.3}
+.top{display:none}
+main{padding:12px;max-width:1280px;margin:auto}
+.cols{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "r" "x"}
+.as{grid-area:s}.ar{grid-area:r;min-width:0}.ax{grid-area:x;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+#q{width:100%;font:inherit;font-size:20px;font-weight:700;letter-spacing:.4px;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+#q:focus{outline:none;border-color:var(--acc)}
+.btns{display:flex;gap:8px;margin-top:10px}
+.b{flex:1;min-height:48px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:15px;color:#fff;background:var(--acc);cursor:pointer}
+.b:hover{filter:brightness(1.06)}.b.dk{background:#12335B}.b.gr{background:#8794A8;flex:.55}.b:active{transform:scale(.98)}.b:disabled{opacity:.6}
+.opt{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--mut);font-size:13px}.opt label{display:inline-flex;gap:6px;align-items:center}
+#lkv{display:none;width:100%;max-height:230px;object-fit:cover;border-radius:12px;background:#000;margin-top:10px}#lkv.on{display:block}
+#msg{color:var(--bad);font-size:13px;margin:8px 0 0}
+.hist{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;margin-top:8px}
+.hist button{flex:none;border:0;border-radius:99px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;color:#fff;background:var(--acc)}.hist button.x{background:var(--bad)}
+.note{color:var(--mut);font-size:13px;margin:0}
+h3{margin:0 0 10px;font-size:15px}
+.hero{display:flex;gap:14px;align-items:stretch}
+.pic{flex:none;width:112px;min-height:150px;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;cursor:zoom-in;position:relative}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.pic.no{cursor:default;color:var(--mut);font-size:11px;padding:6px;flex-direction:column;gap:4px}.pic.no big{font-size:30px}
+.hinfo{min-width:0;flex:1}
+.hinfo .bc{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:700;background:#1F9D6222;color:var(--good);padding:3px 10px;border-radius:99px}
+.hinfo h2{margin:8px 0 4px;font-size:21px;line-height:1.2;overflow-wrap:anywhere}.hinfo div{color:var(--mut);font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 64px;box-shadow:var(--shadow);min-height:78px}
+.st::before{content:'';position:absolute;left:12px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--c,var(--acc))}
+.st::after{content:'';position:absolute;left:23px;top:25px;width:18px;height:18px;border-radius:50%;border:3px solid #fff}
+.st b{display:block;font-size:26px;line-height:1.1;color:var(--ink)}.st span{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}.st em{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--c,var(--acc)) 16%,transparent);color:var(--c,var(--ink))}
+.st.g{--c:var(--good)}.st.r{--c:var(--bad)}.st.a{--c:var(--amb)}.st.p{--c:var(--acc)}.st.wide{grid-column:1/-1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.sz{position:relative;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--c);border-radius:14px;padding:10px 12px;min-height:76px;cursor:pointer}
+.sz small{display:block;color:var(--mut);font-size:12px;font-weight:700}.sz b{display:block;font-size:28px;line-height:1.1;color:var(--c)}
+.sz.on{background:var(--c);color:#fff}.sz.on b,.sz.on small{color:#fff}.sz i{position:absolute;top:5px;right:8px;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.5px}
+.legend{margin:10px 0 0;color:var(--mut);font-size:12px}
+details{margin-top:12px}summary{cursor:pointer;font-weight:800;padding:2px 0}
+.wrap{overflow-x:auto;margin-top:8px}table{border-collapse:collapse;width:100%;font-size:13px}th{text-align:left;color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.n{text-align:right}
+.err{border-left:6px solid var(--bad)}.err b{font-size:18px}
+.mt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px;cursor:pointer}
+.mt>div{flex:1;min-width:0}.mt span{font-size:13px;color:var(--mut)}.mt strong{display:block;font-size:15px}
+.th{flex:none;width:46px;height:60px;border-radius:8px;object-fit:cover;background:var(--bg);display:grid;place-items:center;font-size:20px}
+.pill{flex:none;min-width:38px;text-align:center;font-weight:800;border-radius:99px;padding:3px 10px;font-size:14px;color:#fff;background:var(--c)}
+.pill.g{--c:var(--good)}.pill.a{--c:var(--amb)}.pill.r{--c:var(--bad)}
+#lock{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px}
+#lock .card{width:min(360px,100%)}#lock input{width:100%;font:inherit;font-size:18px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:8px 0}
+#zoom{position:fixed;inset:0;z-index:30;background:#000c;display:none;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}#zoom img{max-width:100%;max-height:100%;border-radius:12px;background:#fff}
+@media(min-width:980px){
+ .shell{display:grid;grid-template-columns:236px minmax(0,1fr)}
+ .side{display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;padding:20px 14px;background:linear-gradient(180deg,var(--side),var(--side2));color:#EAF2FA}
+ .side .nv{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:10px;font-weight:600;background:var(--acc);color:#fff}
+ .sidefoot{margin-top:auto;font-size:12.5px;line-height:1.6;opacity:.85;border-top:1px solid #ffffff22;padding-top:12px}
+ .mbar{display:none}
+ .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:22px 24px 4px;max-width:1280px;margin:auto}
+ .top .ttl{font-size:26px;font-weight:800}.top .tsub{color:var(--mut);font-size:14px}
+ .top .asof{color:var(--mut);opacity:1}
+ main{padding:14px 24px 40px}
+ .cols{grid-template-columns:400px minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"s r" "x r";align-items:start}
+ .pic{width:160px;min-height:210px}.hinfo h2{font-size:26px}
+ #q{font-size:22px}
+}
+</style></head><body>
+<div class="shell">
+<aside class="side"><div class="brand"><span class="logo">S</span><div><b>SOWEARS F-10</b><small>Stock Scanner</small></div></div><div class="nv">📷&nbsp; Scan / Lookup</div><div class="sidefoot" id="sfoot"></div></aside>
+<div class="content">
+<div class="mbar"><div class="brand"><span class="logo">S</span><div><b>SOWEARS F-10</b><small>Stock Scanner</small></div></div><div class="asof"></div></div>
+<div class="top"><div><div class="ttl">Scan / Lookup</div><div class="tsub">Check stock, store price and online price</div></div><div class="asof"></div></div>
+<main id="app"></main></div></div>
+<div id="zoom" onclick="this.style.display='none'"><img id="zimg" alt=""></div>
+<div id="lock"><div class="card"><h3>Enter access code</h3><input id="lc" type="password" autocomplete="off" placeholder="Access code"><p id="le" class="note" style="color:var(--bad)"></p><button class="b" id="lok" style="width:100%">Open</button></div></div>
+<script>/*LKDATA*/<\/script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f0=n=>Math.round(n||0).toLocaleString('en-US');
+const nbc=x=>String(x==null?'':x).trim().replace(/^['"`]+|['"`]+$/g,'').replace(/\s+/g,'').replace(/\.0+$/,'').toUpperCase();
+const nz=x=>/^\d+$/.test(x)?x.replace(/^0+(?=\d)/,''):x;
+const lkn=x=>nz(nbc(x));
+const SZO=['XS','S','M','L','XL','XXL'];
+const szK=s=>{const i=SZO.indexOf(s);return i>=0?i:(/^\d+$/.test(s)?10+Number(s)/1000:20)};
+const szS=(a,b)=>szK(a)-szK(b)||(a<b?-1:1);
+const tag=n=>n<=0?['r','Out of stock']:n<=2?['a','Low stock']:['g','In stock'];
+const tc=n=>n<=0?'var(--bad)':n<=2?'var(--amb)':'var(--good)';
+
+let OH=[],BY=new Map(),ASOF='',GEN='',NAME='',LKQ='',LKH=[],LKB=true;
+// ---- online store prices (sowears.net) ----
+const LSO='sw_f10_online',nrm=s=>String(s||'').toLowerCase().replace(/\bv\d\b/g,' ').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+let ONL=null,ONI=new Map();
+const imgU=(u,w)=>u+(u.indexOf('?')<0?'?':'&')+'width='+w;
+window.lkpZoom=u=>{const z=$('#zoom'),i=$('#zimg');if(!z||!i)return;i.src=imgU(u,1100);z.style.display='flex'};
+function setOnline(o){ONL=o;ONI=new Map();(o.items||[]).forEach(a=>{const k=nrm(a[0]);if(k&&!ONI.has(k))ONI.set(k,a)})}
+async function fetchOnline(cb){const out=[];for(let pg=1;pg<=15;pg++){const r=await fetch('https://sowears.net/products.json?limit=250&page='+pg);if(!r.ok)throw new Error('The website answered with error '+r.status);const j=await r.json(),ps=j.products||[];if(!ps.length)break;
+  ps.forEach(p=>{if(!p.title)return;const vs=p.variants||[],av=vs.filter(v=>v.available),use=av.length?av:vs;let best=null;use.forEach(v=>{if(!best||+v.price<+best.price)best=v});const pr=best?+best.price:0,pm=use.reduce((m,v)=>Math.max(m,+v.price||0),0),cp=best&&+best.compare_at_price>pr?+best.compare_at_price:0,multi=vs.length>1||(vs[0]&&vs[0].title&&vs[0].title!=='Default Title');
+   out.push([p.title,Math.round(pr),Math.round(pm),Math.round(cp),multi?vs.map(v=>String(v.option1||v.title).replace(/[:,]/g,'')+':'+(v.available?1:0)).join(','):'',p.handle||'',((p.images&&p.images[0]&&p.images[0].src)||'').split('?')[0]])});
+  if(cb)cb(out.length);if(ps.length<250)break}
+ if(!out.length)throw new Error('No products came back from the website');return out}
+window.lkpSync=async()=>{const m=$('#omsg'),b=$('#osync');if(b)b.disabled=true;if(m){m.style.color='var(--mut)';m.textContent='Reading prices from sowears.net… this can take a minute on mobile data'}
+ try{const items=await fetchOnline(n=>{if(m)m.textContent='Reading prices… '+n+' products'});const o={asof:new Date().toISOString().slice(0,10),items};setOnline(o);try{localStorage.setItem(LSO,JSON.stringify(o))}catch(e){}render()}
+ catch(e){if(b)b.disabled=false;if(m){m.style.color='var(--bad)';m.textContent='Could not read the website: '+(e&&e.message==='Failed to fetch'?'no internet, or the website blocked the request. Connect to Wi-Fi and try again.':(e&&e.message||e))}}};
+const onlineCard=()=>'<div class="card"><h3>Online store prices</h3><p class="note" style="margin-bottom:10px">'+(ONL?esc(f0(ONL.items.length))+(ONL.items.length===1?' product':' products')+' from sowears.net, read on <b>'+esc(ONL.asof)+'</b>.':'Not loaded yet.')+' Prices change, so update now and then.</p><button class="b dk" id="osync" style="width:100%" onclick="lkpSync()">'+(ONL?'Update online prices':'Load online prices')+'</button><p id="omsg" class="note" style="margin-top:8px"></p></div>';
+function onTile(on,r0){
+ if(!ONL)return '';
+ if(!on)return '<div class="st wide" style="--c:var(--mut)"><b style="font-size:19px;color:var(--mut)">Not found on the website</b><span>No online product has this item name (website read '+esc(ONL.asof)+')</span></div>';
+ const p=on[1],pm=on[2],cp=on[3],szs=on[4]?on[4].split(',').map(x=>x.split(':')):[],av=szs.filter(x=>x[1]==='1').map(x=>x[0]),diff=r0.pr&&Math.abs(p-r0.pr)>0.5;
+ return '<div class="st wide" style="--c:#7A4FD1"><b>Rs '+f0(p)+(pm>p?' – '+f0(pm):'')+'</b><span>'+(cp?'<s>Rs '+f0(cp)+'</s> now on sale online':'Online store price')+'</span>'
+ +(szs.length?'<em>'+(av.length?'Online sizes: '+esc(av.join(' ')):'Sold out online')+'</em>':'')
+ +(diff?'<span style="color:var(--amb);font-weight:700;margin-top:6px">Store price Rs '+f0(r0.pr)+' · online Rs '+f0(p)+'</span>':'')
+ +(on[5]?'<a href="https://sowears.net/products/'+encodeURIComponent(on[5])+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;color:var(--acc);font-weight:700">Open on website ›</a>':'')+'</div>'}
+const CAM={run:false},DESK=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+function load(D){
+ OH=(D.rows||[]).map(a=>({bc:String(a[0]),des:String(a[1]||''),nm:String(a[2]||''),col:String(a[3]||''),sz:String(a[4]||''),cat:String(a[5]||''),dep:String(a[6]||''),bal:+a[7]||0,hold:+a[8]||0,pr:+a[9]||0}));
+ BY=new Map();
+ OH.forEach(r=>{r.k=lkn(r.bc);r.h=(r.bc+' '+r.des+' '+r.nm+' '+r.col+' '+r.sz+' '+r.cat).toLowerCase();r.w=new Set(r.h.split(/[^a-z0-9]+/));let a=BY.get(r.k);if(!a)BY.set(r.k,a=[]);a.push(r)});
+ ASOF=D.asof||'';GEN=D.gen||'';NAME=D.name||'';if(D.on&&D.on.items)setOnline(D.on);
+}
+function lkText(q){const t=q.trim().toLowerCase().split(/\s+/).filter(Boolean);if(!t.length)return[];return OH.filter(r=>t.every(x=>x.length<=2?r.w.has(x):r.h.includes(x)))}
+
+function beep(ok){if(!LKB)return;try{const c=beep.c=beep.c||new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=ok?1000:220;o.type=ok?'sine':'square';g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+(ok?.09:.25))}catch(e){}try{if(navigator.vibrate)navigator.vibrate(ok?40:[80,60,80])}catch(e){}}
+
+function lkRes(){
+ const raw=LKQ.trim();
+ if(!raw)return '<div class="card"><p class="note">Scan a barcode with the camera, or type it and press <b>Check stock</b>. You can also type part of an item name, colour or size. Leading zeros are removed automatically.</p></div>';
+ const k=lkn(raw),rows=BY.get(k)||[];
+ const zn=raw!==k&&/^\d+$/.test(raw)?'<p class="note" style="margin:0 0 8px">Entered <b>'+esc(raw)+'</b> → searching <b>'+esc(k)+'</b> (zeros removed).</p>':'';
+ if(!rows.length){
+  const tm=/^\d+$/.test(raw)?[]:lkText(raw);
+  const list=tm.length?'<h3 style="margin:14px 0 0">Items matching “'+esc(raw)+'” ('+tm.length+')</h3>'+tm.slice(0,20).map(r=>{const t=tag(r.bal);const oi=ONL?ONI.get(nrm(r.nm)):null,th=oi&&oi[6]?'<img class="th" src="'+esc(imgU(oi[6],160))+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=th>👗</span>\'">':'<span class="th">👗</span>';return '<button class="mt" onclick="lkpGo(\''+esc(r.bc).replace(/'/g,'')+'\')">'+th+'<div><strong>'+esc(r.nm||r.des)+'</strong><span>'+esc([r.sz,r.col,r.bc].filter(Boolean).join(' · '))+'</span></div><i class="pill '+t[0]+'" style="font-style:normal">'+f0(r.bal)+'</i></button>'}).join('')+(tm.length>20?'<p class="note" style="margin-top:8px">Showing 20. Type more words to narrow down.</p>':''):'';
+  return zn+'<div class="card err"><b>'+(tm.length?'Not a barcode: showing name matches':'Barcode '+esc(k)+' not found')+'</b>'+(tm.length?'':'<p class="note" style="margin-top:6px">Check the number and try again. If it keeps failing, tell your manager.</p>')+'</div>'+list;
+ }
+ const r0=rows[0],on=ONL?ONI.get(nrm(r0.nm)):null,grp=OH.filter(r=>r.des===r0.des&&r.nm===r0.nm),tot=grp.reduce((a,r)=>a+r.bal,0),bal=rows.reduce((a,r)=>a+r.bal,0),hold=rows.reduce((a,r)=>a+r.hold,0),t=tag(bal),tt=tag(tot),
+  cols=new Set(grp.map(r=>r.col)).size>1;
+ const tiles=grp.slice().sort((a,b)=>szS(a.sz,b.sz)||String(a.col).localeCompare(String(b.col))).map(r=>{const on=r.k===k;return '<button class="sz'+(on?' on':'')+'" style="--c:'+tc(r.bal)+'" onclick="lkpGo(\''+esc(r.bc).replace(/'/g,'')+'\')">'+(on?'<i>ACTIVE</i>':'')+'<small>'+esc(r.sz||'-')+(cols?' · '+esc(r.col):'')+'</small><b>'+f0(r.bal)+'</b><small>on hand</small></button>'}).join('');
+ const img=on&&on[6]?on[6]:'',pic=img?'<div class="pic" title="Tap to enlarge" onclick="lkpZoom(\''+esc(img)+'\')"><img src="'+esc(imgU(img,520))+'" alt="" loading="lazy" onerror="this.parentNode.className=\'pic no\';this.parentNode.innerHTML=\'<big>👗</big>Picture could not load\'"></div>':'<div class="pic no"><big>👗</big>'+(ONL?'No picture on the website':'Load online prices to see pictures')+'</div>';
+ return zn+'<div class="card hero">'+pic+'<div class="hinfo"><span class="bc">'+esc(r0.bc)+'</span><h2>'+esc(r0.nm||'(no item name)')+'</h2><div>Size: '+esc(r0.sz||'-')+' · Colour: '+esc(r0.col||'-')+'</div><div style="margin-top:2px">Design '+esc(r0.des||'-')+(r0.cat?' · '+esc(r0.cat):'')+'</div></div></div>'
+ +'<div class="stats"><div class="st '+t[0]+'"><b>'+f0(bal)+'</b><span>This barcode on hand</span><em>'+t[1]+(rows.length>1?' · '+rows.length+' rows':'')+'</em></div>'
+ +'<div class="st '+tt[0]+'"><b>'+f0(tot)+'</b><span>All sizes together</span><em>'+grp.length+' barcodes</em></div>'
+ +'<div class="st p wide"><b>Rs '+f0(r0.pr)+'</b><span>Store price</span>'+(hold?'<em>On hold: '+f0(hold)+'</em>':'')+'</div>'+onTile(on,r0)+'</div>'
+ +'<div class="card" style="margin-top:12px"><h3>Size-wise on hand · '+grp.length+' variant'+(grp.length>1?'s':'')+'</h3><div class="tiles">'+tiles+'</div><p class="legend">Tap a size to open its barcode. <span style="color:var(--good)">●</span> 3 or more <span style="color:var(--amb)">●</span> 1 to 2 <span style="color:var(--bad)">●</span> none</p></div>'
+ +'<details class="card"><summary>View all '+grp.length+' barcodes</summary><div class="wrap"><table><tr><th>Barcode</th><th>Size</th><th>Colour</th><th class="n">On hand</th><th class="n">Hold</th><th class="n">Price</th></tr>'+grp.map(r=>'<tr><td>'+esc(r.bc)+'</td><td>'+esc(r.sz)+'</td><td>'+esc(r.col)+'</td><td class="n" style="font-weight:800;color:'+tc(r.bal)+'">'+f0(r.bal)+'</td><td class="n">'+(r.hold?f0(r.hold):'—')+'</td><td class="n">'+f0(r.pr)+'</td></tr>').join('')+'</table></div></details>';
+}
+function lkHist(){return LKH.length?LKH.map(h=>'<button class="'+(h.ok?'':'x')+'" onclick="lkpGo(\''+h.k+'\')">'+esc(h.k)+(h.nm?' · '+esc(h.nm.slice(0,18)):'')+'</button>').join(''):'<span class="note">Nothing scanned yet.</span>'}
+function lkRefresh(){const r=$('#res'),h=$('#hist');if(r)r.innerHTML=lkRes();if(h)h.innerHTML=lkHist()}
+window.lkpGo=(raw,scan)=>{raw=String(raw==null?'':raw).trim();if(!raw)return;LKQ=/^\d+$/.test(raw)?lkn(raw):raw;const i=$('#q');if(i){i.value=LKQ;if(DESK){i.focus();i.select()}else if(!scan)i.blur()}
+ const k=lkn(raw),rows=BY.get(k)||[],ok=rows.length>0;
+ if(/^[\dA-Za-z-]+$/.test(raw)){LKH=LKH.filter(h=>h.k!==k);LKH.unshift({k,ok,nm:ok?rows[0].nm:''});LKH=LKH.slice(0,12)}
+ beep(ok||!/^\d+$/.test(raw));lkRefresh();const r=$('#res');if(r&&scan)r.scrollIntoView({block:'nearest'})};
+window.lkpClear=()=>{LKQ='';const i=$('#q');if(i){i.value='';i.focus()}lkRefresh()};
+function camUI(){const b=$('#cam'),v=$('#lkv');if(b)b.textContent=CAM.run?'■ Stop camera':'📷 Scan with camera';if(v)v.classList.toggle('on',!!CAM.run)}
+function camStop(){CAM.run=false;try{clearTimeout(CAM.t)}catch(e){}try{CAM.rd&&CAM.rd.reset()}catch(e){}CAM.rd=null;try{CAM.s&&CAM.s.getTracks().forEach(t=>t.stop())}catch(e){}CAM.s=null;const v=$('#lkv');if(v){try{v.srcObject=null}catch(e){}}camUI()}
+function camHit(code){const now=Date.now();if(code===CAM.last&&now-CAM.lt<2500)return;CAM.last=code;CAM.lt=now;lkpGo(code,1)}
+function loadZX(){return window.ZXing?Promise.resolve():new Promise((res,rej)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';e.onload=res;e.onerror=()=>rej(new Error('Camera scanner library could not load (needs internet once)'));document.head.appendChild(e)})}
+window.lkpCam=async()=>{if(CAM.run){camStop();return}const v=$('#lkv'),m=$('#msg');if(m)m.textContent='';
+ try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('This browser blocks camera access for this page. Open the page from its https link, or type the barcode.');
+  if('BarcodeDetector' in window){let bd;try{bd=new BarcodeDetector({formats:['ean_13','ean_8','code_128','code_39','upc_a','upc_e','itf','codabar']})}catch(e){bd=new BarcodeDetector()}
+   CAM.s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=CAM.s;await v.play();CAM.run=true;camUI();
+   const loop=async()=>{if(!CAM.run)return;try{const r=await bd.detect(v);if(r.length)camHit(r[0].rawValue)}catch(e){}CAM.t=setTimeout(loop,180)};loop()}
+  else{await loadZX();CAM.rd=new ZXing.BrowserMultiFormatReader();CAM.run=true;v.classList.add('on');await CAM.rd.decodeFromVideoDevice(null,'lkv',r=>{if(r)camHit(r.getText())});camUI()}}
+ catch(e){camStop();if(m){const den=/denied|permission|notallowed|secure|insecure|blocks camera/i.test(((e&&e.name)||'')+' '+((e&&e.message)||''));m.style.color='var(--bad)';
+  m.innerHTML=den?'<b>The live camera is blocked on this page.</b><br>Use <b>Take photo of barcode</b> below: it opens your phone camera and works without this permission.<br><span style="color:var(--mut)">To enable live scanning: save this file to the phone and open it from Downloads (not from WhatsApp), then allow Camera for your browser in Android Settings → Apps → your browser → Permissions.</span>':'Camera could not start: '+esc(e&&e.message||e)}}};
+
+window.lkpPhoto=async el=>{const f=el.files&&el.files[0];if(!f)return;const m=$('#msg');m.style.color='var(--mut)';m.textContent='Reading the barcode from your photo…';
+ try{let code=null;
+  if('BarcodeDetector' in window){try{let bd;try{bd=new BarcodeDetector({formats:['ean_13','ean_8','code_128','code_39','upc_a','upc_e','itf','codabar']})}catch(e){bd=new BarcodeDetector()}const r=await bd.detect(await createImageBitmap(f));if(r.length)code=r[0].rawValue}catch(e){}}
+  if(!code){let url;try{await loadZX();url=URL.createObjectURL(f);code=(await new ZXing.BrowserMultiFormatReader().decodeFromImageUrl(url)).getText()}catch(e){code=null}finally{if(url)URL.revokeObjectURL(url)}}
+  if(!code)throw new Error('none');
+  m.textContent='';lkpGo(code,1)}
+ catch(e){m.style.color='var(--bad)';m.textContent='Could not read a barcode from that photo. Hold the phone steady, fill the frame with the barcode, keep it sharp and well lit, then try again. Or type the number.'}
+ el.value=''};
+
+
+// ---- stock file loader (used when the file has no built-in stock) ----
+const LS='sw_f10_scan',isXL=f=>/\.(xlsx|xlsm|xlsb|xls)$/i.test(f.name||'');
+const nkey=x=>String(x==null?'':x).toLowerCase().replace(/[^a-z0-9]/g,''),num=v=>{const x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(x)?0:x};
+const ALI={bc:['barcode','barcodeno','barcodenumber','barcodes','itemcode','ean','sku','upc','code','productcode','bcode'],des:['designno','design','designcode','stylecode','style','designnumber'],nm:['itemname','designdesc','item','description','name','productname','articlename','article'],col:['colorname','color','colour'],sz:['sizes','size','sizename'],cat:['category','categoryname','subcategory'],dep:['department','departmentname','dept'],bal:['balancestock','balance','closingstock','closing','onhand','currentstock','stock','balqty','balanceqty','closingqty','qty','quantity'],hold:['hold','holdqty'],pr:['retailprice','price','mrp','rate','sellingprice','saleprice']};
+const FZ={bc:/barcode|itemcode|ean|sku|upc/,bal:/balance|closing|onhand|stock|qty|quantity/,pr:/price|mrp|rate/,nm:/itemname|description|designdesc|productname|name/};
+function guess(H){const C={};for(const k in ALI){let i=-1;for(const a of ALI[k]){i=H.indexOf(a);if(i>=0)break}if(i<0&&FZ[k])i=H.findIndex(h=>h&&FZ[k].test(h));C[k]=i}if(C.bal>=0&&C.bal===C.bc)C.bal=-1;return C}
+function findHeader(a){const lim=Math.min(a.length,80);for(let i=0;i<lim;i++){if(a[i].filter(c=>String(c).trim()!=='').length<3)continue;const C=guess(a[i].map(nkey));if(C.bc>=0&&C.bal>=0)return{hi:i,C,ok:true}}
+ let hi=0,mx=0;for(let i=0;i<lim;i++){const n=a[i].filter(c=>String(c).trim()!=='').length;if(n>mx){mx=n;hi=i}}return{hi,C:guess((a[hi]||[]).map(nkey)),ok:false}}
+function csvRows(tx,d){tx=tx.replace(/^\ufeff/,'');const out=[];let row=[],c='',q=false;for(let i=0;i<tx.length;i++){const ch=tx[i];if(q){if(ch==='"'){if(tx[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===d){row.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&tx[i+1]==='\n')i++;row.push(c);out.push(row);row=[];c=''}else c+=ch}if(c!==''||row.length){row.push(c);out.push(row)}return out}
+function loadXL(){return window.XLSX?Promise.resolve():new Promise((res,rej)=>{const e=document.createElement('script');e.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';e.onload=res;e.onerror=()=>rej(new Error('The Excel reader needs internet once. Connect to the internet and try again, or save the stock file as CSV and load that.'));document.head.appendChild(e)})}
+const cell=v=>v instanceof Date?v.toISOString().slice(0,10):v==null?'':String(v);
+async function readSheets(f){const buf=await f.arrayBuffer(),u=new Uint8Array(buf.slice(0,8));
+ let bytes=u,txt0='';const zip=u[0]===0x50&&u[1]===0x4B,ole=u[0]===0xD0&&u[1]===0xCF&&u[2]===0x11,u16=(u[0]===0xFF&&u[1]===0xFE)||(u[0]===0xFE&&u[1]===0xFF);
+ if(!u16)txt0=new TextDecoder('utf-8').decode(new Uint8Array(buf.slice(0,300))).trimStart().toLowerCase();
+ if(zip||ole||isXL(f)||txt0.startsWith('<')){await loadXL();const wb=XLSX.read(new Uint8Array(buf),{type:'array',cellDates:true});return wb.SheetNames.map(n=>({n,a:XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:'',blankrows:true}).map(r=>r.map(cell))}))}
+ let tx=u16?new TextDecoder(u[0]===0xFF?'utf-16le':'utf-16be').decode(buf):new TextDecoder('utf-8').decode(buf);
+ const ls=tx.split(/\r?\n/).filter(l=>l.trim()).slice(0,8),cnt=d=>ls.reduce((s,l)=>s+l.split(d).length-1,0);let d=',';[';','\t','|'].forEach(x=>{if(cnt(x)>cnt(d))d=x});
+ return[{n:'',a:csvRows(tx,d)}]}
+function buildRows(a,hi,C){const g=(r,k)=>C[k]<0?'':(r[C[k]]==null?'':r[C[k]]),seen=new Set(),m=new Map();
+ for(const r of a.slice(hi+1)){if(!r.some(c=>String(c).trim()!==''))continue;const bc=String(g(r,'bc')).trim().replace(/\.0+$/,'');if(!bc||/total/i.test(r.slice(0,4).join(' ')))continue;
+  const id=JSON.stringify(r.map(x=>String(x).trim()));if(seen.has(id))continue;seen.add(id);
+  const o=[bc,String(g(r,'des')||'').trim(),String(g(r,'nm')||'').trim(),String(g(r,'col')),String(g(r,'sz')).trim(),String(g(r,'cat')),String(g(r,'dep')),num(g(r,'bal')),num(g(r,'hold')),num(g(r,'pr'))],k=nbc(bc);
+  if(!m.has(k))m.set(k,o);else{const p=m.get(k);p[7]+=o[7];p[8]+=o[8]}}
+ const rows=[...m.values()];if(!rows.length)throw new Error('No stock rows found under the header row');return rows}
+let PEND=null;
+function finish(rows,name){const D={asof:new Date().toISOString().slice(0,10),gen:new Date().toLocaleString(),name,rows};load(D);try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}LKQ='';LKH=[];PEND=null;render()}
+const FLD=[['bc','Barcode *'],['bal','Balance / On hand *'],['nm','Item name'],['sz','Size'],['col','Colour'],['pr','Retail price'],['des','Design no'],['cat','Category'],['hold','Hold']];
+function mapUI(hi,C){const a=PEND.a,H=(a[hi]||[]).map(x=>String(x).trim()),opt=(k)=>'<option value="-1">— none —</option>'+H.map((h,i)=>h?'<option value="'+i+'"'+(C&&C[k]===i?' selected':'')+'>'+esc(h)+'</option>':'').join('');
+ const hr=Array.from({length:Math.min(30,a.length)},(_,i)=>'<option value="'+i+'"'+(i===hi?' selected':'')+'>Row '+(i+1)+'</option>').join('');
+ $('#lmap').innerHTML='<div style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><p class="note" style="margin-bottom:8px"><b>Tell me which column is which.</b> Pick the row that holds the column titles, then match the columns marked *.</p><label class="note" style="display:block;margin:6px 0 2px">Header row</label><select id="mh" style="width:100%;padding:10px;font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)" onchange="lkpHdr(this.value)">'+hr+'</select>'
+ +FLD.map(([k,l])=>'<label class="note" style="display:block;margin:8px 0 2px">'+l+'</label><select data-k="'+k+'" style="width:100%;padding:10px;font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)">'+opt(k)+'</select>').join('')
+ +'<button class="b" style="width:100%;margin-top:14px" onclick="lkpMap()">Load stock</button></div>'}
+window.lkpHdr=v=>{const hi=+v,C=guess((PEND.a[hi]||[]).map(nkey));mapUI(hi,C)};
+window.lkpMap=()=>{const m=$('#lmsg'),C={};document.querySelectorAll('#lmap select[data-k]').forEach(s=>{C[s.dataset.k]=+s.value});['des','nm','col','sz','cat','dep','hold','pr','bc','bal'].forEach(k=>{if(C[k]==null)C[k]=-1});
+ try{if(C.bc<0||C.bal<0)throw new Error('Please choose both the Barcode and the Balance / On hand columns');finish(buildRows(PEND.a,+$('#mh').value,C),PEND.name)}catch(e){m.style.color='var(--bad)';m.textContent=e&&e.message||e}};
+window.lkpPick=async el=>{const f=el.files&&el.files[0];if(!f)return;const m=$('#lmsg');if($('#lmap'))$('#lmap').innerHTML='';if(m){m.style.color='var(--mut)';m.textContent='Reading '+f.name+'…'}
+ try{const sh=(await readSheets(f)).filter(s=>s.a.some(r=>r.some(c=>String(c).trim()!=='')));if(!sh.length)throw new Error('The file is empty');
+  let pick=null;for(const s of sh){const h=findHeader(s.a);if(h.ok){pick={s,h};break}}
+  if(pick){finish(buildRows(pick.s.a,pick.h.hi,pick.h.C),f.name);}
+  else{const s=sh.slice().sort((x,y)=>y.a.length-x.a.length)[0],h=findHeader(s.a);PEND={a:s.a,name:f.name};if(m){m.style.color='var(--amb)';m.textContent='I could not recognise the columns automatically in '+f.name+(s.n?' (sheet "'+s.n+'")':'')+'.'}mapUI(h.hi,h.C)}}
+ catch(e){if(m){m.style.color='var(--bad)';m.textContent='Could not load: '+(e&&e.message||e)}}el.value=''};
+const loaderCard=()=>'<div class="card"><h3>Load your stock file</h3><p class="note" style="margin-bottom:10px">Pick the latest OH stock file (Excel or CSV) with Barcode, Item name, Size, Colour, Retail price and Balance / On hand columns. It is read on this phone only and saved here, so you only do this when the stock changes.</p><label class="b" style="display:flex;align-items:center;justify-content:center"><input type="file" style="display:none" onchange="lkpPick(this)">Choose stock file</label><p id="lmsg" class="note" style="margin-top:8px"></p><div id="lmap"></div></div>';
+function render(){
+ const ao=ASOF?'Stock as of<br><b>'+esc(ASOF)+'</b>':'';document.querySelectorAll('.asof').forEach(e=>{e.innerHTML=ao});const sf=$('#sfoot');if(sf)sf.innerHTML=(ASOF?'Stock as of <b>'+esc(ASOF)+'</b><br>':'')+(OH.length?f0(OH.length)+' barcodes<br>':'')+(ONL?f0(ONL.items.length)+' online products<br>':'')+'View only';
+ if(!OH.length){$('#app').innerHTML=window.LK_ENC||window.LK_DATA?'<div class="card"><h3>No stock loaded</h3><p class="note">This scanner has no stock data. Ask your manager for the latest scanner file.</p></div>':loaderCard();return}
+ $('#app').innerHTML='<div class="cols"><div class="as"><div class="card"><input id="q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Barcode or item name" value="'+esc(LKQ)+'"><div class="btns"><button class="b" id="chk">Check stock</button><button class="b gr" id="clr">Clear</button></div><div class="btns"><button class="b dk" id="cam">📷 Scan with camera</button></div><div class="btns"><label class="b" style="display:flex;align-items:center;justify-content:center;background:#C2570C"><input type="file" accept="image/*" capture="environment" style="display:none" onchange="lkpPhoto(this)">📸 Take photo of barcode</label></div><video id="lkv" playsinline muted></video><p id="msg"></p><div class="opt"><label><input type="checkbox" id="bp" '+(LKB?'checked':'')+'> Beep &amp; vibrate</label><span>'+f0(OH.length)+' barcodes</span></div><div class="hist" id="hist">'+lkHist()+'</div></div></div><div class="ar" id="res">'+lkRes()+'</div><div class="ax">'
+  +onlineCard()+'<p class="note" style="text-align:center;margin-top:18px">View only · stock figures are from the date above'+(NAME?' · '+esc(NAME):'')+(GEN?' · loaded '+esc(GEN):'')+'</p>'+(window.LK_DATA||window.LK_ENC?'':'<div style="margin-top:10px">'+loaderCard().replace('Load your stock file','Update stock').replace(/<p class="note" style="margin-bottom:10px">.*?<\/p>/,'<p class="note" style="margin-bottom:10px">Choose a newer stock file when your stock changes.</p>')+'</div>')+'</div></div>';
+ const q=$('#q');if(DESK)q.focus();
+ q.addEventListener('input',()=>{const v=q.value;if(/^0+[^0\s]/.test(v)||/^0+$/.test(v)&&v.length>1)q.value=v.replace(/^0+(?=.)/,'')});
+ q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();lkpGo(q.value)}});
+ $('#chk').onclick=()=>lkpGo(q.value);$('#clr').onclick=()=>lkpClear();$('#cam').onclick=()=>lkpCam();$('#bp').onchange=e=>{LKB=e.target.checked};
+}
+
+// optional access code
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function cKey(code,salt){const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,['decrypt'])}
+async function decPack(p,code){const k=await cKey(code,unb64(p.s));return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(p.i)},k,unb64(p.c)))}
+function boot(){
+ if(window.LK_ENC){
+  const L=$('#lock');L.style.display='flex';
+  const go=async()=>{const c=$('#lc').value;$('#le').textContent='';
+   try{load(JSON.parse(await decPack(window.LK_ENC,c)));L.style.display='none';render()}catch(e){$('#le').textContent='Wrong code, try again'}};
+  $('#lok').onclick=go;$('#lc').onkeydown=e=>{if(e.key==='Enter')go()};return}
+ if(window.LK_DATA)load(window.LK_DATA);else{try{const s=localStorage.getItem(LS);if(s)load(JSON.parse(s))}catch(e){}}
+ try{const s=JSON.parse(localStorage.getItem(LSO)||'null');if(s&&s.items&&(!ONL||String(s.asof)>String(ONL.asof)))setOnline(s)}catch(e){}
+ render();
+}
+boot();
+})();
+<\/script></body></html>
+</script>
+<script>
+const SRC='<!DOCTYPE html>'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s);
+const TABS=[['ov','Overview'],['ins','Insights'],['top','Top 25'],['stf','Staff'],['inv','Inventory'],['lkp','Scan / Lookup'],['kpi','KPIs'],['aud','Audit'],['dsp','Display'],['dat','Data']];
+let S={dsr:[],oh:[],cfg:{tgt:{},off:{},foot:{},ohFrom:'',ohTo:'',disp:[]}},tab='dat',AUD=null,mon='';
+try{const x=localStorage.getItem('sw_f10');if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+const save=()=>{if(window.STAFF)return;try{localStorage.setItem('sw_f10',JSON.stringify(S))}catch(e){}queueSync()};
+const f0=n=>Math.round(n||0).toLocaleString('en-US'),pc=n=>(isFinite(n)?(n*100).toFixed(1):'0.0')+'%';
+const M=n=>Math.abs(n)>=1e6?(n/1e6).toFixed(2)+'M':Math.abs(n)>=1e3?(n/1e3).toFixed(1)+'K':f0(n);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key=r=>{const o={};for(const k in r)o[k.toLowerCase().replace(/[^a-z0-9]/g,'')]=r[k];return o};
+const num=v=>{const x=parseFloat(String(v??'').replace(/,/g,''));return isNaN(x)?0:x};
+function pd(s){s=String(s||'').trim();let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return m[3]+'-'+m[1].padStart(2,'0')+'-'+m[2].padStart(2,'0');m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[0]:''}
+const isXL=f=>/\.(xlsx|xlsm|xlsb|xls)$/i.test(f.name||'');
+function xlCell(v){if(v instanceof Date){const d=new Date(v.getTime()+3e5),p=n=>String(n).padStart(2,'0'),t=d.getHours()*3600+d.getMinutes()*60+d.getSeconds(),s=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());return t<600?s:s+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}return v==null?'':String(v)}
+function xlRows(f){return new Promise((res,rej)=>{if(typeof XLSX==='undefined'){rej(new Error('Excel reader did not load (needs internet once). Save the file as CSV instead.'));return}const fr=new FileReader();fr.onload=()=>{try{const wb=XLSX.read(fr.result,{type:'array',cellDates:true}),ws=wb.Sheets[wb.SheetNames[0]];res(XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:'',blankrows:true}).map(r=>r.map(xlCell)))}catch(e){rej(e)}};fr.onerror=()=>rej(new Error('Could not read file'));fr.readAsArrayBuffer(f)})}
+const rdRaw=f=>isXL(f)?xlRows(f):new Promise(r=>Papa.parse(f,{skipEmptyLines:false,complete:x=>r(x.data)}));
+const rd=async f=>{if(isXL(f)){const a=await xlRows(f),i=a.findIndex(r=>r.some(c=>String(c).trim()!==''));if(i<0)return[];const h=a[i].map(x=>String(x).trim());return a.slice(i+1).filter(r=>r.some(c=>String(c).trim()!=='')).map(r=>{const o={};h.forEach((k,j)=>{if(k)o[k]=r[j]??''});return key(o)})}return new Promise(r=>Papa.parse(f,{header:true,skipEmptyLines:true,complete:x=>r(x.data.map(key))}))};
+
+async function loadDSR(files){const seen=new Set(S.dsr.map(r=>r.u));let add=0;
+ for(const f of files){const occ={};for(const r of await rd(f)){const d=pd(r.billdate);if(!d||!r.billno)continue;
+  const o={d,b:r.billno,bc:String(r.barcode),des:r.designno||'',nm:r.designdesc||'',col:r.colorname||'',sz:r.sizes||'',cat:r.categoryname||'',dep:r.departmentname||'',q:num(r.qty),net:num(r.netsale),ex:num(r.amountexclgst),disc:num(r.barcodediscount)+num(r.discamount),sp:(r.salespersonname||'—').trim(),ret:r.salestype==='Return'};
+  const base=[o.b,o.bc,o.d,o.q,o.net].join('|'),n=occ[base]=(occ[base]||0)+1;o.u=n>1?base+'|#'+n:base;if(seen.has(o.u))continue;seen.add(o.u);S.dsr.push(o);add++}}
+ save();return add+' DSR lines added'}
+const nkey=x=>String(x??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+async function loadOH(f){const a=isXL(f)?await xlRows(f):await rdRaw(f);
+ let hi=a.slice(0,30).findIndex(r=>r.some(c=>/^(barcode|barcodeno|itemcode|ean|sku)$/.test(nkey(c))));if(hi<0)hi=a.findIndex(r=>r.some(c=>String(c).trim()!==''));if(hi<0)throw new Error('The file is empty');
+ const Hr=a[hi].map(x=>String(x).trim()),H=Hr.map(nkey),ix=(...n)=>{for(const k of n){const i=H.indexOf(k);if(i>=0)return i}return -1};
+ const C={bc:ix('barcode','barcodeno','itemcode','ean','sku','code'),des:ix('designno','design','designcode','stylecode','style'),nm:ix('itemname','designdesc','item','description','name'),col:ix('colorname','color','colour'),sz:ix('sizes','size'),cat:ix('category','categoryname'),dep:ix('department','departmentname'),op:ix('opening','openingstock'),pu:ix('purchase','purchases'),sl:ix('netsales','sales','sale'),ti:ix('transferin'),to:ix('transferout'),adj:ix('adjustment','adjustments'),bal:ix('balancestock','balance','closingstock','closing','onhand','currentstock','stock'),hold:ix('hold'),pr:ix('retailprice','price','mrp','rate')};
+ if(C.bc<0)throw new Error('No Barcode column found in the OH file');if(C.bal<0)throw new Error('No balance column found (expected Balance Stock, Closing Stock or On Hand)');
+ const g=(r,k)=>C[k]<0?'':(r[C[k]]??''),seen=new Set(),rows=[];let skipped=0,exact=0,read=0;
+ for(const r of a.slice(hi+1)){if(!r.some(c=>String(c).trim()!==''))continue;read++;const bc=String(g(r,'bc')).trim().replace(/\.0+$/,'');if(!bc||/total/i.test(r.slice(0,4).join(' '))){skipped++;continue}
+  const id=JSON.stringify(r.map(x=>String(x).trim()));if(seen.has(id)){exact++;continue}seen.add(id);
+  rows.push({bc,des:String(g(r,'des')||'').trim(),nm:String(g(r,'nm')||'').trim(),col:g(r,'col'),sz:String(g(r,'sz')).trim(),cat:g(r,'cat'),dep:g(r,'dep'),op:num(g(r,'op')),pu:num(g(r,'pu')),sl:num(g(r,'sl')),ti:num(g(r,'ti')),to:num(g(r,'to')),adj:num(g(r,'adj')),fb:num(g(r,'bal')),hold:num(g(r,'hold')),pr:num(g(r,'pr'))})}
+ const cnt={};rows.forEach(r=>{const k=nbc(r.bc);cnt[k]=(cnt[k]||0)+1});const rep=Object.keys(cnt).filter(k=>cnt[k]>1);
+ S.ohAll=rows;S.ohInfo={name:f.name,hi:hi+1,read,skipped,exact,rep:rep.length,repList:rep.slice(0,8).map(k=>k+' ('+cnt[k]+' rows)'),cols:Object.entries(C).filter(e=>e[1]>=0).map(e=>[e[0],Hr[e[1]]]),mism:rows.filter(r=>r.op+r.pu-r.sl+r.ti-r.to+r.adj!==r.fb).length};
+ ohApply();snapOH();save();return S.oh.length+' stock barcodes loaded'+(S.ohInfo.exact?', '+S.ohInfo.exact+' duplicate rows removed':'')+(S.ohInfo.skipped?', '+S.ohInfo.skipped+' total/blank rows skipped':'')}
+function ohApply(){const A=S.ohAll||[],mode=S.cfg.ohDup||'sum',basis=S.cfg.ohBasis||'file',m=new Map();
+ for(const r of A){const k=nbc(r.bc),o=Object.assign({},r,{bal:basis==='calc'?r.op+r.pu-r.sl+r.ti-r.to+r.adj:r.fb});if(!m.has(k)||mode==='last')m.set(k,o);else{const p=m.get(k);['op','pu','sl','ti','to','adj','hold','bal'].forEach(f=>p[f]+=o[f])}}
+ S.oh=[...m.values()]}
+window.ohSet=(k,v)=>{S.cfg[k]=v;ohApply();snapOH();save();draw()};
+const FN={bc:'Barcode',des:'Design',nm:'Item name',col:'Colour',sz:'Size',cat:'Category',dep:'Department',op:'Opening',pu:'Purchase',sl:'Sales',ti:'Transfer in',to:'Transfer out',adj:'Adjustment',bal:'Balance',hold:'Hold',pr:'Retail price'};
+function ohCheck(){const I=S.ohInfo;if(!I||!S.ohAll)return '';const u=S.oh.reduce((a,r)=>a+r.bal,0),v=S.oh.reduce((a,r)=>a+r.bal*r.pr,0);
+ return card('OH file check: '+esc(I.name),KP([['Rows read',f0(I.read),{c:'b'}],['Barcodes in stock',f0(S.oh.length),{c:'t'}],['Units on hand',f0(u),{c:'v'}],['Value at retail','Rs '+M(v),{c:'o'}],['Total / blank rows skipped',f0(I.skipped),{c:I.skipped?'a':'g'}],['Exact duplicate rows removed',f0(I.exact),{c:I.exact?'a':'g'}],['Barcodes on several rows',f0(I.rep),{c:I.rep?'r':'g'}],['File balance ≠ calculated',f0(I.mism),{c:I.mism?'a':'g'}]])+
+ `<p class="note" style="margin-top:12px">Header found on row ${I.hi}. Columns used: ${I.cols.map(c=>FN[c[0]]+' ← '+esc(c[1])).join(' · ')}.</p>`+(I.rep?`<p class="note"><span class="tag bad">Check</span> These barcodes appear on more than one row: ${I.repList.map(esc).join(', ')}${I.rep>8?' …':''}. Choose below how they should be counted.</p>`:'')+
+ `<div class="row"><label>Barcode on several rows <select onchange="ohSet('ohDup',this.value)"><option value="sum" ${(S.cfg.ohDup||'sum')==='sum'?'selected':''}>Add the rows together</option><option value="last" ${S.cfg.ohDup==='last'?'selected':''}>Use the last row only</option></select></label><label>Stock quantity <select onchange="ohSet('ohBasis',this.value)"><option value="file" ${(S.cfg.ohBasis||'file')==='file'?'selected':''}>Balance column from the file</option><option value="calc" ${S.cfg.ohBasis==='calc'?'selected':''}>Calculated: opening + purchase − sales ± transfers ± adjustment</option></select></label></div>`)}
+async function loadFoot(f){let n=0;for(const r of await rd(f)){const d=pd(r.date??r.starttime??r.time??r.day??Object.values(r)[0]),v=num(r.footfall??r.visitors??r.count??r.in??Object.values(r)[1]);if(d){S.cfg.foot[d]=v;n++}}save();return n+' footfall days loaded'}
+async function loadDDR(f){const set=new Set();for(const r of await rdRaw(f))for(const c of r)if(c)set.add(String(c).trim().toLowerCase());S.cfg.disp=[...set];save();return S.cfg.disp.length+' display entries loaded'}
+let AUDF=null,AM={bc:0,qty:-1,hd:true},AS='all',ABAG=true,AFLT='all';
+const colL=i=>{let n='';i++;while(i>0){const m=(i-1)%26;n=String.fromCharCode(65+m)+n;i=Math.floor((i-1)/26)}return n};
+function audHeads(){const r=AUDF.raw[0]||[];return AM.hd?r.map((x,i)=>String(x).trim()||'Column '+colL(i)):r.map((_,i)=>'Column '+colL(i))}
+function audAuto(){const r0=AUDF.raw[0]||[];AM.hd=!/^\d{5,}$/.test(String(r0[0]).trim());const H=audHeads();let b=H.findIndex(h=>/bar\s*code|^code$|item\s*code|\bean\b|\bupc\b|\bsku\b|scan/i.test(h));AM.bc=b<0?0:b;AM.qty=H.findIndex((h,i)=>i!==AM.bc&&/qty|quantity|count|scanning|scanned|scan|actual|physical|pcs|pieces|units|^no\b/i.test(h));if(AM.qty<0){const body=AUDF.raw.slice(AM.hd?1:0,300);AM.qty=H.findIndex((h,i)=>i!==AM.bc&&body.some(r=>String(r[i]??'').trim()!=='')&&body.every(r=>{const v=String(r[i]??'').trim();return v===''||/^\d{1,5}$/.test(v)}))}}
+async function loadAudit(f){const a=await rdRaw(f),rows=a.filter(r=>r.some(c=>String(c??'').trim()!==''));if(!rows.length)throw new Error('The file is empty');AUDF={name:f.name,raw:rows};AFLT='all';audAuto();return rows.length+' rows read from '+f.name}
+const nbc=x=>String(x??'').trim().replace(/^['"`]+|['"`]+$/g,'').replace(/\s+/g,'').replace(/\.0+$/,'').toUpperCase(),nz=x=>/^\d+$/.test(x)?x.replace(/^0+(?=\d)/,''):x;
+function audCalc(){if(!AUDF)return null;const body=AUDF.raw.slice(AM.hd?1:0),cm={};
+ for(const r of body){const b=nbc(r[AM.bc]);if(!b)continue;const q=AM.qty<0?1:num(r[AM.qty]);if(!q&&String(r[AM.qty]??'').trim()==='')continue;cm[b]=(cm[b]||0)+q}
+ const sx={},sz={},dsg={};S.oh.forEach(r=>{const k=nbc(r.bc);if(!k)return;if(sx[k]){sx[k].bal+=r.bal;return}sx[k]=Object.assign({},r);sz[nz(k)]=sx[k]});
+ S.oh.forEach(r=>{const d=String(r.des||'').trim().toLowerCase();if(d)dsg[d]=1});
+ const got={},un=[];let cntAll=0,cntHit=0;
+ for(const b in cm){cntAll+=cm[b];const r=sx[b]||sz[nz(b)];if(r){const k=nbc(r.bc);got[k]=(got[k]||0)+cm[b];cntHit+=cm[b]}else{let h='';if(/^\d(\.\d+)?E\+?\d+$/.test(b))h='Excel turned this barcode into scientific notation. Format the column as Text and re-save.';else if(dsg[b.toLowerCase()])h='Looks like a design number, not a barcode.';else{const m=Object.keys(sx).find(k=>k.length>=5&&b.length>=5&&(k.endsWith(b)||b.endsWith(k)));if(m)h='Possible match: '+m}un.push([b,cm[b],h])}}
+ let scope=Object.values(sx).filter(r=>!ABAG||NB(r));
+ if(AS==='scanned')scope=scope.filter(r=>nbc(r.bc) in got);
+ else if(AS==='designs'){const ds=new Set(Object.keys(got).map(k=>String(sx[k].des||'').trim().toLowerCase()).filter(Boolean));scope=scope.filter(r=>ds.has(String(r.des||'').trim().toLowerCase())||(nbc(r.bc) in got))}
+ const rows=[];let sh=0,ex=0,vs=0,ve=0,ok=0,sysT=0,cnt=0;
+ scope.forEach(r=>{const c=got[nbc(r.bc)]||0,d=c-r.bal;sysT+=r.bal;cnt+=c;if(!d){ok++;return}rows.push([r,c,d]);if(d<0){sh-=d;vs-=d*r.pr}else{ex+=d;ve+=d*r.pr}});
+ rows.sort((a,b)=>Math.abs(b[2]*b[0].pr)-Math.abs(a[2]*a[0].pr));
+ return{rows,un,sh,ex,vs,ve,ok,sysT,cnt,nScope:scope.length,cntAll,cntHit,nCm:Object.keys(cm).length,hit:Object.keys(got).length,acc:sysT?Math.max(0,1-(sh+ex)/sysT):0}}
+window.audSet=(k,v)=>{if(k==='bc'||k==='qty')AM[k]=+v;else if(k==='hd'){AM.hd=!!v;audAuto2()}else if(k==='scope')AS=v;else if(k==='bag')ABAG=!!v;else if(k==='flt')AFLT=v;draw()};
+function audAuto2(){const H=audHeads();if(AM.bc>=H.length)AM.bc=0;if(AM.qty>=H.length)AM.qty=-1}
+window.audSample=async()=>{await saveX('Audit-Count-Sample.xlsx',[['Count',[['Barcode','Qty']]],['How to fill',[['How to fill the Count sheet',''],['',''],['Step 1','Type or paste one barcode per row in column A of the Count sheet. Do not change the header row (Barcode, Qty).'],['Step 2','Type the quantity you counted for that barcode in column B.'],['Step 3','If you scanned the same barcode more than once, you can repeat the row. The quantities are added together.'],['Step 4','Zeros at the start of a barcode are fine, they are ignored.'],['Step 5','Save the file and upload it in the Audit tab. CSV files work too.'],['',''],['Example','Barcode','Qty'],['','12345','2'],['','12346','1'],['','12347','5']]]]);badge('Sample sheet downloaded')};window.audDl=async()=>{const A=audCalc();if(!A)return;await saveX('Stock-Audit-'+today()+'.xlsx',[['Summary',[['Measure','Value'],['System stock (units)',A.sysT],['Counted (units matched)',A.cnt],['Unit accuracy',pc(A.acc)],['Short units',A.sh],['Short value',A.vs],['Excess units',A.ex],['Excess value',A.ve],['Barcodes matching',A.ok],['Counted barcodes not in system',A.un.length]]],['Variances',[['Barcode','Design','Item','Colour','Size','System','Counted','Difference','Retail price','Value difference']].concat(A.rows.map(([r,c,d])=>[r.bc,r.des,r.nm,r.col,r.sz,r.bal,c,d,r.pr,d*r.pr]))],['Not in system',[['Barcode','Qty counted','Hint']].concat(A.un)]])}
+
+const months=()=>[...new Set(S.dsr.map(r=>r.d.slice(0,7)))].sort();
+const val=r=>$('#gst').value==='ex'?r.ex:r.net;
+let per='month';
+const addD=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+const wk0=d=>addD(d,-((new Date(d+'T00:00:00Z').getUTCDay()+6)%7));
+const rng=()=>per==='day'?[mon,mon]:per==='week'?[mon,addD(mon,6)]:per==='year'?[mon+'-01-01',mon+'-12-31']:[mon+'-01',mon+'-31'];
+const inR=d=>{const r=rng();return d>=r[0]&&d<=r[1]};
+const opts=()=>{const ds=[...new Set(S.dsr.map(r=>r.d))].sort();if(per==='day')return ds.map(d=>[d,d]);if(per==='year')return [...new Set(ds.map(d=>d.slice(0,4)))].map(y=>[y,y]);if(per==='week')return [...new Set(ds.map(wk0))].map(s=>[s,s+' to '+addD(s,6)]);return [...new Set(ds.map(d=>d.slice(0,7)))].map(m=>[m,m])};
+let MRC=null;const mrows=()=>{const k=per+'|'+mon;if(MRC&&MRC.k===k&&MRC.a===S.dsr&&MRC.n===S.dsr.length)return MRC.r;const x=S.dsr.filter(r=>inR(r.d));MRC={k,a:S.dsr,n:S.dsr.length,r:x};return x};
+let RB=new Set();
+function retBills(){const t={},h=new Set();for(const r of S.dsr){t[r.b]=(t[r.b]||0)+r.net;if(r.ret)h.add(r.b)}return new Set([...h].filter(b=>t[b]<(S.cfg.rt||1000)))}
+const days=()=>[...new Set(mrows().map(r=>r.d))].sort();
+function card(t,h){return `<div class="card"><h3>${t}</h3>${h}</div>`}
+function table(h,rows,cls=[]){return `<div class="wrap"><table><tr>${h.map((x,i)=>`<th class="${cls[i]||''}">${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((x,i)=>`<td class="${cls[i]||''}">${x}</td>`).join('')}</tr>`).join('')}</table></div>`}
+function bars(data,h=150,col='var(--acc)',tgt){const w=Math.max(data.length*22,300),mx=Math.max(...data.map(d=>d[1]),tgt||0,1);
+ return `<div class="wrap"><svg viewBox="0 0 ${w} ${h+22}" width="${w}" height="${h+22}" role="img" aria-label="Bar chart">${data.map((d,i)=>{const bh=d[1]/mx*h;return `<rect x="${i*22+3}" y="${h-bh}" width="16" height="${bh}" rx="3" fill="${col}"><title>${d[0]}: ${f0(d[1])}</title></rect><text x="${i*22+11}" y="${h+14}" font-size="9" text-anchor="middle" fill="var(--mut)">${d[0].slice(-2)}</text>`}).join('')}${tgt?`<line x1="0" x2="${w}" y1="${h-tgt/mx*h}" y2="${h-tgt/mx*h}" stroke="var(--acc2)" stroke-dasharray="4 3"/>`:''}</svg></div>`}
+const prog=(p,c)=>`<div class="bar"><i style="width:${Math.min(100,p*100)}%;background:${c||'var(--acc)'}"></i></div>`;
+const tgtM=()=>per!=='month'?{co:0,st:{}}:(S.cfg.tgt[mon]=S.cfg.tgt[mon]||{co:0,st:{}});
+function agg(rows,kf){const m={};for(const r of rows){const k=kf(r),o=m[k]=m[k]||{k,q:0,v:0,b:new Set(),n:r.nm,col:r.col,cat:r.cat,dep:r.dep};o.q+=r.q;o.v+=val(r);if(!RB.has(r.b))o.b.add(r.b)}return Object.values(m)}
+const stockBy=()=>{const m={};for(const r of S.oh){const o=m[r.des]=m[r.des]||{bal:0,sz:{},pr:r.pr};o.bal+=r.bal;if(r.bal)o.sz[r.sz]=(o.sz[r.sz]||0)+r.bal}return m};
+const isProd=d=>!/gift|bag/i.test(d.dep+d.cat);
+var TPC='';
+function top25(c){const st=stockBy();return agg(mrows().filter(r=>isProd(r)&&(!c||r.cat===c)),r=>r.des).filter(x=>x.q>0).sort((a,b)=>b.q-a.q||b.v-a.v).slice(0,25).map(x=>({...x,st:st[x.k]}))}
+
+const V={};
+V.ov=()=>{const R=mrows(),sales=R.reduce((a,r)=>a+val(r),0),q=R.reduce((a,r)=>a+r.q,0),b=new Set(R.filter(r=>!RB.has(r.b)).map(r=>r.b)).size,ret=R.filter(r=>r.ret).reduce((a,r)=>a+Math.abs(val(r)),0),dc=R.reduce((a,r)=>a+Math.max(0,r.disc),0);
+ const T=tgtM(),dy=days(),dd=agg(R,r=>r.d).sort((a,b)=>a.k<b.k?-1:1),dim=new Date(+mon.slice(0,4),+mon.slice(5),0).getDate(),last=+(dy.slice(-1)[0]||'00').slice(-2);
+ const cats=agg(R,r=>r.cat).sort((a,b)=>b.v-a.v).slice(0,8),tot=cats.reduce((a,c)=>a+c.v,0)||1;
+ return `<div class="grid k">${[['Net sales','Rs '+M(sales)],['Units sold',f0(q)],['Bills',f0(b)],['Avg bill','Rs '+f0(sales/(b||1))],['Units / bill',(q/(b||1)).toFixed(2)],['Discount given','Rs '+M(dc)],['Returns','Rs '+M(ret)],['Target achieved',T.co?pc(sales/T.co):'set target']].map(x=>`<div class="card kpi"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>
+ <div class="grid two" style="margin-top:14px">${card('Company target'+(per==='month'?' for '+mon:' (switch to Month view to set it)'),`<div class="row"><input type="number" id="co" value="${T.co||''}" placeholder="Monthly target"><button class="btn" onclick="setCo()">Save</button></div>${T.co?`${prog(sales/T.co)}<p class="note">Rs ${f0(sales)} of Rs ${f0(T.co)}. Expected by day ${last}: Rs ${f0(T.co*last/dim)}. Month-end run rate: Rs ${f0(sales/(last||1)*dim)}.</p>`:'<p class="note">Enter this month’s company target to see pace.</p>'}`)}
+ ${card('Sales by category',table(['Category','Sales','Share'],cats.map(c=>[esc(c.k),f0(c.v),pc(c.v/tot)]),['','n','n']))}</div>
+ <div class="card" style="margin-top:14px"><h3>Daily sales</h3>${bars(dd.map(d=>[d.k,d.v]),170,'var(--acc)')}</div>`};
+window.setCo=()=>{tgtM().co=num($('#co').value);save();draw()};
+
+window.topCat=v=>{TPC=v;draw()};
+V.top=()=>{const L=top25(TPC),lowS=3,cs=[...new Set(mrows().filter(isProd).map(r=>r.cat))].filter(Boolean).sort();return `<h2>Top 25 designs with stock${TPC?': '+esc(TPC):''}</h2><div class="row"><span>Category</span><select data-free onchange="topCat(this.value)"><option value="">All categories</option>${cs.map(c=>`<option ${c===TPC?'selected':''}>${esc(c)}</option>`).join('')}</select></div><p class="note">Ranked by units sold in ${mon}. Stock comes from your latest OH file (gift boxes and bags excluded).</p>`+card('',table(['#','Design','Item','Units','Sales','Stock now','Sizes in stock','Sell-through','Status'],L.map((x,i)=>{const s=x.st?x.st.bal:null,tt=s===null?null:x.q/(x.q+s);return [i+1,esc(x.k),esc(x.n),f0(x.q),f0(x.v),s===null?'—':f0(s),x.st?Object.entries(x.st.sz).map(e=>e[0]+':'+e[1]).join(' '):'',tt===null?'':pc(tt),s===null?'<span class="tag warn">no stock data</span>':s<=0?'<span class="tag bad">Out of stock</span>':s<=lowS?'<span class="tag warn">Low – reorder</span>':'<span class="tag good">OK</span>']}),['n','','','n','n','n','','n','']))};
+
+V.stf=()=>{const R=mrows(),T=tgtM(),A=agg(R,r=>r.sp).sort((a,b)=>b.v-a.v),dy=days(),dim=new Date(+mon.slice(0,4),+mon.slice(5),0).getDate(),last=+(dy.slice(-1)[0]||'00').slice(-2);
+ return `<h2>Sales staff</h2><p class="note">Set each person’s monthly target. Mark someone as Left and they drop out of the active ranking but their past sales stay. Pace line = target × days passed ÷ days in month.</p>`+card('',table(['Staff','Status','Sales','Units','Bills','Avg bill','Target','Achieved','vs pace',''],A.map(a=>{const t=T.st[a.k]||0,off=S.cfg.off[a.k],p=t?a.v/t:0,pace=t*last/dim;return [esc(a.k),`<select onchange="setOff('${esc(a.k).replace(/'/g,"\\'")}',this.value)"><option value="0">Active</option><option value="1" ${off?'selected':''}>Left</option></select>`,f0(a.v),f0(a.q),a.b.size,f0(a.v/(a.b.size||1)),`<input type="number" value="${t||''}" onchange="setSt('${esc(a.k).replace(/'/g,"\\'")}',this.value)">`,t?pc(p):'—',t?(a.v>=pace?'<span class="tag good">Ahead</span>':'<span class="tag bad">Behind '+M(pace-a.v)+'</span>'):'',t?prog(p,p>=1?'var(--good)':'var(--acc)'):'']}),['','','n','n','n','n','','n','',''])) +`<p class="note">Sum of staff targets: Rs ${f0(Object.values(T.st).reduce((a,b)=>a+b,0))} · Company target: Rs ${f0(T.co)}</p>`};
+window.setOff=(k,v)=>{S.cfg.off[k]=v==='1';save()};window.setSt=(k,v)=>{tgtM().st[k]=num(v);save();draw()};
+
+function stockIssues(){const out=[];for(const r of S.oh){const c=r.op+r.pu-r.sl+r.ti-r.to+r.adj;if(Math.abs(c-r.bal)>0)out.push([r,'Balance ≠ opening + purchase − sales ± transfers ('+c+' expected)']);if(r.adj)out.push([r,'Adjustment of '+r.adj+' units']);if(r.bal<0)out.push([r,'Negative stock']);if(r.hold>0)out.push([r,'On hold: '+r.hold])}
+ const d={};if(S.cfg.gap)for(const r of S.dsr)if(r.d>=S.cfg.ohFrom&&r.d<=S.cfg.ohTo)d[r.bc]=(d[r.bc]||0)+r.q;const seen=new Set();
+ for(const r of S.oh){seen.add(r.bc);const q=d[r.bc]||0;if(S.cfg.gap&&q!==r.sl)out.push([r,`DSR shows ${q} sold, stock report shows ${r.sl} — gap of ${r.sl-q} not explained by sales`])}
+ for(const b in d)if(!seen.has(b)&&d[b]&&!/bag|pack/i.test(b))out.push([{bc:b,des:'(not in stock file)',nm:'',sz:'',col:''},`DSR sold ${d[b]} but barcode missing from stock report`]);return out}
+V.stk=()=>{const t=k=>S.oh.reduce((a,r)=>a+r[k],0),I=stockIssues();
+ return `<h2>Stock movement</h2><div class="grid k">${[['Opening',t('op')],['Purchase',t('pu')],['Sales',t('sl')],['Transfer in',t('ti')],['Transfer out',t('to')],['Adjustments',t('adj')],['Closing',t('bal')],['Stock value (retail, all)','Rs '+M(S.oh.reduce((a,r)=>a+r.bal*r.pr,0))],['Shopping bags & packaging (units)',S.oh.filter(r=>!NB(r)).reduce((a,r)=>a+r.bal,0)],['Remaining stock (units)',S.oh.filter(NB).reduce((a,r)=>a+r.bal,0)],['Remaining stock value','Rs '+M(S.oh.filter(NB).reduce((a,r)=>a+r.bal*r.pr,0))]].map(x=>`<div class="card kpi"><b>${typeof x[1]==='number'?f0(x[1]):x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>
+ <div class="card" style="margin-top:14px"><h3>Variations to look at: ${I.length}</h3><div class="row"><span>Stock report period</span><input type="date" value="${S.cfg.ohFrom}" onchange="S.cfg.ohFrom=this.value;save();draw()"><input type="date" value="${S.cfg.ohTo}" onchange="S.cfg.ohTo=this.value;save();draw()"><label><input type="checkbox" ${S.cfg.gap?'checked':''} onchange="S.cfg.gap=this.checked;save();draw()"> Also compare with DSR sales for these dates</label></div><p class="note">Flags anything that moves stock other than a sale: formula mismatch, adjustments, negatives, holds, and gaps between your DSR and the stock report for the dates above.</p>${I.length?table(['Barcode','Design','Item','Size','Issue'],I.slice(0,200).map(([r,m])=>[r.bc,esc(r.des),esc(r.nm),esc(r.sz),`<span class="tag bad">${esc(m)}</span>`])):'<p><span class="tag good">All clear</span> No unexplained variation found.</p>'}</div>`};
+
+V.kpi=()=>{const dy=days(),R=mrows(),F=S.cfg.foot,D={};for(const r of R){const o=D[r.d]=D[r.d]||{v:0,q:0,b:new Set()};o.v+=val(r);o.q+=r.q;if(!RB.has(r.b))o.b.add(r.b)}
+ let ff=0,bb=0,vv=0;const rows=dy.map(d=>{const o=D[d],f=F[d]||0;if(f){ff+=f;bb+=o.b.size;vv+=o.v}return [d,`<input type="number" value="${f||''}" onchange="setFt('${d}',this.value)">`,o.b.size,f?pc(o.b.size/f):'—',f0(o.v),f0(o.v/(o.b.size||1)),(o.q/(o.b.size||1)).toFixed(2),f?f0(o.v/f):'—']});
+ return `<h2>KPIs from footfall</h2><div class="row"><span>Upload footfall CSV or Excel (columns: Date, Footfall)</span><input type="file" accept=".csv,.xlsx,.xls,.xlsm" onchange="up(loadFoot,this)"></div><div class="grid k">${[['Footfall',f0(ff)],['Conversion',pc(bb/(ff||1))],['Sales per visitor','Rs '+f0(vv/(ff||1))]].map(x=>`<div class="card kpi"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div><div class="card" style="margin-top:14px"><h3>Daily footfall entry</h3><p class="note">Conversion = bills ÷ footfall. Only days with footfall are counted in the totals above.</p>${table(['Date','Footfall','Bills','Conversion','Sales','Avg bill','Units/bill','Sales/visitor'],rows,['','','n','n','n','n','n','n'])}</div>`};
+window.setFt=(d,v)=>{S.cfg.foot[d]=num(v);save();draw()};
+
+V.aud=()=>{let h='<h2>Audit result</h2><div class="row"><span>Upload physical count (CSV or Excel: Barcode, optional Qty)</span><button class="btn" data-free onclick="audSample()">⬇ Download sample sheet (Excel)</button><input type="file" accept=".csv,.xlsx,.xls,.xlsm" onchange="up(loadAudit,this)"></div>';
+ if(!AUDF)return h+'<p class="note">Scan list: one barcode per row (counted once per row) or with a Qty column. Compared against closing stock in your OH file. If you upload only part of the shop, choose a smaller scope after uploading.</p>';
+ if(!S.oh.length)return h+'<p class="note">Upload your OH stock file in the Data tab first, then come back.</p>';
+ const A=audCalc(),H=audHeads(),opt=(sel,none)=>(none?`<option value="-1" ${sel<0?'selected':''}>(none: count each row as 1)</option>`:'')+H.map((x,i)=>`<option value="${i}" ${i===sel?'selected':''}>${esc(x)}</option>`).join(''),
+ rate=A.nCm?A.hit/A.nCm:0,rc=rate>=.97?'good':rate>=.85?'warn':'bad',
+ map=`<div class="card" style="margin-bottom:14px"><h3>How the file is read: ${esc(AUDF.name)}</h3><div class="row"><label>Barcode column <select data-free onchange="audSet('bc',this.value)">${opt(AM.bc,0)}</select></label><label>Qty column <select data-free onchange="audSet('qty',this.value)">${opt(AM.qty,1)}</select></label><label><input data-free type="checkbox" ${AM.hd?'checked':''} onchange="audSet('hd',this.checked)"> First row is a header</label></div><div class="row"><label>Compare against <select data-free onchange="audSet('scope',this.value)"><option value="all" ${AS==='all'?'selected':''}>Whole shop (uncounted stock = short)</option><option value="designs" ${AS==='designs'?'selected':''}>Only designs that were scanned (all sizes)</option><option value="scanned" ${AS==='scanned'?'selected':''}>Only barcodes that were scanned</option></select></label><label><input data-free type="checkbox" ${ABAG?'checked':''} onchange="audSet('bag',this.checked)"> Ignore shopping bags &amp; packaging</label></div><p class="note"><span class="tag ${rc}">${f0(A.hit)} of ${f0(A.nCm)} counted barcodes found in system (${pc(rate)})</span> ${rate<.97?'Barcodes that are not found are listed at the bottom with hints. If most are missing, check the Barcode column above.':''}${AM.qty<0?' No Qty column chosen, so every row counts as 1 unit.':''}</p>${table(H.map(esc),AUDF.raw.slice(AM.hd?1:0,(AM.hd?1:0)+4).map(r=>H.map((_,i)=>esc(r[i]??''))))}</div>`,
+ pct=A.acc,ac=pct>=.98?'g':pct>=.95?'a':'r';
+ const kp=KP([['System stock',f0(A.sysT),{c:'b'}],['Counted (matched)',f0(A.cnt),{c:'t'}],['Unit accuracy',pc(pct),{c:ac,n:pct>=.98?'▲ good':pct>=.95?'● needs attention':'▼ poor'}],['Short units',f0(A.sh),{c:A.sh?'r':'g'}],['Short value','Rs '+f0(A.vs),{c:A.vs?'r':'g'}],['Excess units',f0(A.ex),{c:A.ex?'a':'g'}],['Excess value','Rs '+f0(A.ve),{c:A.ve?'a':'g'}],['Barcodes matching',f0(A.ok)+' / '+f0(A.nScope),{c:'g'}],['Not in system',f0(A.un.length),{c:A.un.length?(rate<.85?'r':'a'):'g'}]]);
+ const L=A.rows.filter(x=>AFLT==='short'?x[2]<0:AFLT==='excess'?x[2]>0:true),cap=500,btn=(k,t)=>`<button data-free class="${AFLT===k?'on':''}" onclick="audSet('flt','${k}')">${t}</button>`;
+ return h+map+kp+`<div class="card" style="margin-top:14px"><h3>Variances (largest value first)</h3><div class="sub">${btn('all','All ('+f0(A.rows.length)+')')}${btn('short','Short')}${btn('excess','Excess')}<button class="btn" data-free onclick="audDl()" style="margin-left:auto">⬇ Download full audit (Excel)</button></div>${table(['Barcode','Design','Item','Size','System','Counted','Diff','Value'],L.slice(0,cap).map(([r,c,d])=>[r.bc,esc(r.des),esc(r.nm),esc(r.sz),r.bal,c,`<span class="tag ${d<0?'bad':'warn'}">${d>0?'+':''}${f0(d)}</span>`,`<span style="color:var(${d<0?'--bad':'--amb'});font-weight:700">${f0(d*r.pr)}</span>`]),['','','','','n','n','n','n'])}${L.length>cap?`<p class="note">Showing the top ${cap} of ${f0(L.length)}. The Excel download has every row.</p>`:''}</div>`+
+ (A.un.length?`<div class="card" style="margin-top:14px"><h3>Counted but not in system (${f0(A.un.length)})</h3>${table(['Barcode','Qty counted','Hint'],A.un.slice(0,cap).map(x=>[esc(x[0]),f0(x[1]),esc(x[2])||'—']),['','n',''])}${A.un.length>cap?`<p class="note">Showing the first ${cap}. The Excel download has all of them.</p>`:''}</div>`:'')};
+
+V.dsp=()=>{const D=new Set(S.cfg.disp),st=stockBy(),has=x=>D.has(String(x.k).toLowerCase()),L=top25();
+ let h='<h2>Display check (DDR)</h2><div class="row"><span>Upload DDR / display list (CSV or Excel)</span><input type="file" accept=".csv,.xlsx,.xls,.xlsm" onchange="up(loadDDR,this)"></div>';if(!D.size)return h+'<p class="note">Any column that holds design numbers or barcodes works.</p>';
+ const sold=agg(S.dsr.filter(isProd),r=>r.des),sm={};sold.forEach(x=>sm[x.k]=x);const T25=new Set(L.map(x=>x.k));
+ const bal=(d)=>st[d]?st[d].bal:0,sug=Object.keys(st).filter(d=>!D.has(d.toLowerCase())&&!T25.has(d)&&bal(d)>=3&&isProd(S.oh.find(r=>r.des===d)||{dep:'',cat:''})).map(d=>({d,s:bal(d),q:(sm[d]||{}).q||0,nm:(S.oh.find(r=>r.des===d)||{}).nm})).sort((a,b)=>b.q-a.q||b.s-a.s).slice(0,100);
+ const on=L.filter(has).length,dead=[...D].filter(k=>st[Object.keys(st).find(z=>z.toLowerCase()===k)]&&bal(Object.keys(st).find(z=>z.toLowerCase()===k))<=0);
+ return h+`<div class="grid k"><div class="card kpi"><b>${on} / ${L.length}</b><span>Top 25 on display</span></div><div class="card kpi"><b>${L.length-on}</b><span>Top sellers missing</span></div><div class="card kpi"><b>${dead.length}</b><span>Displayed but out of stock</span></div></div><div class="grid two" style="margin-top:14px">${card('Top 25 on display?',table(['Design','Units','Stock','Display'],L.map(x=>[esc(x.k),x.q,x.st?x.st.bal:0,has(x)?'<span class="tag good">On display</span>':'<span class="tag bad">Not displayed</span>']),['','n','n','']))}${card('What else to display',`<p class="note">In stock (3+ units), not on display, not in top 25. Best past sellers first.</p>`+table(['Design','Item','Stock','Sold (all)'],sug.map(x=>[esc(x.d),esc(x.nm),x.s,x.q]),['','','n','n']))}</div>`+(dead.length?card('Replace: displayed but no stock',table(['Design'],dead.map(d=>[esc(d)]))):'')};
+
+V.dat=()=>{const dz=(t,p,fn,m)=>`<div class="drop"><b>${t}</b><p>${p}</p><input type="file" accept=".csv,.xlsx,.xls,.xlsm" ${m?'multiple':''} onchange="up(${fn},this)"></div>`,dr=S.dsr.map(r=>r.d).sort();
+ return `<h2>Data</h2><p class="note">Files are read in your browser and saved on this device only. Upload new DSRs any time; duplicate lines are skipped.</p><div class="grid two">${dz('SOWEARS F-10 DSR','Daily sales files (CSV or Excel). Select many at once.','loadDSR',1)}${dz('SOWEARS F-10 stock (OH)','Latest on-hand file replaces the old one.','loadOH')}${dz('Footfall','CSV or Excel with Date, Footfall. Or type it in the KPIs tab.','loadFoot')}</div>
+ <div class="card" style="margin-top:14px"><h3>Loaded</h3><p>DSR: ${S.dsr.length} lines${dr.length?', '+dr[0]+' to '+dr.slice(-1)[0]:''} · Stock rows: ${S.oh.length} · Footfall days: ${Object.keys(S.cfg.foot).length}</p><button class="btn" onclick="clearAll()">Clear all data</button></div>`};
+
+const enc=k=>encodeURIComponent(k).replace(/'/g,'%27');
+window.addStaff=()=>{const n=$('#ns').value.trim();if(!n)return;S.cfg.extra=S.cfg.extra||[];if(!S.cfg.extra.includes(n))S.cfg.extra.push(n);save();draw()};
+window.setAuto=v=>{tgtM().auto=v;save();draw()};
+window.setOff2=(k,v)=>{S.cfg.off[decodeURIComponent(k)]=v==='1';save();draw()};
+window.setSt2=(k,v)=>{tgtM().st[decodeURIComponent(k)]=num(v);save();draw()};
+V.stf=()=>{const R=mrows(),T=tgtM(),A=agg(R,r=>r.sp),nm=new Set(A.map(a=>a.k));(S.cfg.extra||[]).forEach(n=>{if(!nm.has(n))A.push({k:n,q:0,v:0,b:new Set()})});A.sort((a,b)=>b.v-a.v);
+ const act=A.filter(a=>!S.cfg.off[a.k]),tf=k=>T.auto?(S.cfg.off[k]?0:(T.co||0)/(act.length||1)):(T.st[k]||0),dy=days(),dim=new Date(+mon.slice(0,4),+mon.slice(5),0).getDate(),last=+(dy.slice(-1)[0]||'00').slice(-2);
+ return `<h2>Sales staff</h2><div class="row"><input id="ns" placeholder="New staff name"><button class="btn" onclick="addStaff()">Add staff</button></div><div class="row"><label><input type="checkbox" ${T.auto?'checked':''} onchange="setAuto(this.checked)"> Auto-divide company target equally among active staff (${act.length} active${T.co?', Rs '+f0(T.co/(act.length||1))+' each':', set company target in Overview'})</label></div><p class="note">New staff also appear on their own once their name shows up in a DSR. Use Add staff to list someone before their first sale (spell the name exactly as POS does). Mark Left and they leave the split; the rest share the target again. Pace = target × days passed ÷ days in month.</p>`+card('',table(['Staff','Status','Sales','Units','Bills','Avg bill','Target','Achieved','Remaining','Days left','Required / day','vs pace',''],A.map(a=>{const t=tf(a.k),off=S.cfg.off[a.k],p=t?a.v/t:0,pace=t*last/dim;return [esc(a.k),`<select onchange="setOff2('${enc(a.k)}',this.value)"><option value="0">Active</option><option value="1" ${off?'selected':''}>Left</option></select>`,f0(a.v),f0(a.q),a.b.size,f0(a.v/(a.b.size||1)),T.auto?f0(t):`<input type="number" value="${t||''}" onchange="setSt2('${enc(a.k)}',this.value)">`,t?pc(p):'—',t?f0(Math.max(0,t-a.v)):'—',t?(dim-last):'—',t?(dim-last>0?f0(Math.max(0,t-a.v)/(dim-last)):(a.v>=t?'Done':'Missed')):'—',t?(a.v>=pace?'<span class="tag good">Ahead</span>':'<span class="tag bad">Behind '+M(pace-a.v)+'</span>'):'',t?prog(p,p>=1?'var(--good)':'var(--acc)'):'']}),['','','n','n','n','n','','n','n','n','n','','']))+`<p class="note">Sum of staff targets: Rs ${f0(A.reduce((s,a)=>s+tf(a.k),0))} · Company target: Rs ${f0(T.co)}</p>`};
+const kOld=V.kpi;V.kpi=()=>`<div class="card" style="margin-bottom:14px"><div class="row" style="margin:0"><span>Return rule: an invoice with a return line and total below Rs</span><input type="number" value="${S.cfg.rt||1000}" onchange="S.cfg.rt=num(this.value)||1000;save();draw()"><span class="note">counts as a return invoice (not a bill, not in conversion). At or above it counts as a normal invoice. Return invoices this period: ${retStats().rc}</span></div></div>`+kOld();
+function stat(R){const b=new Set(R.filter(r=>!RB.has(r.b)).map(r=>r.b)),o={v:0,q:0,n:b.size,d:0,l:0};R.forEach(r=>{o.v+=val(r);o.q+=r.q;if(!r.ret){o.d+=Math.max(0,r.disc);o.l+=r.ex+Math.max(0,r.disc)}});return o}
+function invCard(){if(!S.oh.length)return '';const bg=r=>/bag/i.test(r.dep+' '+r.cat),gb=r=>/gift|pack/i.test(r.dep+' '+r.cat),P=S.oh.filter(r=>!bg(r)&&!gb(r)),B=S.oh.filter(bg),sm=(L,f)=>L.reduce((a,r)=>a+f(r),0),dp={};P.forEach(r=>{const o=dp[r.dep]=dp[r.dep]||[r.dep,0,0];o[1]+=r.bal;o[2]+=r.bal*r.pr});
+ return `<div class="grid two" style="margin-top:14px">${card('Inventory excluding shopping bags & packaging',`<div class="grid k"><div class="kpi"><b>${f0(sm(P,r=>r.bal))}</b><span>Units in stock</span></div><div class="kpi"><b>Rs ${f0(sm(P,r=>r.bal*r.pr))}</b><span>Value at retail price</span></div></div><p class="note">Bags only: ${f0(sm(B,r=>r.bal))} units, Rs ${f0(sm(B,r=>r.bal*r.pr))}. Stock as per latest OH file.</p>`+table(['Department','Units','Retail value'],Object.values(dp).sort((a,b)=>b[2]-a[2]).map(x=>[esc(x[0]),f0(x[1]),f0(x[2])]),['','n','n']))}${discCard()}</div>`}
+function discCard(){const R=mrows().filter(r=>!r.ret&&isProd(r)),F=R.filter(r=>r.disc<=0),D=R.filter(r=>r.disc>0),a=[F,D,R].map(L=>({q:L.reduce((s,r)=>s+r.q,0),v:L.reduce((s,r)=>s+val(r),0),d:L.reduce((s,r)=>s+Math.max(0,r.disc),0),l:L.reduce((s,r)=>s+r.ex+Math.max(0,r.disc),0)}));
+ const row=(n,x)=>[n,f0(x.q),pc(x.q/(a[2].q||1)),f0(x.v),pc(x.v/(a[2].v||1)),f0(x.q?x.v/x.q:0),f0(x.d),pc(x.l?x.d/x.l:0)];
+ return card('SOWEARS F-10: full price vs discounted ('+mon+')',table(['','Units','Unit share','Sales','Sales share','Avg / unit','Discount Rs','Disc %'],[row('Full price',a[0]),row('Discounted',a[1]),row('Total',a[2])],['','n','n','n','n','n','n','n'])+'<p class="note">Sold lines only (returns, bags and packaging excluded). Discount % = discount ÷ list price.</p>')}
+function wkCard(){const ds=[...new Set(S.dsr.map(r=>r.d))].sort();if(!ds.length)return '';const e=new Date(ds.slice(-1)[0]+'T00:00:00Z'),ds_=i=>new Date(e-i*864e5).toISOString().slice(0,10),win=n=>{const s=new Set(Array.from({length:7},(_,i)=>ds_(n+i)));return S.dsr.filter(r=>s.has(r.d))};
+ const W=stat(win(0)),P=stat(win(7)),rows=[6,5,4,3,2,1,0].map(i=>{const d=ds_(i),o=stat(S.dsr.filter(r=>r.d===d)),f=S.cfg.foot[d]||0;return [d,f0(o.v),o.n,f0(o.q),f0(o.v/(o.n||1)),(o.q/(o.n||1)).toFixed(2),pc(o.l?o.d/o.l:0),f||'—',f?pc(o.n/f):'—']});
+ const ch=v=>P.v?((v/P.v-1)*100).toFixed(1)+'% vs previous 7 days':'';
+ const lb='vs previous 7 days',avgD=W.v/7,sc=v=>v>=avgD?'var(--good)':v>=avgD*.8?'var(--amb)':'var(--bad)',kp=[['Sales','Rs '+M(W.v),cmp(W.v,P.v,0,'· was Rs '+M(P.v))],['Units',f0(W.q),cmp(W.q,P.q,0,'· was '+f0(P.q))],['Bills',W.n,cmp(W.n,P.n,0,'· was '+f0(P.n))],['Avg bill','Rs '+f0(W.v/(W.n||1)),cmp(W.v/(W.n||1),P.v/(P.n||1),0,'· was Rs '+f0(P.v/(P.n||1)))],['Units / bill',(W.q/(W.n||1)).toFixed(2),cmp(W.q/(W.n||1),P.q/(P.n||1),0,'· was '+(P.q/(P.n||1)).toFixed(2))],['Discount %',pc(W.l?W.d/W.l:0),cmp(W.l?W.d/W.l:0,P.l?P.d/P.l:0,1,'· was '+pc(P.l?P.d/P.l:0))]];
+ return `<div class="card" style="margin-top:14px"><h3>Last 7 days (${ds_(6)} to ${ds_(0)})</h3><p class="note" style="margin:-6px 0 12px">Each card shows the change and what the <b>previous 7 days</b> were (${ds_(13)} to ${ds_(7)}).</p>${KP(kp)}<div style="height:12px"></div>`+table(['Date','Sales','Bills','Units','Avg bill','Units/bill','Disc %','Footfall','Conversion'],[6,5,4,3,2,1,0].map(i=>{const d=ds_(i),o=stat(S.dsr.filter(r=>r.d===d)),f=S.cfg.foot[d]||0;return [d,`<b style="color:${sc(o.v)}">${f0(o.v)}</b>`,o.n,f0(o.q),f0(o.v/(o.n||1)),(o.q/(o.n||1)).toFixed(2),pc(o.l?o.d/o.l:0),f||'—',f?pc(o.n/f):'—']}),['','n','n','n','n','n','n','n','n'])+'<div class="legend"><span><i style="background:var(--good)"></i>Sales at or above the 7-day average</span><span><i style="background:var(--acc2)"></i>Within 20% below</span><span><i style="background:var(--bad)"></i>More than 20% below</span></div></div>'}
+const ovOld=V.ov;V.ov=()=>ovOld()+invCard()+wkCard();
+const ovOld2=V.ov;V.ov=()=>{const R=mrows(),F=S.cfg.foot,bd={},vd={};R.forEach(r=>{if(!RB.has(r.b))(bd[r.d]=bd[r.d]||new Set()).add(r.b);vd[r.d]=(vd[r.d]||0)+val(r)});let ff=0,bb=0,vv=0;days().forEach(d=>{const f=F[d]||0;if(f){ff+=f;bb+=(bd[d]||new Set()).size;vv+=vd[d]||0}});
+ const k=[['Footfall',ff?f0(ff):'—'],['Conversion',ff?pc(bb/ff):'—'],['Sales / visitor',ff?'Rs '+f0(vv/ff):'—'],['Walk-outs (no bill)',ff?f0(ff-bb):'—']].concat(S.oh.length?[['Shopping bags & packaging (units)',f0(S.oh.filter(r=>!NB(r)).reduce((a,r)=>a+r.bal,0))],['Remaining stock (units)',f0(S.oh.filter(NB).reduce((a,r)=>a+r.bal,0))],['Remaining stock value','Rs '+M(S.oh.filter(NB).reduce((a,r)=>a+r.bal*r.pr,0))]]:[]);
+ return '<div class="grid k" style="margin-bottom:14px">'+k.concat(retK()).map(x=>'<div class="card kpi"><b>'+x[1]+'</b><span>'+x[0]+(ff?'':' · add footfall in KPIs tab')+'</span></div>').join('')+'</div>'+ovOld2()};
+const NB=r=>!/bag|gift|pack/i.test(r.dep+' '+r.cat);
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],dow=d=>new Date(d+'T00:00:00Z').getUTCDay();
+function fc(){const ds=days();if(per!=='month'||!ds.length)return null;const R=mrows(),y=+mon.slice(0,4),m=+mon.slice(5),last=ds[ds.length-1],D={},wd={},cn={};R.forEach(r=>D[r.d]=(D[r.d]||0)+val(r));
+ ds.forEach(d=>{const w=dow(d);wd[w]=(wd[w]||0)+D[d];cn[w]=(cn[w]||0)+1});const tot=Object.values(D).reduce((a,b)=>a+b,0),avg=tot/ds.length,pred=d=>cn[dow(d)]?wd[dow(d)]/cn[dow(d)]:avg,
+ dl=(yy,mm)=>Array.from({length:new Date(yy,mm,0).getDate()},(_,i)=>yy+'-'+String(mm).padStart(2,'0')+'-'+String(i+1).padStart(2,'0')),rd=dl(y,m).filter(d=>d>last),ny=m===12?y+1:y,nm=m===12?1:m+1;
+ return {tot,avg,last,remN:rd.length,rem:rd.reduce((a,d)=>a+pred(d),0),nxt:dl(ny,nm).reduce((a,d)=>a+pred(d),0),nl:ny+'-'+String(nm).padStart(2,'0'),wd:WD.map((n,i)=>[n,cn[i]?wd[i]/cn[i]:0,cn[i]||0])}}
+V.fc=()=>{const F=fc();if(!F)return '<h2>Forecast</h2><p class="note">Choose Month in the top bar to see the forecast.</p>';
+ const T=tgtM(),A=agg(mrows(),r=>r.sp).sort((a,b)=>b.v-a.v),act=A.filter(a=>!S.cfg.off[a.k]),av=act.reduce((s,a)=>s+a.v,0)||1,tf=k=>T.auto?(S.cfg.off[k]?0:(T.co||0)/(act.length||1)):(T.st[k]||0),proj=F.tot+F.rem,need=T.co&&F.remN?Math.max(0,T.co-F.tot)/F.remN:0;
+ const kp=[['Sales so far','Rs '+f0(F.tot)],['Days left in month',F.remN],['Projected month-end','Rs '+f0(proj)],['Company target',T.co?'Rs '+f0(T.co):'not set'],['Projected vs target',T.co?pc(proj/T.co):'—'],['Needed per day for target',T.co&&F.remN?'Rs '+f0(need):'—'],['Forecast '+F.nl,'Rs '+f0(F.nxt)]];
+ return '<h2>Forecast</h2><p class="note">Method: average sales of each weekday this month × the days still to come. Each active staff member gets a share of the remaining sales equal to their share of sales so far; staff marked Left stay at what they have sold.</p><div class="grid k">'+kp.map(x=>'<div class="card kpi"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('')+'</div>'+
+ card('Staff forecast',table(['Staff','Status','Sales so far','Projected month-end','Target','Projected vs target','Needed / day',F.nl+' forecast'],A.map(a=>{const off=S.cfg.off[a.k],sh=off?0:a.v/av,p=a.v+F.rem*sh,t=tf(a.k);return [esc(a.k),off?'<span class="tag">Left</span>':'<span class="tag good">Active</span>',f0(a.v),f0(p),t?f0(t):'—',t?'<span class="tag '+(p>=t?'good':'bad')+'">'+pc(p/t)+'</span>':'—',t&&F.remN?f0(Math.max(0,t-a.v)/F.remN):'—',f0(F.nxt*sh)]}),['','','n','n','n','n','n','n']))+
+ card('Average sales by weekday ('+mon+')',table(['Day','Avg sales','Days counted'],F.wd.map(x=>[x[0],f0(x[1]),x[2]]),['','n','n']))};
+const ovOld4=V.ov;V.ov=()=>{const F=fc();let h='';if(F){const T=tgtM(),proj=F.tot+F.rem,A=agg(mrows(),r=>r.sp).sort((a,b)=>b.v-a.v),act=A.filter(a=>!S.cfg.off[a.k]),av=act.reduce((s,a)=>s+a.v,0)||1,tf=k=>T.auto?(S.cfg.off[k]?0:(T.co||0)/(act.length||1)):(T.st[k]||0);
+ const kp=[['Projected month-end','Rs '+M(proj)],['Projected vs target',T.co?pc(proj/T.co):'set target',T.co?{c:proj>=T.co?'g':proj>=T.co*.9?'a':'r',n:proj>=T.co?'▲ on track':'▼ short by Rs '+M(T.co-proj)}:undefined],[F.remN?'Needed per day':'Days left',F.remN?(T.co?'Rs '+f0(Math.max(0,T.co-F.tot)/F.remN):'—'):'Month complete',F.remN&&T.co?(nd=>({c:nd>F.avg*1.25?'r':nd>F.avg?'a':'g',n:'avg so far Rs '+f0(F.avg)}))(Math.max(0,T.co-F.tot)/F.remN):undefined],['Forecast '+F.nl,'Rs '+M(F.nxt)]];
+ h='<div class="card" style="margin-bottom:14px"><h3>Forecast</h3><div class="grid k">'+kp.map(x=>'<div class="kpi"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('')+'</div>'+table(['Staff','Sales so far','Projected month-end','Target','Projected vs target','Remaining','Needed / day'],A.filter(a=>!S.cfg.off[a.k]).map(a=>{const p=a.v+F.rem*a.v/av,t=tf(a.k);return [esc(a.k),f0(a.v),f0(p),t?f0(t):'—',t?'<span class="tag '+(p>=t?'good':'bad')+'">'+pc(p/t)+'</span>':'—',t?f0(Math.max(0,t-a.v)):'—',t?(F.remN?f0(Math.max(0,t-a.v)/F.remN):(a.v>=t?'Done':'Missed')):'—']}),['','n','n','n','n','n','n'])+table(['Weekday','Avg sales','Days counted'],F.wd.map(x=>[x[0],f0(x[1]),x[2]]),['','n','n'])+'<p class="note">Weekday-based estimate: average sales of each weekday this month × days left. Needed / day = remaining target ÷ days left. Set targets in the Staff tab.</p></div>'}return h+ovOld4()};
+const pcs=x=>(x>=0?'+':'')+(x*100).toFixed(1)+'%',tg=(c,t)=>`<span class="tag ${c}">${t}</span>`,ul=a=>'<ul style="margin:0;padding-left:18px">'+a.map(x=>'<li style="margin:6px 0">'+x+'</li>').join('')+'</ul>';
+const chg=(x,y,bad)=>{const c=y?x/y-1:0;return tg(Math.abs(c)<.02?'':((bad?c>0:c<0)?'bad':'good'),pcs(c))};
+V.ins=()=>{const ds=days();if(!ds.length)return '<h2>Insights</h2><p class="note">Upload DSR data first.</p>';
+ const end=ds[ds.length-1],dd=n=>new Set(Array.from({length:7},(_,i)=>addD(end,-n-i))),sW=dd(0),sP=dd(7),RW=S.dsr.filter(r=>sW.has(r.d)),RP=S.dsr.filter(r=>sP.has(r.d));
+ if(!RP.length||!RW.length)return '<h2>Insights</h2><p class="note">Need sales for the 7 days ending '+end+' and the 7 days before them to compare. Upload more days of DSR.</p>';
+ const W=stat(RW),P=stat(RP),FF=s=>{let t=0,ok=1;s.forEach(d=>{const f=S.cfg.foot[d]||0;if(!f)ok=0;t+=f});return ok?t:0},fW=FF(sW),fP=FF(sP),
+ mt=(o,f)=>({v:o.v,n:o.n,q:o.q,atv:o.v/(o.n||1),upt:o.q/(o.n||1),ppu:o.v/(o.q||1),dc:o.l?o.d/o.l:0,ff:f,cv:f?o.n/f:0}),a=mt(W,fW),b=mt(P,fP),dS=b.v?a.v/b.v-1:0,lg=(x,y)=>x>0&&y>0?Math.log(x/y):0,
+ R0=x=>'Rs '+f0(x),N2=x=>x.toFixed(2),fs=[];
+ if(fW&&fP){fs.push([lg(a.ff,b.ff),'Footfall',b.ff,a.ff,f0,'Fewer people came into the store.']);fs.push([lg(a.cv,b.cv),'Conversion',b.cv,a.cv,pc,'Fewer visitors ended up buying.'])}
+ else fs.push([lg(a.n,b.n),'Bills',b.n,a.n,f0,'Fewer customers bought (enter footfall to see whether traffic or conversion is the cause).']);
+ fs.push([lg(a.upt,b.upt),'Units per bill',b.upt,a.upt,N2,'Customers bought fewer items per bill.']);
+ fs.push([lg(a.ppu,b.ppu),'Avg price per unit',b.ppu,a.ppu,R0,'Customers picked cheaper items or received more discount.']);
+ const drv=fs.filter(x=>dS<0?x[0]<-.02:x[0]>.02).sort((x,y)=>dS<0?x[0]-y[0]:y[0]-x[0]),
+ why=drv.map(x=>x[5]+` (${x[1]}: ${x[4](x[2])} \u2192 ${x[4](x[3])}, ${pcs(x[3]/x[2]-1)})`);
+ if(Math.abs(a.dc-b.dc)>.02)why.push(`Discount share of list price moved from ${pc(b.dc)} to ${pc(a.dc)}.`);
+ const cats=(()=>{const x=agg(RW.filter(isProd),r=>r.cat),y=agg(RP.filter(isProd),r=>r.cat),m={};y.forEach(o=>m[o.k]={p:o.v,w:0});x.forEach(o=>(m[o.k]=m[o.k]||{p:0,w:0}).w=o.v);return Object.entries(m).map(e=>[e[0],e[1].p,e[1].w]).sort((u,v)=>(u[2]-u[1])-(v[2]-v[1]))})();
+ const sa=(()=>{const x=agg(RW,r=>r.sp),y=agg(RP,r=>r.sp),m={};y.forEach(o=>m[o.k]={p:o.v,w:0});x.forEach(o=>(m[o.k]=m[o.k]||{p:0,w:0}).w=o.v);return Object.entries(m).filter(e=>!S.cfg.off[e[0]]).map(e=>[e[0],e[1].p,e[1].w]).sort((u,v)=>(u[2]-u[1])-(v[2]-v[1]))})();
+ sa.filter(x=>x[1]>0&&x[2]<x[1]*.5&&x[1]>b.v*.05).slice(0,3).forEach(x=>why.push(`${esc(x[0])} sold ${R0(x[1])} in the previous 7 days but only ${R0(x[2])} in the last 7. Check if they were absent, on leave or have left.`));
+ if(dS<0&&cats.length&&cats[0][2]<cats[0][1]&&(cats[0][1]-cats[0][2])>(b.v-a.v)*.5)why.push(`${esc(cats[0][0])} fell by ${R0(cats[0][1]-cats[0][2])}, which is the largest part of the drop.`);
+ const dg=L=>{const m={};L.filter(isProd).forEach(r=>{const o=m[r.des]=m[r.des]||{q:0,n:r.nm};o.q+=r.q});return m},gW=dg(RW),gP=dg(RP),st=stockBy(),
+ fell=Object.keys(gP).map(k=>({k,n:gP[k].n,p:gP[k].q,w:(gW[k]||{q:0}).q,s:st[k]?st[k].bal:null})).filter(x=>x.p-x.w>=2).sort((u,v)=>(v.p-v.w)-(u.p-u.w)).slice(0,8);
+ const Tt=stat(mrows()),push=[],t25=top25(),low=t25.filter(x=>x.st&&x.st.bal<=3),D=new Set(S.cfg.disp),dayS={},bd={};
+ mrows().forEach(r=>{dayS[r.d]=(dayS[r.d]||0)+val(r);if(!RB.has(r.b))(bd[r.d]=bd[r.d]||new Set()).add(r.b)});
+ const wd={},wc={};Object.keys(dayS).forEach(d=>{const w=dow(d);wd[w]=(wd[w]||0)+dayS[d];wc[w]=(wc[w]||0)+1});const wa=WD.map((n,i)=>[n,wc[i]?wd[i]/wc[i]:0]).filter(x=>x[1]>0).sort((x,y)=>x[1]-y[1]);
+ let ft=0,bt=0;const cd=[];ds.forEach(d=>{const f=S.cfg.foot[d]||0;if(f){ft+=f;const n=(bd[d]||new Set()).size;bt+=n;cd.push([d,f,n,n/f])}});
+ if(fW&&fP&&a.ff<b.ff*.95)push.push('Traffic is down. Send a WhatsApp or Instagram offer to regular customers, refresh the window display, and ask staff to invite recent buyers back.');
+ if(low.length)push.push(`${low.length} of your top 25 sellers are nearly out of stock (${low.slice(0,4).map(x=>esc(x.n||x.k)+' ('+x.st.bal+')').join(', ')}). Reorder or transfer first, because pushing a design you cannot supply loses the sale.`);
+ if(D.size){const nd=t25.filter(x=>!D.has(x.k.toLowerCase()));if(nd.length)push.push(`${nd.length} top-25 designs are not on display (${nd.slice(0,4).map(x=>esc(x.n||x.k)).join(', ')}). Put them on the floor and in the window.`)}else push.push('Upload your DDR in the Display tab to check that your top 25 are on display.');
+ const sold={};agg(mrows().filter(isProd),r=>r.des).forEach(x=>sold[x.k]=x.q);const sb={};S.oh.forEach(r=>{if(!isProd(r))return;const o=sb[r.des]=sb[r.des]||{k:r.des,b:0,v:0};o.b+=r.bal;o.v+=r.bal*r.pr});
+ const dead=Object.values(sb).filter(o=>o.b>=6&&(sold[o.k]||0)<=1).sort((x,y)=>y.v-x.v);
+ if(dead.length)push.push(`Rs ${M(dead.reduce((s,o)=>s+o.v,0))} (retail) sits in ${dead.length} designs with 6+ units that sold 1 or none this period. Move them to the front, pair them with bestsellers, or run a targeted offer. Biggest: ${dead.slice(0,3).map(o=>esc(o.k)+' ('+o.b+' units)').join(', ')}.`);
+ if(Tt.n&&Tt.q/Tt.n<3)push.push(`Units per bill is ${N2(Tt.q/Tt.n)}. Pair every dress or shirt with an accessory at the counter. Each extra 0.3 units per bill is worth about ${R0(.3*Tt.n*Tt.v/(Tt.q||1))} over this period.`);
+ if(ft)push.push(`Conversion is ${pc(bt/ft)}. Each extra point is about ${f0(ft*.01)} more bills, roughly ${R0(ft*.01*Tt.v/(Tt.n||1))}. Greet every visitor, offer fitting rooms, and check stock of sizes.`);
+ const sg=agg(mrows(),r=>r.sp).filter(x=>!S.cfg.off[x.k]&&x.b.size>=20),avgB=Tt.v/(Tt.n||1),weak=sg.filter(x=>x.v/x.b.size<avgB*.85);
+ if(weak.length)push.push(`Average bill is below the store average (${R0(avgB)}) for ${weak.map(x=>esc(x.k)+' ('+R0(x.v/x.b.size)+')').join(', ')}. Coach them on suggesting a second item.`);
+ if(Tt.l&&Tt.d/Tt.l>.2)push.push(`Discounts are ${pc(Tt.d/Tt.l)} of list price. Test a smaller discount on fast movers and keep deeper offers for slow stock.`);
+ if(wa.length>2)push.push(`${wa[0][0]} is your weakest day (average ${R0(wa[0][1])}, against ${R0(wa[wa.length-1][1])} on ${wa[wa.length-1][0]}). Run a ${wa[0][0]} offer or a customer message on that day.`);
+ const tb=(h,r,c)=>table(h,r,c);
+ return `<h2>Insights</h2>`+card(dS<0?'Why sales dropped':'What is driving sales',`<p><b>Last 7 days (${addD(end,-6)} to ${end}): ${R0(a.v)} against ${R0(b.v)} in the 7 days before (${pcs(dS)}).</b></p>`+(why.length?ul(why):'<p class="note">No single factor moved by more than 2%.</p>')+`<p class="note">Sales = footfall \u00d7 conversion \u00d7 units per bill \u00d7 price per unit. The biggest movers are listed first. Without footfall, bills replace footfall and conversion.</p>`)+
+ `<div class="grid two" style="margin-top:14px">`+card('Driver comparison',tb(['','Previous 7 days','Last 7 days','Change'],[['Sales',R0(b.v),R0(a.v),chg(a.v,b.v)],['Bills',f0(b.n),f0(a.n),chg(a.n,b.n)],['Avg bill',R0(b.atv),R0(a.atv),chg(a.atv,b.atv)],['Units per bill',N2(b.upt),N2(a.upt),chg(a.upt,b.upt)],['Price per unit',R0(b.ppu),R0(a.ppu),chg(a.ppu,b.ppu)],['Discount share',pc(b.dc),pc(a.dc),chg(a.dc,b.dc,1)]].concat(fW&&fP?[['Footfall',f0(b.ff),f0(a.ff),chg(a.ff,b.ff)],['Conversion',pc(b.cv),pc(a.cv),chg(a.cv,b.cv)]]:[]),['','n','n','n']))+
+ card('Category movement (sales)',tb(['Category','Previous','Last 7','Change'],cats.slice(0,8).map(c=>[esc(c[0]),f0(c[1]),f0(c[2]),chg(c[2],c[1])]),['','n','n','n']))+`</div><div class="grid two" style="margin-top:14px">`+
+ card('Staff movement (sales)',tb(['Staff','Previous','Last 7','Change'],sa.map(c=>[esc(c[0]),f0(c[1]),f0(c[2]),chg(c[2],c[1])]),['','n','n','n']))+
+ card('Items that fell most (units)',fell.length?tb(['Item name','Previous','Last 7','Stock now','Likely reason'],fell.map(x=>[esc(x.n||x.k),x.p,x.w,x.s===null?'\u2014':x.s,x.s===null?'No stock data':x.s<=0?tg('bad','Out of stock'):x.s<=3?tg('warn','Low stock'):tg('','In stock: display or push')]),['','n','n','n','']):'<p class="note">No design fell by 2 or more units.</p>')+`</div>`+
+ (cd.length?card('Lowest conversion days',tb(['Date','Footfall','Bills','Conversion'],cd.sort((x,y)=>x[3]-y[3]).slice(0,5).map(x=>[x[0],f0(x[1]),x[2],pc(x[3])]),['','n','n','n'])):'')+
+ `<div style="margin-top:14px">`+card('How to push sales',push.length?ul(push):'<p class="note">Nothing flagged.</p>')+`</div><p class="note" style="margin-top:10px">Rule-based analysis of your own numbers. It shows where to look, not a guarantee of cause.</p>`};
+const PBS={sz:3,sold:2,csv:''};
+function pbL(){const ALP=['XS','S','M','L','XL','XXL'],sold={},last={},g={};
+ S.dsr.forEach(r=>{if(!isProd(r))return;sold[r.des]=(sold[r.des]||0)+r.q;if(!r.ret&&(!last[r.des]||r.d>last[r.des]))last[r.des]=r.d});
+ S.oh.forEach(r=>{if(r.bal<=0||!isProd(r))return;const o=g[r.des]=g[r.des]||{k:r.des,n:r.nm,cat:r.cat,sz:{},rows:[],b:0,v:0};o.sz[r.sz]=(o.sz[r.sz]||0)+r.bal;o.rows.push(r);o.b+=r.bal;o.v+=r.bal*r.pr});
+ return Object.values(g).filter(o=>{const ks=Object.keys(o.sz),alpha=ks.some(s=>ALP.includes(s)),num=ks.some(s=>/^\d+$/.test(s));o.cnt=ks.length;o.miss=alpha?ALP.filter(s=>!o.sz[s]):[];o.sold=sold[o.k]||0;o.last=last[o.k]||'';return (alpha||num)&&o.cnt<=PBS.sz&&o.sold<=PBS.sold}).sort((a,b)=>b.v-a.v)}
+window.pbSet=(k,v)=>{PBS[k]=num(v);PBS.csv='';draw()};
+window.pbDl=async kind=>{const L=pbL(),q=x=>{x=String(x??'');return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x},rows=kind==='b'?[['Design','Item','Category','Size','Barcode','Qty to pull back','Retail price','Retail value','Sold in loaded DSR','Last sale']]:[['Design','Item','Category','Sizes in stock','Missing sizes','Units','Retail value','Sold in loaded DSR','Last sale']];
+ L.forEach(o=>{if(kind==='b')o.rows.forEach(r=>rows.push([o.k,o.n,o.cat,r.sz,r.bc,r.bal,r.pr,r.bal*r.pr,o.sold,o.last||'no sale']));else rows.push([o.k,o.n,o.cat,Object.entries(o.sz).map(e=>e[0]+':'+e[1]).join(' '),o.miss.join(' '),o.b,o.v,o.sold,o.last||'no sale'])});
+ const csv='\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n');let d=null;try{d=await claude.use('downloads')}catch(e){}
+ if(d){try{await d.save({filename:kind==='b'?'pullback-by-barcode.csv':'pullback-by-design.csv',data:csv});return}catch(e){if(e&&e.code==='declined')return}}
+ if(!d&&typeof claude==='undefined'){const e=document.createElement('a');e.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));e.download=kind==='b'?'pullback-by-barcode.csv':'pullback-by-design.csv';document.body.appendChild(e);e.click();e.remove();return}
+ PBS.csv=csv;draw()};
+V.pb=()=>{if(!S.oh.length)return '<h2>Pullback</h2><p class="note">Upload your OH stock file in the Data tab first.</p>';
+ const L=pbL(),u=L.reduce((s,o)=>s+o.b,0),v=L.reduce((s,o)=>s+o.v,0),all=S.oh.filter(r=>r.bal>0&&isProd(r)).reduce((s,r)=>s+r.bal*r.pr,0);
+ return `<h2>Pullback: broken sizes and slow stock</h2><div class="row"><span>Pull back designs with</span><input type="number" data-free value="${PBS.sz}" min="1" onchange="pbSet('sz',this.value)"><span>or fewer sizes left, that sold</span><input type="number" data-free value="${PBS.sold}" min="0" onchange="pbSet('sold',this.value)"><span>units or fewer in the loaded DSR period</span></div>
+ <div class="grid k"><div class="card kpi"><b>${L.length}</b><span>Designs to pull back</span></div><div class="card kpi"><b>${f0(u)}</b><span>Units</span></div><div class="card kpi"><b>Rs ${M(v)}</b><span>Retail value</span></div><div class="card kpi"><b>${pc(v/(all||1))}</b><span>Of total stock value</span></div></div>
+ <div class="row" style="margin-top:14px"><button class="btn" data-free onclick="pbDl('b')">Download pullback sheet (by barcode)</button><button class="btn" data-free onclick="pbDl('d')">Download design summary</button></div>`+
+ (PBS.csv?`<div class="card" style="margin-bottom:14px"><h3>Downloads are not available here</h3><p class="note">Select all, copy, paste into Notepad and save as pullback.csv, then open it in Excel.</p><textarea data-free readonly style="width:100%;height:140px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:7px" onclick="this.select()">${esc(PBS.csv)}</textarea></div>`:'')+
+ card('Pullback list (top 100 by value)',table(['Design','Item','Category','Sizes in stock','Missing','Units','Retail value','Sold','Last sale'],L.slice(0,100).map(o=>[esc(o.k),esc(o.n),esc(o.cat),Object.entries(o.sz).map(e=>e[0]+':'+e[1]).join(' '),o.miss.join(' '),o.b,f0(o.v),o.sold,o.last||tg('warn','no sale')]),['','','','','','n','n','n','']))+
+ '<p class="note" style="margin-top:10px">Broken = few sizes left. The OH file has no receiving date, so slow sales in your loaded DSR period are used as the sign of old stock. Check the list before returning anything.</p>'};
+function retStats(){const b={};mrows().forEach(r=>{const o=b[r.b]=b[r.b]||{ret:0,rv:0};if(r.ret){o.ret=1;o.rv+=Math.abs(val(r))}});let rc=0,rv=0,nc=0,nv=0;Object.keys(b).forEach(k=>{const o=b[k];if(!o.ret)return;if(RB.has(k)){rc++;rv+=o.rv}else{nc++;nv+=o.rv}});return{rc,rv,nc,nv}}
+function retK(){const s=retStats();return [['Return invoices (under Rs '+f0(S.cfg.rt||1000)+')',s.rc],['Return invoice value','Rs '+f0(s.rv)],['Returns inside normal invoices',s.nc+' · Rs '+f0(s.nv)]]}
+const today=()=>new Date().toISOString().slice(0,10);
+const snm=(t,used)=>{let b=String(t).replace(/[\\\/?*:\[\]]/g,'').slice(0,31)||'Sheet',n=b,i=2;while(used.has(n.toLowerCase())){n=b.slice(0,28)+' '+i++}used.add(n.toLowerCase());return n};
+async function saveBlob(name,blob){let d=null;try{d=await claude.use('downloads')}catch(e){}
+ if(d){try{await d.save({filename:name,data:blob});badge('Saved '+name);return}catch(e){if(e&&e.code==='declined')return}}
+ if(typeof claude==='undefined'){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();return}
+ badge('Download is not available here')}
+async function saveX(name,sheets){if(typeof XLSX==='undefined'){const q=x=>{x=String(x??'');return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};await saveBlob(name.replace(/\.xlsx$/,'.csv'),new Blob(['\ufeff'+sheets[0][1].map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));badge('Excel library not loaded, saved first sheet as CSV');return}
+ const wb=XLSX.utils.book_new(),used=new Set();sheets.forEach(([t,a])=>{const ws=XLSX.utils.aoa_to_sheet(a);const w=[];a.forEach(r=>r.forEach((c,i)=>{w[i]=Math.min(45,Math.max(w[i]||8,String(c??'').length+2))}));ws['!cols']=w.map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,ws,snm(t,used))});
+ await saveBlob(name,new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
+const cellV=c=>{const i=c.querySelector('input,select');let v=i?(i.tagName==='SELECT'?i.options[i.selectedIndex].text:i.value):c.textContent.trim();return /^-?(0|[1-9]\d{0,2}(,\d{3})+|[1-9]\d*)(\.\d+)?$/.test(v)?Number(v.replace(/,/g,'')):v};
+function tabSheets(pre){const o=[];document.querySelectorAll('#app table').forEach((t,i)=>{const a=[...t.rows].map(r=>[...r.cells].map(cellV));if(a.length<2)return;const h=t.closest('.card'),x=h&&h.querySelector('h3');o.push([(pre?pre+' - ':'')+((x&&x.textContent.trim())||'Table '+(i+1)),a])});return o}
+const tabName=()=>tab==='inv'?(INVS.find(s=>s[0]===INV)||['','Inventory'])[1]:(TABS.find(x=>x[0]===tab)||['','Data'])[1];
+window.xTab=async()=>{const s=tabSheets('');if(!s.length){badge('Nothing to export on this tab');return}await saveX('SOWEARS-F10-'+tabName().replace(/\s+/g,'-')+'-'+today()+'.xlsx',s)};
+window.xAll=async()=>{const keep=tab,all=[];for(const t of TABS){if(t[0]==='dat')continue;tab=t[0];if(t[0]==='inv'){const k0=INV;for(const s of INVS){INV=s[0];draw();tabSheets(s[1]).forEach(x=>all.push(x))}INV=k0;continue}draw();tabSheets(t[1]).forEach(s=>all.push(s))}tab=keep;draw();if(!all.length){badge('Nothing to export');return}await saveX('SOWEARS-F10-All-Results-'+today()+'.xlsx',all)};
+
+const SZO=['XS','S','M','L','XL','XXL'],szK=s=>{const i=SZO.indexOf(s);return i>=0?i:(/^\d+$/.test(s)?10+Number(s)/1000:20)},szS=(a,b)=>szK(a)-szK(b)||(a<b?-1:1);
+var SZC='',WHS={cover:30,minSold:2,fill:1,fillMin:4};
+const span=()=>{const d=days();return d.length?Math.round((Date.parse(d[d.length-1])-Date.parse(d[0]))/864e5)+1:1};
+function szDes(cat){const m={},bc={},pr={},ZZ=(o,s)=>o.z[s]=o.z[s]||{s:0,k:0},get=r=>m[r.des]=m[r.des]||{k:r.des,n:r.nm,cat:r.cat,z:{}};
+ mrows().forEach(r=>{if(!isProd(r)||(cat&&r.cat!==cat))return;ZZ(get(r),r.sz).s+=r.q;bc[r.des+'|'+r.sz]=r.bc});
+ S.oh.forEach(r=>{if(!isProd(r)||(cat&&r.cat!==cat))return;ZZ(get(r),r.sz).k+=r.bal;bc[r.des+'|'+r.sz]=r.bc;pr[r.des]=r.pr});S.dsr.forEach(r=>{const k=r.des+'|'+r.sz;if(!bc[k])bc[k]=r.bc});return {list:Object.values(m),bc,pr}}
+const sellT=z=>z.s>0?z.s/(z.s+Math.max(0,z.k)):0;
+V.sz=()=>{if(!S.oh.length||!S.dsr.length)return '<h2>Sizes</h2><p class="note">Upload DSR and OH files first.</p>';
+ const {list}=szDes(SZC),sp=span(),T={},cats=[...new Set(mrows().filter(isProd).map(r=>r.cat))].filter(Boolean).sort();
+ list.forEach(o=>Object.entries(o.z).forEach(([s,z])=>{const t=T[s]=T[s]||{s:0,k:0};t.s+=z.s;t.k+=z.k}));
+ const sizes=Object.keys(T).sort(szS),avg=Object.values(T).reduce((a,z)=>a+sellT(z),0)/(sizes.length||1);
+ const rows=sizes.map(s=>{const z=T[s],st=sellT(z),cov=z.s>0?z.k/(z.s/sp):null;return [s,f0(z.s),f0(z.k),pc(st),cov===null?'\u2014':f0(cov),z.s>0&&st>=avg*1.25?tg('warn','Fast seller'):'',z.s>0&&cov!==null&&cov<=10?tg('bad','Short: reorder'):z.s===0&&z.k>0?tg('','No sales'):'']});
+ const dm=list.map(o=>({o,tot:Object.values(o.z).reduce((a,z)=>a+z.s,0)})).filter(x=>x.tot>=2).sort((a,b)=>b.tot-a.tot).slice(0,40);
+ return `<h2>Size analysis</h2><div class="row"><span>Category</span><select data-free onchange="SZC=this.value;draw()"><option value="">All categories</option>${cats.map(c=>`<option ${c===SZC?'selected':''}>${esc(c)}</option>`).join('')}</select><span class="note" style="margin:0">Sell-through = sold \u00f7 (sold + stock). Cover = days stock lasts at current speed.</span></div>`+
+ card('Sizes overall'+(SZC?': '+esc(SZC):''),table(['Size','Sold','In stock','Sell-through','Days of cover','Speed','Stock'],rows,['','n','n','n','n','','']))+
+ `<div style="margin-top:14px">`+card('Design by size: sold / in stock (top 40 designs)',table(['Design','Item','Category','Sizes (sold/stock)','Broken sizes','Fast sizes'],dm.map(({o})=>{const ks=Object.keys(o.z).sort(szS),alpha=ks.some(s=>SZO.includes(s)),miss=alpha?SZO.filter(s=>!(o.z[s]&&o.z[s].k>0)):[],hot=ks.filter(s=>o.z[s].s>0&&sellT(o.z[s])>=.6);
+  return [esc(o.k),esc(o.n),esc(o.cat),ks.map(s=>{const z=o.z[s],c=z.s>0&&z.k<=0?'bad':hot.includes(s)?'warn':'';return tg(c,s+' '+z.s+'/'+z.k)}).join(' '),miss.length?tg('bad','Missing '+miss.join(' ')):'',hot.length?tg('warn',hot.join(' ')+' selling fast'):'']}),['','','','','','']))+`</div><p class="note" style="margin-top:10px">Red chip = size sold but none left. Amber chip = 60% or more of that size already sold. The demand table below turns this into an order.</p>`};
+
+const pbPr=()=>{const m={};S.oh.forEach(r=>m[r.des]=r.pr);return m};
+var SZC='';
+function whRows(){const {list,bc,pr}=szDes(SZC),sp=span(),out=[],PR={High:0,Medium:1,Low:2},C=['S','M','L'];
+ list.forEach(o=>{const tot=Object.values(o.z).reduce((a,z)=>a+z.s,0);if(tot<WHS.minSold)return;const alpha=Object.keys(o.z).some(s=>SZO.includes(s)),fill=WHS.fill&&alpha&&tot>=WHS.fillMin,sizes=new Set(Object.keys(o.z));if(fill)C.forEach(s=>sizes.add(s));
+  [...sizes].sort(szS).forEach(s=>{const z=o.z[s]||{s:0,k:0},rate=Math.max(0,z.s)/sp;let need=Math.ceil(rate*WHS.cover-Math.max(0,z.k)),why='';if(need>0)why=z.k<=0?'Out of stock, selling':'Cover below '+WHS.cover+' days';
+   if(need<=0&&fill&&C.includes(s)&&z.k<=0){need=1;why='Complete size run'}
+   if(need>0)out.push({d:o.k,n:o.n,c:o.cat,sz:s,bc:bc[o.k+'|'+s]||'',sold:z.s,k:z.k,rate,need,why,pr:pr[o.k]||0,pri:z.k<=0&&z.s>0?'High':z.k<=0?'Low':'Medium'})})});
+ return out.sort((a,b)=>PR[a.pri]-PR[b.pri]||b.sold-a.sold)}
+window.whSet=(k,v)=>{WHS[k]=k==='fill'?(v?1:0):num(v);draw()};
+window.whDl=async()=>{const R=whRows(),sp=span(),ds=days(),by={},bd={};R.forEach(r=>{(by[r.sz]=by[r.sz]||{u:0,d:new Set()});by[r.sz].u+=r.need;by[r.sz].d.add(r.d);(bd[r.d]=bd[r.d]||{n:r.n,c:r.c,z:[],u:0,v:0});bd[r.d].z.push(r.sz+':'+r.need);bd[r.d].u+=r.need;bd[r.d].v+=r.need*r.pr});
+ const hd=['Priority','Barcode','Item name','Design','Category','Size','Sold in period','Stock now','Daily rate','Required qty','Reason','Retail price','Retail value'];
+ const a=[['SOWEARS F-10 - Warehouse stock demand'],['Date',today()],['Sales period',(ds[0]||'')+' to '+(ds[ds.length-1]||'')+' ('+sp+' days)'],['Cover days asked',WHS.cover],['Category',SZC||'All'],[],hd].concat(R.map(r=>[r.pri,r.bc||'NO BARCODE (new size)',r.n,r.d,r.c,r.sz,r.sold,r.k,Number(r.rate.toFixed(2)),r.need,r.why,r.pr,r.need*r.pr])).concat([[],['Total','','','','','','','','',R.reduce((s,r)=>s+r.need,0),'','',R.reduce((s,r)=>s+r.need*r.pr,0)]]);
+ await saveX('Warehouse-Demand-'+(SZC?SZC.replace(/\W+/g,'-')+'-':'')+today()+'.xlsx',[['Warehouse demand',a],['By size',[['Size','Units required','Designs']].concat(Object.keys(by).sort(szS).map(s=>[s,by[s].u,by[s].d.size]))],['By design',[['Design','Item','Category','Sizes required','Units','Retail value']].concat(Object.entries(bd).sort((x,y)=>y[1].u-x[1].u).map(([k,o])=>[k,o.n,o.c,o.z.join(' '),o.u,o.v]))]])};
+V.wh=()=>{if(!S.oh.length||!S.dsr.length)return '<h2>Warehouse demand</h2><p class="note">Upload DSR and OH files first.</p>';
+ const R=whRows(),by={};R.forEach(r=>by[r.sz]=(by[r.sz]||0)+r.need);const u=R.reduce((s,r)=>s+r.need,0);
+ return `<h2>Warehouse demand (size-wise requirement)</h2><div class="row"><span>Keep stock for</span><input type="number" data-free value="${WHS.cover}" min="1" onchange="whSet('cover',this.value)"><span>days. Include designs that sold at least</span><input type="number" data-free value="${WHS.minSold}" min="1" onchange="whSet('minSold',this.value)"><span>units.</span><label><input type="checkbox" data-free ${WHS.fill?'checked':''} onchange="whSet('fill',this.checked)"> Complete S, M, L for designs that sold ${WHS.fillMin}+ units</label></div>
+ <div class="grid k"><div class="card kpi"><b>${R.length}</b><span>Lines to request</span></div><div class="card kpi"><b>${f0(u)}</b><span>Units required</span></div><div class="card kpi"><b>${new Set(R.map(r=>r.d)).size}</b><span>Designs</span></div><div class="card kpi"><b>Rs ${M(R.reduce((s,r)=>s+r.need*r.pr,0))}</b><span>Retail value</span></div></div>
+ <div class="row" style="margin-top:14px"><button class="btn" data-free onclick="whDl()">Download warehouse demand (Excel)</button></div><div class="grid two">`+
+ card('Required by size',table(['Size','Units'],Object.keys(by).sort(szS).map(s=>[s,f0(by[s])]),['','n']))+
+ card('Priority lines (first 100)',table(['Priority','Barcode','Item name','Design','Size','Sold','Stock','Required','Reason'],R.slice(0,100).map(r=>[r.pri==='High'?tg('bad','High'):r.pri==='Medium'?tg('warn','Medium'):tg('','Low'),r.bc||tg('warn','no barcode'),esc(r.n),esc(r.d),r.sz,r.sold,r.k,r.need,r.why]),['','','','','','n','n','n','']))+
+ `</div><p class="note" style="margin-top:10px">Required = daily sales rate of that size \u00d7 days asked, minus stock now. This is demand only; check what the warehouse actually has before sending.</p>`};
+
+function dataLog(){const m={};S.dsr.forEach(r=>{const o=m[r.d]=m[r.d]||{n:0,v:0};o.n++;o.v+=r.net});const ds=Object.keys(m).sort(),rows=[];
+ if(ds.length)for(let d=ds[0];d<=ds[ds.length-1];d=addD(d,1))rows.push([d,m[d]?m[d].n:tg('bad','no DSR'),m[d]?f0(m[d].v):'\u2014',S.cfg.foot[d]?f0(S.cfg.foot[d]):tg('warn','no footfall')]);
+ return card('What is loaded (check for missing days)',table(['Date','DSR lines','Sales','Footfall'],rows,['','n','n','n'])+'<div class="row" style="margin-top:12px"><button class="btn" onclick="dlData(\'dsr\')">Download merged DSR (Excel)</button><button class="btn" onclick="dlData(\'oh\')">Download stock file (Excel)</button></div>')}
+window.dlData=async k=>{if(k==='dsr')await saveX('Merged-DSR-'+today()+'.xlsx',[['DSR',[['Date','Bill','Barcode','Design','Item','Colour','Size','Category','Department','Qty','Net sale','Sale excl GST','Discount','Salesperson','Return']].concat(S.dsr.slice().sort((a,b)=>a.d<b.d?-1:1).map(r=>[r.d,r.b,r.bc,r.des,r.nm,r.col,r.sz,r.cat,r.dep,r.q,r.net,r.ex,r.disc,r.sp,r.ret?'Yes':'']))]]);
+ else await saveX('Stock-OH-'+today()+'.xlsx',[['Stock',[['Barcode','Design','Item','Colour','Size','Category','Department','Opening','Purchase','Sales','Transfer in','Transfer out','Adjustment','Balance','Hold','Retail price']].concat(S.oh.map(r=>[r.bc,r.des,r.nm,r.col,r.sz,r.cat,r.dep,r.op,r.pu,r.sl,r.ti,r.to,r.adj,r.bal,r.hold,r.pr]))]])};
+const szOld=V.sz,whOld=V.wh;V.sz=()=>szOld()+'<div style="height:18px"></div>'+whOld();delete V.wh;
+const dat3=V.dat;V.dat=()=>dat3()+dataLog();
+/* ---------- staff: allocation %, delete/hide ---------- */
+window.rmStaff=k=>{k=decodeURIComponent(k);const ex=S.cfg.extra||[];if(ex.includes(k))S.cfg.extra=ex.filter(x=>x!==k);else{S.cfg.hid=S.cfg.hid||[];if(!S.cfg.hid.includes(k))S.cfg.hid.push(k)}save();draw()};
+window.unhide=()=>{S.cfg.hid=[];save();draw()};
+V.stf=()=>{const R=mrows(),T=tgtM(),hid=S.cfg.hid||[],A=agg(R,r=>r.sp).filter(a=>!hid.includes(a.k)),nm=new Set(A.map(a=>a.k));(S.cfg.extra||[]).forEach(n=>{if(!nm.has(n)&&!hid.includes(n))A.push({k:n,q:0,v:0,b:new Set()})});A.sort((a,b)=>b.v-a.v);
+ const act=A.filter(a=>!S.cfg.off[a.k]),tf=k=>T.auto?(S.cfg.off[k]?0:(T.co||0)/(act.length||1)):(T.st[k]||0),dy=days(),dim=new Date(+mon.slice(0,4),+mon.slice(5),0).getDate(),last=+(dy.slice(-1)[0]||'00').slice(-2),tot=A.reduce((s,a)=>s+tf(a.k),0),al=T.co?tot/T.co:0,dl=dim-last;
+ const alloc=T.co?`<div class="grid k"><div class="kpi"><b>${pc(al)}</b><span>of company target divided</span></div><div class="kpi"><b>Rs ${f0(tot)}</b><span>Total of staff targets</span></div><div class="kpi"><b>Rs ${f0(T.co)}</b><span>Company target</span></div><div class="kpi"><b>Rs ${f0(Math.abs(T.co-tot))}</b><span>${tot>T.co+.5?'Over-divided':'Still to divide'}</span></div></div><div style="margin-top:10px">${prog(Math.min(al,1),al>1.0001?'var(--bad)':al>=.9999?'var(--good)':'var(--acc)')}</div><p class="note">${al>1.0001?'Staff targets add up to more than the company target.':al>=.9999?'The whole company target is divided.':'Part of the company target is not yet given to anyone.'}</p>`:'<p class="note">Set the company target in Overview to see how much of it has been divided.</p>';
+ return `<h2>Sales staff</h2><div class="row"><input id="ns" placeholder="New staff name"><button class="btn" onclick="addStaff()">Add staff</button></div><div class="row"><label><input type="checkbox" ${T.auto?'checked':''} onchange="setAuto(this.checked)"> Auto-divide company target equally among active staff (${act.length} active${T.co?', Rs '+f0(T.co/(act.length||1))+' each':''})</label></div><p class="note">New staff also appear once their name shows up in a DSR. Mark Left to remove someone from the split. Delete removes a name you typed by mistake; Hide removes a POS name from this list (their sales stay in the totals).</p>`+
+ card('Target divided',alloc)+`<div style="margin-top:14px">`+card('',table(['Staff','Status','Sales','Units','Bills','Avg bill','Target','Share of company','Achieved','Remaining','Days left','Required / day','vs pace',''],A.map(a=>{const t=tf(a.k),off=S.cfg.off[a.k],p=t?a.v/t:0,pace=t*last/dim,ex=(S.cfg.extra||[]).includes(a.k);return [esc(a.k),`<select onchange="setOff2('${enc(a.k)}',this.value)"><option value="0">Active</option><option value="1" ${off?'selected':''}>Left</option></select>`,f0(a.v),f0(a.q),a.b.size,f0(a.v/(a.b.size||1)),T.auto?f0(t):`<input type="number" value="${t||''}" onchange="setSt2('${enc(a.k)}',this.value)">`,T.co&&t?pc(t/T.co):'\u2014',t?pc(p):'\u2014',t?f0(Math.max(0,t-a.v)):'\u2014',t?dl:'\u2014',t?(dl>0?f0(Math.max(0,t-a.v)/dl):(a.v>=t?'Done':'Missed')):'\u2014',t?(a.v>=pace?'<span class="tag good">Ahead</span>':'<span class="tag bad">Behind '+M(pace-a.v)+'</span>'):'',`<button class="btn" style="padding:2px 9px;font-size:11px;background:var(--mut)" onclick="rmStaff('${enc(a.k)}')">${ex&&!a.q?'Delete':'Hide'}</button>`]}),['','','n','n','n','n','','n','n','n','n','n','','']))+`</div>`+(hid.length?`<p class="note" style="margin-top:10px">${hid.length} hidden name(s): ${hid.map(esc).join(', ')}. <a href="#" style="color:var(--acc)" onclick="unhide();return false">Show again</a></p>`:'')};
+
+/* ---------- stock changes between OH uploads ---------- */
+function snapOH(){const d=S.cfg.ohDate||today();S.ohNames=S.ohNames||{};S.oh.forEach(r=>S.ohNames[r.bc]=[r.des,r.nm,r.sz,r.pr]);S.ohHist=(S.ohHist||[]).filter(x=>x.d!==d);S.ohHist.push({d,r:S.oh.map(r=>[r.bc,r.op,r.pu,r.sl,r.ti,r.to,r.adj,r.bal])});S.ohHist.sort((a,b)=>a.d<b.d?-1:1);S.ohHist=S.ohHist.slice(-6)}
+var CHG={a:'',b:'',chk:new Set(),all:0};
+function chgCalc(a,b){const H=S.ohHist||[],A=H.find(x=>x.d===a),B=H.find(x=>x.d===b);if(!A||!B)return [];const nm=S.ohNames||{},P={},N={},out=[];A.r.forEach(r=>P[r[0]]=r);B.r.forEach(r=>N[r[0]]=r);
+ const add=(bc,issue,prev,now,diff)=>{const n=nm[bc]||['','','',0];out.push({k:a+'>'+b+'|'+bc+'|'+issue,bc,des:n[0],nm:n[1],sz:n[2],issue,prev,now,diff,val:diff*n[3]})};
+ for(const bc in N){const n=N[bc],p=P[bc],calc=n[1]+n[2]-n[3]+n[4]-n[5]+n[6];
+  if(p){if(n[1]!==p[7])add(bc,'Opening is not the previous closing',p[7],n[1],n[1]-p[7])}else if(n[7]>0||n[1]>0)add(bc,'New barcode appeared with stock',0,n[7],n[7]);
+  if(calc!==n[7])add(bc,'Closing does not match opening + movements',calc,n[7],n[7]-calc);
+  if(n[6]!==0)add(bc,'Stock adjustment ('+(n[6]>0?'added':'removed')+')',0,n[6],n[6])}
+ for(const bc in P)if(!N[bc]&&P[bc][7]!==0)add(bc,'Barcode missing in new file (stock deleted?)',P[bc][7],0,-P[bc][7]);return out}
+function chgBanner(){const H=S.ohHist||[];if(H.length<2)return '';const n=chgCalc(H[H.length-2].d,H[H.length-1].d).filter(x=>!(S.cfg.ack||{})[x.k]).length;if(!n)return '';return `<div class="card" style="margin-bottom:14px;border-color:var(--bad)"><b style="color:var(--bad)">\u26a0 ${n} stock difference${n>1?'s':''} need checking</b> (${H[H.length-2].d} \u2192 ${H[H.length-1].d}). <a href="#" style="color:var(--acc)" onclick="tab='inv';INV='chg';draw();return false">Open Stock Changes</a></div>`}
+window.chgTog=(k,on)=>{if(on)CHG.chk.add(k);else CHG.chk.delete(k)};
+window.chgAll=()=>{const L=chgCalc(CHG.a,CHG.b).filter(x=>!(S.cfg.ack||{})[x.k]);CHG.chk=new Set(L.map(x=>x.k));draw()};
+window.chgOk=()=>{S.cfg.ack=S.cfg.ack||{};CHG.chk.forEach(k=>S.cfg.ack[k]=1);CHG.chk=new Set();save();draw()};
+window.chgDl=async()=>{const ack=S.cfg.ack||{};await saveX('Stock-Differences-'+CHG.a+'-to-'+CHG.b+'.xlsx',[['Differences',[['Barcode','Item name','Design','Size','Issue','Expected / previous','Now','Difference (units)','Retail value','Checked']].concat(chgCalc(CHG.a,CHG.b).map(x=>[x.bc,x.nm,x.des,x.sz,x.issue,x.prev,x.now,x.diff,x.val,ack[x.k]?'Yes':'No']))]])};
+V.chg=()=>{const H=S.ohHist||[];if(H.length<2)return '<h2>Stock changes</h2><p class="note">Upload your OH file on two or more different days. Before each upload, set the OH file date in the Data tab. The dashboard then compares the earlier closing with the later opening and flags every change that was not a sale, purchase or transfer.</p>'+(H.length?'<p class="note">Saved so far: '+H.map(x=>x.d).join(', ')+'</p>':'');
+ const ds=H.map(x=>x.d);if(!ds.includes(CHG.a)||!ds.includes(CHG.b)||CHG.a>=CHG.b){CHG.a=ds[ds.length-2];CHG.b=ds[ds.length-1]}
+ const L=chgCalc(CHG.a,CHG.b),ack=S.cfg.ack||{},open=L.filter(x=>!ack[x.k]),shown=CHG.all?L:open,opt=v=>ds.map(d=>`<option ${d===v?'selected':''}>${d}</option>`).join(''),up=open.filter(x=>x.diff>0).reduce((s,x)=>s+x.diff,0),dn=open.filter(x=>x.diff<0).reduce((s,x)=>s+x.diff,0);
+ return `<h2>Stock changes</h2><div class="row"><span>Compare</span><select data-free onchange="CHG.a=this.value;draw()">${opt(CHG.a)}</select><span>with</span><select data-free onchange="CHG.b=this.value;draw()">${opt(CHG.b)}</select><label><input type="checkbox" data-free ${CHG.all?'checked':''} onchange="CHG.all=this.checked;draw()"> Also show rows already checked</label></div>
+ <div class="grid k"><div class="card kpi"><b>${open.length}</b><span>Differences to check</span></div><div class="card kpi"><b>+${f0(up)} / ${f0(dn)}</b><span>Units added / removed</span></div><div class="card kpi"><b>Rs ${f0(open.reduce((s,x)=>s+x.val,0))}</b><span>Net retail value</span></div><div class="card kpi"><b>${L.length-open.length}</b><span>Already checked</span></div></div>
+ <div class="row" style="margin-top:14px"><button class="btn" onclick="chgAll()">Select all</button><button class="btn" onclick="chgOk()">OK, mark selected as checked</button><button class="btn" data-free onclick="chgDl()">Download differences (Excel)</button></div>`+
+ card('Please check these differences',shown.length?table(['','Barcode','Item name','Size','Issue','Expected / previous','Now','Difference','Value'],shown.map(x=>[ack[x.k]?'\u2713':`<input type="checkbox" ${CHG.chk.has(x.k)?'checked':''} onchange="chgTog('${x.k}',this.checked)">`,x.bc,esc(x.nm||x.des),esc(x.sz),`<span class="tag ${x.diff<0?'bad':'warn'}">${esc(x.issue)}</span>`,x.prev,x.now,(x.diff>0?'+':'')+x.diff,f0(x.val)]),['','','','','','n','n','n','n']):'<p><span class="tag good">All clear</span> Nothing left to check.</p>')+'<p class="note" style="margin-top:10px">Opening should equal the earlier closing. If it does not, stock was changed outside sales, purchases and transfers (for example in the backend). The banner stays on Overview and Stock until you tick the rows and press OK.</p>'};
+const ovO5=V.ov;V.ov=()=>chgBanner()+ovO5();const stkO5=V.stk;V.stk=()=>chgBanner()+stkO5();
+const dat4=V.dat;V.dat=()=>dat4()+card('OH file date','<p class="note">Set the date of the OH file before you upload it. Each date is kept, so the dashboard can compare one day with the next.</p><div class="row" style="margin:0"><input type="date" value="'+(S.cfg.ohDate||today())+'" onchange="S.cfg.ohDate=this.value;save()"><span class="note" style="margin:0">Saved dates: '+((S.ohHist||[]).map(x=>x.d).join(', ')||'none')+'</span></div>');
+
+/* ---------- Online best sellers vs store ---------- */
+const WEBD='2026-12-05',WEB=[["Reese Pleated Black Long Dress", 11950], ["Eloise Teal Velvet Cutwork Shirt", 7950], ["Larissa Scalloped Contrast Flowy Long Dress", 9950], ["Imani Teal Velvet Embellised Shirt", 9950], ["Daysi Denim Button Down Panel Dress", 11950], ["Lucent Brown Velvet Cutwork Shirt", 7950], ["Rubin Black Leaf Pattern Dress", 9950], ["Mairi Brown Tulle Gathered Frill Shirt", 6950], ["Shannon Brown Velvet Panel Dress", 8950], ["Rhian Plum Velvet Embroidered Shirt", 8950], ["Romana Top Stitch Panel Dress", 8950], ["Frieda Wrap Stripe Shirt", 5950], ["Liana Rose Printed Pleat Dress", 9950], ["Vianne Navy Bow Shirt", 5950], ["Ines Smock Black Printed Dress", 8950], ["Alzea Blue Velvet Lace Shirt", 7950], ["Marcella Black Velvet Tulle Panel Dress", 12950], ["Zelena Brown Velvet Pleated Shirt", 6950], ["Stevie Brown Polka Pleat Dress", 8950], ["Harlyn Plum Lace Shirt", 6950], ["Amoret Espresso Velvet Long Dress", 9950], ["Eleanor Beige Knot Closure Shirt", 5950], ["Irelia Blue Long Floral Dress", 9950], ["Westra Olive Asymmetric Shirt", 6950], ["Marvin Denim Panel Long Dress", 11950], ["Rizina Navy Velvet Embellished Shirt", 9950], ["Biancha Earthy Wine Panel Dress", 8950], ["Fierro Maroon Chinese Knot Shirt", 5950], ["Zaurea Cream Floral Panel Dress", 6950], ["Azlyn Brown Asymmetric Pleated Shirt", 5950], ["Havanah Olive Zipper Panel Dress", 7950], ["Kristy Sage Cinched Crisscross Panel Shirt", 5950], ["Risa Black Embroidered Panel Dress", 9950], ["Layaa Beige Wrap Texture Shirt", 5950], ["Messina Flora Bloom Panel Lace Dress", 9950], ["Ricci Polka Brown Shirt", 5950], ["Baylor Knot Closure Stripe Shirt", 5950], ["Elisea Striped Straight Long Dress", 9950], ["Shawn Brown Velvet Long Dress", 8950], ["Sepia Olive Shirt", 5950], ["Wren Freeform Stripe Pleated Shirt", 5950], ["Belen Blue Textured Long Dress", 9950], ["Cinnelle Overlap Brown Shirt", 4950], ["Emilio Brown Embroidered Shirt", 6950], ["Milton lavender Stripes Asymmetric Shirt", 5950], ["Femmora White Embroidered Asymmetric Shirt", 6950], ["Dalary Denim Modest Skirt", 8950], ["Rosalind Rose Pink Embroidered Cutwork Shirt", 7950]];
+const nrm=s=>String(s||'').toLowerCase().replace(/\bv\d\b/g,' ').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim(),CUR={XS:2,S:4,M:5,L:5,XL:2,XXL:2};
+function onRows(){const by={},sold={};S.oh.forEach(r=>{const k=nrm(r.nm);(by[k]=by[k]||[]).push(r)});S.dsr.forEach(r=>{const k=nrm(r.nm);sold[k]=(sold[k]||0)+r.q});const names=Object.keys(by);
+ return WEB.map(([n,p])=>{const k=nrm(n),rows=by[k]||[],stock={},bcs={};rows.forEach(r=>{stock[r.sz]=(stock[r.sz]||0)+r.bal;bcs[r.sz]=r.bc});const tot=Object.values(stock).reduce((a,b)=>a+Math.max(0,b),0);let simil='';
+  if(!rows.length){const w=new Set(k.split(' '));let best=0;names.forEach(x=>{const v=new Set(x.split(' ')),j=[...w].filter(t=>v.has(t)).length/new Set([...w,...v]).size;if(j>best&&j>=.6){best=j;simil=by[x][0].nm}})}
+  const dem=[];let st='In store';
+  if(!rows.length){st=simil?'Similar item only':'Not in store';Object.keys(CUR).forEach(s=>dem.push([s,CUR[s],simil?'Only a similar item in store: check':'Not in store']))}
+  else{Object.keys(CUR).forEach(s=>{if((stock[s]||0)<=0)dem.push([s,CUR[s],tot<=0?'Out of stock':'Size missing'])});st=tot<=0?'Out of stock':dem.length?'Sizes missing':'In store'}
+  return {n,p,st,stock,tot,sold:sold[k]||0,dem,simil,bcs,des:rows[0]?rows[0].des:'',units:dem.reduce((a,x)=>a+x[1],0)}})}
+window.onDl=async()=>{const L=onRows(),H=['Item name','Website price','Status','Store stock','Sold in loaded DSR','Units to request'],D=[['Item name','Design','Size','Barcode (blank = new)','Store stock of size','Required qty','Website price','Reason']];
+ L.forEach(x=>x.dem.forEach(d=>D.push([x.n,x.des,d[0],x.bcs[d[0]]||'',x.stock[d[0]]||0,d[1],x.p,d[2]])));
+ await saveX('Online-vs-Store-Demand-'+today()+'.xlsx',[['Demand',[['SOWEARS F-10 - demand from website best sellers'],['Website list read on',WEBD],[]].concat(D)],['Website vs store',[H].concat(L.map(x=>[x.n,x.p,x.st,x.tot,x.sold,x.units]))]])};
+V.on=()=>{if(!S.oh.length)return '<h2>Online vs Store</h2><p class="note">Upload your OH stock file first.</p>';const L=onRows(),ord={'Not in store':0,'Out of stock':1,'Similar item only':2,'Sizes missing':3,'In store':4},c=s=>L.filter(x=>x.st===s).length;L.sort((a,b)=>ord[a.st]-ord[b.st]||b.sold-a.sold);
+ const tgc={'Not in store':'bad','Out of stock':'bad','Similar item only':'warn','Sizes missing':'warn','In store':'good'};
+ return `<h2>Website best sellers vs your store</h2><p class="note">Source: sowears.net Best Sellers, first page (${L.length} items), read on ${WEBD}. Items are matched to your OH file by item name. To refresh the website list, ask Claude.</p>
+ <div class="grid k"><div class="card kpi"><b>${c('Not in store')}</b><span>Not in store</span></div><div class="card kpi"><b>${c('Similar item only')}</b><span>Only a similar item (check)</span></div><div class="card kpi"><b>${c('Out of stock')}</b><span>Out of stock</span></div><div class="card kpi"><b>${c('Sizes missing')}</b><span>Some sizes missing</span></div><div class="card kpi"><b>${c('In store')}</b><span>Fully in store</span></div><div class="card kpi"><b>${f0(L.reduce((s,x)=>s+x.units,0))}</b><span>Units to request</span></div></div>
+ <div class="row" style="margin-top:14px"><button class="btn" data-free onclick="onDl()">Download demand (Excel)</button></div>`+
+ card('Website best sellers',table(['Item name','Web price','Status','Store stock by size','Sold (loaded DSR)','Units to request','Note'],L.map(x=>[esc(x.n),f0(x.p),tg(tgc[x.st],x.st),Object.keys(x.stock).filter(s=>x.stock[s]>0).sort(szS).map(s=>s+' '+x.stock[s]).join(' ')||'\u2014',x.sold,x.units||'\u2014',x.simil?'Store has: '+esc(x.simil):'']),['','n','','','n','n','']))+`<p class="note" style="margin-top:10px">Request size spread for a missing item: XS 2, S 4, M 5, L 5, XL 2, XXL 2 (20 units, like your usual runs). New items have no barcode yet, so the warehouse needs to supply it.</p>`};
+/* ---------- Overview, organised in sections ---------- */
+let SI=0;const SECC=['var(--acc)','var(--blu)','var(--vio)','var(--org)','var(--good)','var(--acc2)'],PAL=['t','b','v','o'],CP=['#0E7C86','#2F6FDE','#7A4FD1','#D9622B','#2E8B57','#E3A21A','#C8412B','#6B778C'];
+const secH=(t,d)=>`<div class="sec" style="margin:26px 0 10px;--sc:${SECC[SI++%SECC.length]}"><h2 style="margin:0;font-size:17px">${t}</h2><p class="note" style="margin:2px 0 0">${d}</p></div>`;
+function cmp(cur,prev,inv,lab){if(!prev||!isFinite(prev)||!isFinite(cur))return undefined;const p=(cur/prev-1)*100;if(Math.abs(p)<1)return{c:'a',n:'● about the same '+lab};const good=inv?p<0:p>0;return{c:good?'g':'r',n:(p>0?'▲ ':'▼ ')+Math.abs(p).toFixed(1)+'% '+lab}}
+const KP=a=>'<div class="grid k">'+a.map((x,i)=>{const o=x[2]||{},c=o.c||PAL[i%PAL.length];return `<div class="card kpi ${c}"><b>${x[1]}</b><span>${x[0]}</span>${o.n?`<em class="chip ${o.c||''}">${o.n}</em>`:''}</div>`}).join('')+'</div>';
+function tgtCard(sales,last,dim){const T=tgtM(),_r=T.co?(sales/T.co)/((last||1)/dim):0,tc=_r>=1?'var(--good)':_r>=.85?'var(--acc2)':'var(--bad)',tg=T.co?`<span class="tag ${_r>=1?'good':_r>=.85?'warn':'bad'}">${_r>=1?'On or ahead of pace':_r>=.85?'Slightly behind pace':'Behind pace'}</span> `:'';return card('Company target'+(per==='month'?' for '+mon:' (choose Month at the top to set it)'),`<div class="row"><input type="number" id="co" value="${T.co||''}" placeholder="Monthly target"><button class="btn" onclick="setCo()">Save</button></div>${T.co?`${prog(sales/T.co,tc)}<p class="note">${tg}Rs ${f0(sales)} of Rs ${f0(T.co)} (${pc(sales/T.co)}). Expected by day ${last}: Rs ${f0(T.co*last/dim)}. Month-end run rate: Rs ${f0(sales/(last||1)*dim)}.</p>`:'<p class="note">Enter this month\u2019s company target to see the pace.</p>'}`)}
+function fcBlock(){const F=fc();if(!F)return '';const T=tgtM(),proj=F.tot+F.rem,A=agg(mrows(),r=>r.sp).sort((a,b)=>b.v-a.v),act=A.filter(a=>!S.cfg.off[a.k]),av=act.reduce((s,a)=>s+a.v,0)||1,tf=k=>T.auto?(S.cfg.off[k]?0:(T.co||0)/(act.length||1)):(T.st[k]||0);
+ const kp=[['Projected month-end','Rs '+M(proj)],['Projected vs target',T.co?pc(proj/T.co):'set target',T.co?{c:proj>=T.co?'g':proj>=T.co*.9?'a':'r',n:proj>=T.co?'▲ on track':'▼ short by Rs '+M(T.co-proj)}:undefined],[F.remN?'Needed per day':'Days left',F.remN?(T.co?'Rs '+f0(Math.max(0,T.co-F.tot)/F.remN):'\u2014'):'Month complete',F.remN&&T.co?(nd=>({c:nd>F.avg*1.25?'r':nd>F.avg?'a':'g',n:'avg so far Rs '+f0(F.avg)}))(Math.max(0,T.co-F.tot)/F.remN):undefined],['Forecast '+F.nl,'Rs '+M(F.nxt)]];
+ return KP(kp)+`<div class="grid two" style="margin-top:14px">`+card('Staff: projected against target',table(['Staff','Sales so far','Projected','Target','Projected vs target','Remaining','Needed / day'],A.filter(a=>!S.cfg.off[a.k]&&!(S.cfg.hid||[]).includes(a.k)).map(a=>{const p=a.v+F.rem*a.v/av,t=tf(a.k);return [esc(a.k),f0(a.v),f0(p),t?f0(t):'\u2014',t?tg(p>=t?'good':'bad',pc(p/t)):'\u2014',t?f0(Math.max(0,t-a.v)):'\u2014',t?(F.remN?f0(Math.max(0,t-a.v)/F.remN):(a.v>=t?'Done':'Missed')):'\u2014']}),['','n','n','n','n','n','n']))+card('Average sales by weekday',table(['Weekday','Avg sales','Days counted'],F.wd.map(x=>[x[0],f0(x[1]),x[2]]),['','n','n']))+`</div><p class="note" style="margin-top:8px">Forecast = average sales of each weekday this month \u00d7 days left. Needed / day = remaining target \u00f7 days left. Set targets in the Staff tab.</p>`}
+function ovStats(R,dys){const bd={},vd={};let s=0,q=0,dc=0;R.forEach(r=>{s+=val(r);q+=r.q;dc+=Math.max(0,r.disc);if(!RB.has(r.b))(bd[r.d]=bd[r.d]||new Set()).add(r.b);vd[r.d]=(vd[r.d]||0)+val(r)});const b=new Set(R.filter(r=>!RB.has(r.b)).map(r=>r.b)).size;let ff=0,bb=0,vv=0;dys.forEach(d=>{const f=S.cfg.foot[d]||0;if(f){ff+=f;bb+=(bd[d]||new Set()).size;vv+=vd[d]||0}});return{s,q,b,dc,ff,bb,vv}}
+function prevMonth(last){if(per!=='month')return null;const y=+mon.slice(0,4),m=+mon.slice(5),pk=(m===1?y-1:y)+'-'+String(m===1?12:m-1).padStart(2,'0'),R=S.dsr.filter(r=>r.d.slice(0,7)===pk&&+r.d.slice(8,10)<=last);if(!R.length)return null;return ovStats(R,[...new Set(R.map(r=>r.d))])}
+function dailyCard(dd,T,dim){const tg=T.co?T.co/dim:0,avg=dd.reduce((a,d)=>a+d.v,0)/(dd.length||1),ref=tg||avg,h=170,mx=Math.max(...dd.map(d=>d.v),ref,1),w=Math.max(dd.length*22,300),cl=v=>v>=ref?'var(--good)':v>=ref*.8?'var(--acc2)':'var(--bad)';
+ const svg=`<div class="wrap"><svg viewBox="0 0 ${w} ${h+22}" width="${w}" height="${h+22}" role="img" aria-label="Daily sales">${dd.map((d,i)=>{const bh=d.v/mx*h;return `<rect x="${i*22+3}" y="${h-bh}" width="16" height="${bh}" rx="3" fill="${cl(d.v)}"><title>${d.k}: ${f0(d.v)}</title></rect><text x="${i*22+11}" y="${h+14}" font-size="9" text-anchor="middle" fill="var(--mut)">${d.k.slice(-2)}</text>`}).join('')}<line x1="0" x2="${w}" y1="${h-ref/mx*h}" y2="${h-ref/mx*h}" stroke="var(--ink)" stroke-opacity=".55" stroke-dasharray="4 3"/></svg></div>`;
+ return card('',svg+`<div class="legend"><span><i style="background:var(--good)"></i>At or above ${tg?'daily target':'average'} (Rs ${f0(ref)})</span><span><i style="background:var(--acc2)"></i>Within 20% below</span><span><i style="background:var(--bad)"></i>More than 20% below</span></div>`)}
+V.ov=()=>{const R=mrows(),sales=R.reduce((a,r)=>a+val(r),0),q=R.reduce((a,r)=>a+r.q,0),b=new Set(R.filter(r=>!RB.has(r.b)).map(r=>r.b)).size,dc=R.reduce((a,r)=>a+Math.max(0,r.disc),0),T=tgtM(),dy=days(),dim=new Date(+mon.slice(0,4),+mon.slice(5),0).getDate(),last=+(dy.slice(-1)[0]||'00').slice(-2),
+ dd=agg(R,r=>r.d).sort((a,b)=>a.k<b.k?-1:1),cats=agg(R,r=>r.cat).sort((a,b)=>b.v-a.v).slice(0,8),ct=cats.reduce((a,c)=>a+c.v,0)||1,F=S.cfg.foot,bd={},vd={};
+ R.forEach(r=>{if(!RB.has(r.b))(bd[r.d]=bd[r.d]||new Set()).add(r.b);vd[r.d]=(vd[r.d]||0)+val(r)});let ff=0,bb=0,vv=0;dy.forEach(d=>{const f=F[d]||0;if(f){ff+=f;bb+=(bd[d]||new Set()).size;vv+=vd[d]||0}});
+ const rs=retStats(),NBq=S.oh.filter(NB),P=prevMonth(last),lab='vs last month',pace=T.co?T.co*last/dim:0,pr=pace?sales/pace:0,
+ pcol=pr>=1?'g':pr>=.85?'a':'r',pn=pace?(pr>=1?'▲ ':'▼ ')+Math.abs((pr-1)*100).toFixed(1)+'% '+(pr>=1?'ahead of':'behind')+' target pace':'',
+ salesO=pace?{c:pcol,n:pn}:P?cmp(sales,P.s,0,'· last month Rs '+M(P.s)):undefined,
+ dr=sales?dc/sales:0,drP=P&&P.s?P.dc/P.s:0,dO=drP?Object.assign({},cmp(dr,drP,1,'· was '+pc(drP))):{},convP=P&&P.ff?P.bb/P.ff:0,spvP=P&&P.ff?P.vv/P.ff:0,
+ retR=sales?rs.rv/sales:0,rc=retR>.05?'r':retR>.02?'a':'g',rn=pc(retR)+' of sales';
+ if(dO&&dO.n)dO.n=pc(dr)+' of sales · '+dO.n;else dO.n=pc(dr)+' of sales';
+ return chgBanner()+`<div class="legend" style="margin:0 0 4px"><span><i style="background:var(--good)"></i>On track / better</span><span><i style="background:var(--acc2)"></i>Slightly behind / watch</span><span><i style="background:var(--bad)"></i>Behind / worse</span><span>Compared with target pace${P?' and the same days of last month (was = last month)':''}</span></div>`+secH('Sales summary','Sales, bills and discount for '+mon+'. Change the period in the top bar.')+KP([['Net sales','Rs '+M(sales),salesO],['Units sold',f0(q),P?cmp(q,P.q,0,'· was '+f0(P.q)):undefined],['Bills',f0(b),P?cmp(b,P.b,0,'· was '+f0(P.b)):undefined],['Avg bill','Rs '+f0(sales/(b||1)),P?cmp(sales/(b||1),P.s/(P.b||1),0,'· was Rs '+f0(P.s/(P.b||1))):undefined],['Units / bill',(q/(b||1)).toFixed(2),P?cmp(q/(b||1),P.q/(P.b||1),0,'· was '+(P.q/(P.b||1)).toFixed(2)):undefined],['Discount given','Rs '+M(dc),dO],['Target achieved',T.co?pc(sales/T.co):'set target',T.co?{c:pcol,n:'pace needs '+pc(last/dim)}:undefined]])+
+ secH('Footfall & conversion','People counted at the door and how many of them bought.')+(ff?KP([['Footfall',f0(ff),Object.assign({c:'b'},P&&P.ff?cmp(ff,P.ff,0,'· was '+f0(P.ff)):{})],['Conversion',pc(bb/ff),convP?cmp(bb/ff,convP,0,'· was '+pc(convP)):undefined],['Sales per visitor','Rs '+f0(vv/ff),spvP?cmp(vv/ff,spvP,0,'· was Rs '+f0(spvP)):undefined]]):'<p class="note">No footfall for this period. Add it in the KPIs tab.</p>')+
+ secH('Return invoices','Invoices that contain a return and total less than Rs '+f0(S.cfg.rt||1000)+'. They are not counted as bills.')+KP([['Return invoices',f0(rs.rc),{c:rc,n:rn}],['Return invoice value','Rs '+f0(rs.rv),{c:rc,n:retR>.05?'▼ high return rate':retR>.02?'● watch':'▲ low return rate'}]])+
+ (S.oh.length?secH('Inventory on hand','From your latest OH file. Open the Inventory tab for pullback, demand, sizes and stock changes.')+KP([['Remaining stock (units)',f0(NBq.reduce((a,r)=>a+r.bal,0))],['Remaining stock value','Rs '+M(NBq.reduce((a,r)=>a+r.bal*r.pr,0))],['Shopping bags & packaging (units)',f0(S.oh.filter(r=>!NB(r)).reduce((a,r)=>a+r.bal,0))]]):'')+
+ secH('Target & forecast','How far you are from the company target and where the month will end.')+tgtCard(sales,last,dim)+(fc()?'<div style="height:14px"></div>'+fcBlock():'')+
+ secH('Sales mix','Which categories sell, what is on hand by department, and full-price against discounted sales.')+`<div class="grid two">`+card('Sales by category',table(['Category','Sales','Share'],cats.map((c,i)=>[esc(c.k),f0(c.v),pc(c.v/ct)+`<div class="bar" style="margin-top:3px"><i style="width:${(c.v/ct*100).toFixed(1)}%;background:${CP[i%CP.length]}"></i></div>`]),['','n','n']))+`</div>`+invCard()+
+ secH('Last 7 days','The latest 7 days of data compared with the 7 days before.')+wkCard().replace('margin-top:14px','margin-top:0')+
+ secH('Daily sales','Each day coloured against '+(T.co?'the daily target':'the average day')+'.')+dailyCard(dd,T,dim)};
+
+/* ---------- Inventory hub ---------- */
+var INV='stock';const INVS=[['stock','Stock'],['pb','Pullback'],['sz','Sizes & Demand'],['chg','Stock Changes'],['on','Online vs Store']];
+function catStock(){const m={},sold={};mrows().forEach(r=>{if(isProd(r))sold[r.cat]=(sold[r.cat]||0)+r.q});S.oh.forEach(r=>{if(!NB(r))return;const o=m[r.cat]=m[r.cat]||[r.cat,0,0];o[1]+=r.bal;o[2]+=r.bal*r.pr});
+ return card('On hand by category (excluding bags and packaging)',table(['Category','Units on hand','Retail value','Sold in period','Sell-through'],Object.values(m).sort((a,b)=>b[2]-a[2]).map(x=>{const s=sold[x[0]]||0;return [esc(x[0]),f0(x[1]),f0(x[2]),f0(s),pc(s/((s+x[1])||1))]}),['','n','n','n','n']))}
+V.inv=()=>{const nav='<div class="sub">'+INVS.map(s=>`<button data-free class="${s[0]===INV?'on':''}" onclick="INV='${s[0]}';draw()">${s[1]}</button>`).join('')+'</div>';
+ const sb=`<div class="card" style="margin-bottom:14px"><div class="row" style="margin:0"><input id="iq" data-free type="search" autocomplete="off" placeholder="Search item name, barcode, design code, colour, size, category…" value="${esc(INVQ)}" oninput="invQ(this.value)" style="flex:1;min-width:240px;padding:9px 12px;font-size:15px"><label><input data-free type="checkbox" ${INVIN?'checked':''} onchange="invIn(this.checked)"> In stock only</label></div><p class="note" style="margin:8px 0 0">Type one or more words, for example <i>reese maroon xl</i> or a barcode.</p></div><div id="iqres">${invSearch()}</div>`;
+ return '<h2>Inventory</h2>'+sb+`<div id="invbody" style="${INVQ.trim()?'display:none':''}">`+'<p class="note">Stock first. Use the buttons to see what to pull back, what to order from the warehouse, size details, unexplained stock changes and website best sellers.</p>'+nav+(INV==='stock'?(S.oh.length?ohCheck()+'<div style="height:14px"></div>'+V.stk()+'<div style="margin-top:14px"></div>'+catStock():'<p class="note">Upload your OH stock file in the Data tab first.</p>'):V[INV]())+'</div>'};
+let INVQ='',INVIN=false,SOLDC=null;
+function invSold(){if(SOLDC&&SOLDC.n===S.dsr.length)return SOLDC.m;const m={};S.dsr.forEach(r=>{if(!isProd(r))return;const k=nbc(r.bc),o=m[k]=m[k]||{q:0,l:''};o.q+=r.q;if(!r.ret&&r.d>o.l)o.l=r.d});SOLDC={n:S.dsr.length,m};return m}
+function invSearch(){const t=INVQ.trim().toLowerCase().split(/\s+/).filter(Boolean);if(!t.length)return '';if(!S.oh.length)return '<p class="note">Upload your OH stock file in the Data tab first.</p>';
+ const sold=invSold(),MT=S.oh.filter(r=>{const h=(r.bc+' '+nz(nbc(r.bc))+' '+r.des+' '+r.nm+' '+r.col+' '+r.sz+' '+r.cat+' '+r.dep).toLowerCase(),w=new Set(h.split(/[^a-z0-9]+/));return t.every(x=>x.length<=2?w.has(x):h.includes(x))&&(!INVIN||r.bal>0)});
+ if(!MT.length)return card('Search results','<p class="note">Nothing matched. Try fewer words, or part of the barcode or design code.</p>');
+ const g={};MT.forEach(r=>{const k=r.des+'|'+r.nm,o=g[k]=g[k]||{des:r.des,nm:r.nm,cat:r.cat,sz:{},u:0,v:0,sold:0,last:''};if(r.bal)o.sz[r.sz]=(o.sz[r.sz]||0)+r.bal;o.u+=r.bal;o.v+=r.bal*r.pr;const x=sold[nbc(r.bc)];if(x){o.sold+=x.q;if(x.l>o.last)o.last=x.l}});
+ const G=Object.values(g).sort((a,b)=>b.v-a.v),tu=MT.reduce((a,r)=>a+r.bal,0),tv=MT.reduce((a,r)=>a+r.bal*r.pr,0),tag=n=>`<span class="tag ${n<=0?'bad':n<=2?'warn':'good'}">${f0(n)}</span>`;
+ return KP([['Barcodes found',f0(MT.length),{c:'t'}],['Designs',f0(G.length),{c:'b'}],['Units on hand',f0(tu),{c:'v'}],['Retail value','Rs '+M(tv),{c:'o'}]])+'<div style="height:14px"></div>'+
+ card('By design (what is left in each size)',table(['Design','Item','Category','Sizes in stock','Units','Retail value','Sold (DSR)','Last sale'],G.slice(0,60).map(o=>[esc(o.des),esc(o.nm),esc(o.cat),Object.keys(o.sz).sort(szS).map(z=>esc(z)+':'+o.sz[z]).join('  ')||'<span class="tag bad">none</span>',tag(o.u),f0(o.v),f0(o.sold),o.last||'—']),['','','','','n','n','n','n'])+(G.length>60?'<p class="note">Showing the first 60 designs. Add more words to narrow down.</p>':''))+
+ '<div style="height:14px"></div>'+card('Every barcode that matched',table(['Barcode','Design','Item','Colour','Size','On hand','Hold','Price','Value','Sold (DSR)','Last sale'],MT.slice(0,200).map(r=>{const x=sold[nbc(r.bc)]||{q:0,l:''};return [esc(r.bc),esc(r.des),esc(r.nm),esc(r.col),esc(r.sz),tag(r.bal),r.hold?f0(r.hold):'—',f0(r.pr),f0(r.bal*r.pr),f0(x.q),x.l||'—']}),['','','','','','n','n','n','n','n','n'])+(MT.length>200?'<p class="note">Showing the first 200 barcodes. Add more words to narrow down.</p>':''))}
+window.invQ=v=>{INVQ=v;const b=$('#invbody'),r=$('#iqres');if(r)r.innerHTML=invSearch();if(b)b.style.display=INVQ.trim()?'none':''};
+window.invIn=v=>{INVIN=v;invQ(INVQ)};
+const dat6=V.dat;V.dat=()=>dat6()+ohCheck();
+window.up=async(fn,el)=>{const fs=[...el.files];if(!fs.length)return;let m='';try{m=fn===loadDSR?await loadDSR(fs):(await Promise.all(fs.map(fn))).slice(-1)[0]}catch(e){m='Could not read file: '+e.message}
+ setMon();draw();$('#app').insertAdjacentHTML('afterbegin',`<p><span class="tag good">${esc(m)}</span></p>`)};
+function setMon(){const o=opts();if(!o.some(x=>x[0]===mon))mon=(o.slice(-1)[0]||[''])[0];$('#mon').innerHTML=o.map(x=>`<option value="${x[0]}" ${x[0]===mon?'selected':''}>${x[1]}</option>`).join('')}
+function draw(){if(typeof CAM!=='undefined'&&CAM&&(tab!=='lkp'||CAM.run))lkpStop();SI=0;RB=retBills();$('#nav').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?'on':''}"><span class="ic">${({ov:'📊',ins:'💡',top:'🏆',stf:'👥',inv:'📦',lkp:'📷',kpi:'🎯',aud:'✅',dsp:'🖼️',dat:'🗂️'})[t[0]]||'•'}</span>${t[1]}</button>`).join('');{const tt=document.getElementById('ttl');if(tt)tt.textContent=(TABS.find(x=>x[0]===tab)||[])[1]||''}
+ const need=!['dat','aud','dsp','lkp'].includes(tab)&&!S.dsr.length;let html;if(need)html='<div class="card"><h3>No sales data yet</h3><p>Open the Data tab and upload your DSR files.</p></div>';else try{html=V[tab]()}catch(e){console.error(e);html='<div class="card"><h3>This tab could not be drawn</h3><p class="note">'+esc(e&&e.message||e)+'</p></div>'}$('#app').innerHTML=html;lockUI();if(tab==='lkp'){const i=$('#lkq');i&&i.focus()}}
+let NAVT=0;$('#nav').addEventListener('pointerdown',e=>{const b=e.target.closest('button[data-t]');if(!b)return;NAVT=Date.now();tab=b.dataset.t;draw()});$('#nav').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b||Date.now()-NAVT<700)return;tab=b.dataset.t;draw()});
+$('#mon').onchange=e=>{mon=e.target.value;draw()};$('#pt').onchange=e=>{per=e.target.value;setMon();draw()};$('#gst').onchange=draw;
+if(S.dsr.length)tab='ov';setMon();draw();
+var OWN=false;let DB=null,SY={last:{}},Q=Promise.resolve(),tm=0;
+const badge=t=>{const e=$('#sy');if(e)e.textContent=t};
+const UPA=a=>{const c={};return a.map(x=>{const o=UP(x),b=o.u,n=c[b]=(c[b]||0)+1;if(n>1)o.u=b+'|#'+n;return o})};
+const PK=r=>[r.d,r.b,r.bc,r.des,r.nm,r.col,r.sz,r.cat,r.dep,r.q,r.net,r.ex,r.disc,r.sp,r.ret?1:0];
+const UP=a=>{const o={d:a[0],b:a[1],bc:a[2],des:a[3],nm:a[4],col:a[5],sz:a[6],cat:a[7],dep:a[8],q:a[9],net:a[10],ex:a[11],disc:a[12],sp:a[13],ret:!!a[14]};o.u=[o.b,o.bc,o.d,o.q,o.net].join('|');return o};
+const parts=()=>({dsr:S.dsr.map(PK),oh:S.oh,cfg:S.cfg,ohh:{h:S.ohHist||[],n:S.ohNames||{}}});
+async function put(k,s){const n=Math.ceil(s.length/1e5)||1;for(let i=0;i<n;i++)await DB.doc('sw_f10/'+k+'_'+i).set({s:s.slice(i*1e5,(i+1)*1e5)});await DB.doc('sw_f10/'+k).set({n,t:Date.now()})}
+async function pushAll(){for(const [k,v] of Object.entries(parts())){const s=JSON.stringify(v);if(SY.last[k]===s)continue;await put(k,s);SY.last[k]=s}}
+async function pull(k){const h=await DB.doc('sw_f10/'+k).get();if(!h.exists)return null;let s='';for(let i=0;i<h.data().n;i++)s+=(await DB.doc('sw_f10/'+k+'_'+i).get()).data().s;return s}
+function queueSync(){if(!DB||RO)return;badge('Saving…');clearTimeout(tm);tm=setTimeout(()=>{Q=Q.then(pushAll).then(()=>badge('Cloud synced ✓')).catch(e=>badge('Cloud save failed ('+(e&&e.code||'error')+'), kept on this device'))},1500)}
+async function initSync(){if(window.STAFF)return;try{DB=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),10000))])}catch(e){DB=null}
+ if(!DB){badge('Saved on this device only');return}try{const U=await claude.use('user');OWN=U?!!(await U.isOwner()):false}catch(e){OWN=false}badge('Loading…');
+ try{const R={};for(const k of ['dsr','oh','cfg','ohh']){const s=await pull(k);if(s!==null){R[k]=JSON.parse(s);SY.last[k]=s}}
+  if(R.cfg||R.dsr){if(R.dsr)S.dsr=UPA(R.dsr);if(R.oh){S.oh=R.oh;S.ohAll=null}if(R.cfg)S.cfg=Object.assign(S.cfg,R.cfg);if(R.ohh){S.ohHist=R.ohh.h;S.ohNames=R.ohh.n}try{localStorage.setItem('sw_f10',JSON.stringify(S))}catch(e){}if(S.dsr.length&&tab==='dat')tab='ov';setMon();draw();badge('Cloud synced ✓')}
+  else if(!RO){await pushAll();badge('Cloud synced ✓')}}catch(e){badge('Cloud unavailable, this device only');SY.bad=1}SY.ready=1}
+window.clearAll=async()=>{if(!(await ask('Type YES to clear everything, including the cloud copy',false)==='YES'))return;S={dsr:[],oh:[],cfg:{tgt:{},off:{},foot:{},ohFrom:'',ohTo:'',disp:[]}};try{localStorage.removeItem('sw_f10')}catch(e){}if(DB)try{await pushAll()}catch(e){}location.reload()};
+const dOld=V.dat;V.dat=()=>dOld()+card('Cloud sync','<p class="note">Your data is stored in the cloud copy of this page, so the same link shows the same data on your phone, laptop or shop PC once you are signed in to Claude. Edits by two people at the same time can overwrite each other (last save wins).</p><button class="btn" onclick="initSync()">Reload from cloud</button> <button class="btn" onclick="changePK()">Change passkey</button>');
+var RO;
+function lockUI(){const b=$('#ro');if(b)b.textContent=RO?(window.STAFF||DB&&SY.ready&&!OWN?'View only 🔒':'View only 🔒 tap to edit'):'Editing ✏️ tap to lock';
+ if(RO)document.querySelectorAll('#app input,#app select,#app .btn,#app .drop').forEach(e=>{if(/initSync/.test(e.getAttribute('onclick')||'')||e.hasAttribute('data-free'))return;if(e.classList.contains('drop'))e.style.display='none';else e.disabled=true})}
+const HX=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sw_f10|'+s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+function ask(t,pw){return new Promise(r=>{const m=$('#md'),i=$('#mi');$('#mt').textContent=t;i.type=pw?'password':'text';i.value='';m.style.display='flex';i.focus();const done=v=>{m.style.display='none';$('#mok').onclick=$('#mcx').onclick=i.onkeydown=null;r(v)};$('#mok').onclick=()=>done(i.value);$('#mcx').onclick=()=>done(null);i.onkeydown=e=>{if(e.key==='Enter')done(i.value)}})}
+window.toggleRO=async()=>{if(window.STAFF){badge('View-only copy. Ask the owner for the latest version.');return}if(!RO){RO=true;try{sessionStorage.removeItem('sw_f10_un')}catch(e){}await initSync();draw();return}
+ if(DB&&(!SY.ready||SY.bad)){badge('Cloud not ready, try again in a moment');return}
+ if(DB&&!OWN){badge('Only the owner can edit. You are viewing the latest data.');return}
+ if(DB&&OWN){RO=false;try{sessionStorage.setItem('sw_f10_un','1')}catch(e){}draw();badge('Editing unlocked');return}
+ const pk=S.cfg.pk,p=await ask(pk?'Enter passkey to edit':'Create a passkey (asked every time you edit)',true);if(!p)return;
+ if(pk&&await HX(p)!==pk){badge('Wrong passkey');return}
+ RO=false;try{sessionStorage.setItem('sw_f10_un','1')}catch(e){}if(!pk){S.cfg.pk=await HX(p);save()}draw();badge('Editing unlocked')};
+window.changePK=async()=>{const p=await ask('New passkey',true);if(!p)return;S.cfg.pk=await HX(p);save();badge('Passkey changed')};
+try{RO=sessionStorage.getItem('sw_f10_un')!=='1'}catch(e){RO=true}
+
+/* ---------- Scan / Lookup ---------- */
+var LKQ='',LKH=[],LKB=true,CAM={run:false},LKS=null;
+const lkn=x=>nz(nbc(x));
+function lkSold(){if(LKS&&LKS.n===S.dsr.length&&LKS.o===S.oh)return LKS.m;const m={};S.dsr.forEach(r=>{const k=lkn(r.bc),o=m[k]=m[k]||{q:0,l:'',p:0,nm:r.nm,des:r.des,sz:r.sz};if(r.ret){o.q+=r.q;return}o.q+=r.q;if(r.d>=o.l&&r.q>0){o.l=r.d;o.p=r.net/r.q}});LKS={n:S.dsr.length,o:S.oh,m};return m}
+function beep(ok){if(!LKB)return;try{const c=beep.c=beep.c||new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=ok?1000:220;o.type=ok?'sine':'square';g.gain.value=.08;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+(ok?.09:.25))}catch(e){}}
+function lkFind(k){return S.oh.filter(r=>lkn(r.bc)===k)}
+function lkText(q){const t=q.trim().toLowerCase().split(/\s+/).filter(Boolean);if(!t.length)return[];return S.oh.filter(r=>{const h=(r.bc+' '+r.des+' '+r.nm+' '+r.col+' '+r.sz+' '+r.cat).toLowerCase(),w=new Set(h.split(/[^a-z0-9]+/));return t.every(x=>x.length<=2?w.has(x):h.includes(x))})}
+const lkTag=(n)=>n<=0?['r','Out of stock']:n<=2?['a','Low stock']:['g','In stock'];
+function lkRes(){const raw=LKQ.trim();if(!raw)return `<p class="note">Scan a barcode or type it and press Enter. Leading zeros are removed automatically, so 000017228 and 17228 find the same item.</p>`;
+ if(!S.oh.length)return card('No stock loaded','<p class="note">Upload your OH stock file in the Data tab first.</p>');
+ const k=lkn(raw),rows=lkFind(k),sold=lkSold(),zn=raw!==k&&/^\d+$/.test(raw)?`<p class="note">Entered <b>${esc(raw)}</b> → searching <b>${esc(k)}</b> (zeros removed).</p>`:'';
+ if(!rows.length){const sd=sold[k],tm=/^\d+$/.test(raw)?[]:lkText(raw);
+  const list=tm.length?card('Items matching "'+esc(raw)+'" ('+tm.length+')',table(['Barcode','Design','Item','Colour','Size','On hand',''],tm.slice(0,15).map(r=>{const t=lkTag(r.bal);return [esc(r.bc),esc(r.des),esc(r.nm),esc(r.col),esc(r.sz),`<span class="tag ${t[0]==='r'?'bad':t[0]==='a'?'warn':'good'}">${f0(r.bal)}</span>`,`<button class="btn" data-free onclick="lkpGo('${esc(r.bc).replace(/'/g,'')}')">Open</button>`]}),['','','','','','n',''])+(tm.length>15?'<p class="note">Showing 15. Type more words to narrow down.</p>':'')):'';
+  return zn+`<div class="card kpi r" style="margin-bottom:14px"><b style="font-size:20px">${tm.length?'Not a barcode: showing name matches':'Barcode '+esc(k)+' not found in the loaded stock file'}</b>${sd?`<span>It appears in the sales data as <b>${esc(sd.nm)}</b> (${esc(sd.sz)}, design ${esc(sd.des)}), ${f0(sd.q)} sold, but it is not in the current OH file.</span>`:tm.length?'':`<span>Check the number, or upload the latest OH file.</span>`}</div>`+list}
+ const r0=rows[0],grp=S.oh.filter(r=>r.des===r0.des&&r.nm===r0.nm),tot=grp.reduce((a,r)=>a+r.bal,0),bal=rows.reduce((a,r)=>a+r.bal,0),hold=rows.reduce((a,r)=>a+r.hold,0),sd=sold[k],t=lkTag(bal),tt=lkTag(tot),
+ cols=new Set(grp.map(r=>String(r.col||''))).size>1,tc=n=>n<=0?'var(--bad)':n<=2?'var(--amb)':'var(--good)',
+ disc=sd&&sd.p&&r0.pr&&sd.p<r0.pr*.99?Math.round((1-sd.p/r0.pr)*100):0;
+ const tiles=grp.slice().sort((a,b)=>szS(a.sz,b.sz)||String(a.col).localeCompare(String(b.col))).map(r=>{const on=lkn(r.bc)===k;return `<button data-free class="szt ${on?'on':''}" style="--sc:${tc(r.bal)}" onclick="lkpGo('${esc(r.bc).replace(/'/g,'')}')">${on?'<i>ACTIVE</i>':''}<small>${esc(r.sz||'-')}${cols?' · '+esc(r.col):''}</small><b>${f0(r.bal)}</b><small>on hand</small></button>`}).join('');
+ return zn+`<div class="lkhero"><div class="row" style="justify-content:space-between;margin:0"><span class="tag good" style="font-family:monospace">BARCODE: ${esc(r0.bc)}</span><span style="opacity:.8">${esc([r0.dep,r0.cat].filter(Boolean).join(' • '))}</span></div><h2>${esc(r0.nm||'(no item name)')}</h2><div style="opacity:.9">Size: ${esc(r0.sz||'-')} | Colour: ${esc(r0.col||'-')} | Design No: ${esc(r0.des||'-')}</div></div>
+ <div style="height:14px"></div>`+KP([['Barcode on hand',f0(bal),{c:t[0],n:t[1]+(rows.length>1?' · '+rows.length+' rows':'')}],['Total item on hand (all sizes)',f0(tot),{c:tt[0],n:grp.length+' barcodes · '+new Set(grp.map(r=>r.sz)).size+' sizes'}],['Retail price','Rs '+f0(r0.pr),{c:'b',n:hold?'On hold: '+f0(hold):'Value on hand Rs '+f0(bal*r0.pr)}],['Last selling price',sd&&sd.p?'Rs '+f0(sd.p):'No sale yet',sd&&sd.p?(disc?{c:'a',n:'● '+disc+'% below retail'}:{c:'g',n:'▲ full price'}):{c:'v'}],['Sold (loaded sales)',sd?f0(sd.q):'0',{c:'o',n:sd&&sd.l?'last sale '+sd.l:'no sales in DSR'}]])+
+ `<div class="card" style="margin-top:14px"><h3>Size-wise on hand · ${grp.length} variant${grp.length>1?'s':''} · total ${f0(tot)}</h3><div class="row" style="gap:12px;margin:0">${tiles}</div><p class="note" style="margin:10px 0 0">Tap a size to open its barcode. <span style="color:var(--good)">●</span> 3 or more <span style="color:var(--amb)">●</span> 1 to 2 <span style="color:var(--bad)">●</span> none.</p></div>
+ <details style="margin-top:14px" class="card"><summary style="cursor:pointer;font-weight:700">View all ${grp.length} barcodes for “${esc(r0.nm)}”</summary><div style="margin-top:10px">${table(['Barcode','Size','Colour','On hand','Hold','Price','Value','Sold'],grp.map(r=>{const x=sold[lkn(r.bc)];return [esc(r.bc),esc(r.sz),esc(r.col),`<span class="tag ${r.bal<=0?'bad':r.bal<=2?'warn':'good'}">${f0(r.bal)}</span>`,r.hold?f0(r.hold):'—',f0(r.pr),f0(r.bal*r.pr),x?f0(x.q):'0']}),['','','','n','n','n','n','n'])}</div></details>`}
+function lkHist(){return LKH.length?LKH.map(h=>`<button class="btn" data-free style="background:${h.ok?'var(--acc)':'var(--bad)'};padding:4px 11px;font-size:12px" onclick="lkpGo('${h.k}')">${esc(h.k)}${h.nm?' · '+esc(h.nm.slice(0,22)):''}</button>`).join(' '):'<span class="note">Nothing scanned yet.</span>'}
+function lkRefresh(){const r=$('#lkres'),h=$('#lkhist');if(r)r.innerHTML=lkRes();if(h)h.innerHTML=lkHist()}
+window.lkpGo=(raw,scan)=>{raw=String(raw??'').trim();if(!raw)return;LKQ=/^\d+$/.test(raw)?lkn(raw):raw;const i=$('#lkq');if(i){i.value=LKQ;i.select()}
+ const k=lkn(raw),rows=S.oh.length?lkFind(k):[],ok=rows.length>0;if(/^[\dA-Za-z-]+$/.test(raw)){LKH=LKH.filter(h=>h.k!==k);LKH.unshift({k,ok,nm:ok?rows[0].nm:''});LKH=LKH.slice(0,12)}beep(ok||!/^\d+$/.test(raw));lkRefresh();if(!scan&&i)i.focus()};
+window.lkpClean=el=>{const v=el.value;if(/^0+[^0\s]/.test(v)||/^0+$/.test(v)&&v.length>1)el.value=v.replace(/^0+(?=.)/,'')};
+window.lkpKey=e=>{if(e.key==='Enter'){e.preventDefault();lkpGo(e.target.value)}};
+window.lkpClear=()=>{LKQ='';const i=$('#lkq');if(i){i.value='';i.focus()}lkRefresh()};
+function lkpCamUI(){const b=$('#lkcam'),v=$('#lkv');if(b)b.textContent=CAM.run?'■ Stop camera':'📷 Start camera';if(v)v.classList.toggle('on',!!CAM.run)}
+function lkpStop(){CAM.run=false;try{clearTimeout(CAM.t)}catch(e){}try{CAM.rd&&CAM.rd.reset()}catch(e){}CAM.rd=null;try{CAM.s&&CAM.s.getTracks().forEach(t=>t.stop())}catch(e){}CAM.s=null;const v=$('#lkv');if(v){try{v.srcObject=null}catch(e){}}lkpCamUI()}
+function lkpHit(code){const now=Date.now();if(code===CAM.last&&now-CAM.lt<2500)return;CAM.last=code;CAM.lt=now;lkpGo(code,1)}
+function loadZX(){return window.ZXing?Promise.resolve():new Promise((res,rej)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';e.onload=res;e.onerror=()=>rej(new Error('Camera scanner library could not load (needs internet once)'));document.head.appendChild(e)})}
+window.lkpCam=async()=>{if(CAM.run){lkpStop();return}const v=$('#lkv'),m=$('#lkmsg');if(m)m.textContent='';
+ try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('This browser blocks camera access for this page.');
+  if('BarcodeDetector' in window){let bd;try{bd=new BarcodeDetector({formats:['ean_13','ean_8','code_128','code_39','upc_a','upc_e','itf','codabar']})}catch(e){bd=new BarcodeDetector()}
+   CAM.s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=CAM.s;await v.play();CAM.run=true;lkpCamUI();
+   const loop=async()=>{if(!CAM.run)return;try{const r=await bd.detect(v);if(r.length)lkpHit(r[0].rawValue)}catch(e){}CAM.t=setTimeout(loop,180)};loop()}
+  else{await loadZX();CAM.rd=new ZXing.BrowserMultiFormatReader();CAM.run=true;v.classList.add('on');await CAM.rd.decodeFromVideoDevice(null,'lkv',(r)=>{if(r)lkpHit(r.getText())});lkpCamUI()}}
+ catch(e){lkpStop();if(m)m.textContent='Camera could not start: '+(e&&e.message||e)}};
+V.lkp=()=>{lkpStop();return `<h2>Scan / Lookup</h2><div class="card"><div class="row" style="margin:0 0 10px"><input id="lkq" data-free class="lkq" autocomplete="off" inputmode="text" placeholder="Scan or type barcode (or item name)…" value="${esc(LKQ)}" oninput="lkpClean(this)" onkeydown="lkpKey(event)"><button class="btn" data-free style="padding:12px 20px;font-size:15px" onclick="lkpGo($('#lkq').value)">Check stock</button><button class="btn" data-free style="background:var(--mut);padding:12px 14px" onclick="lkpClear()">Clear</button><button class="btn" id="lkcam" data-free style="background:var(--ink);padding:12px 16px" onclick="lkpCam()">📷 Start camera</button><label><input type="checkbox" data-free ${LKB?'checked':''} onchange="LKB=this.checked"> Beep</label></div><video id="lkv" playsinline muted></video><p id="lkmsg" class="note" style="color:var(--bad);margin:6px 0 0"></p><p class="note" style="margin:10px 0 6px">Recent scans (tap to reopen). Red = not found.</p><div id="lkhist" class="row" style="margin:0;gap:6px">${lkHist()}</div></div><div id="lkres" style="margin-top:14px">${lkRes()}</div>`};
+
+/* ---------- Staff copy (read-only file for phones) ---------- */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)},unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function cKey(code,salt,use){const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},k0,{name:'AES-GCM',length:256},false,[use])}
+async function encPack(txt,code){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await cKey(code,salt,'encrypt');return{s:b64(salt),i:b64(iv),c:b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(txt))))}}
+async function decPack(p,code){const k=await cKey(code,unb64(p.s),'decrypt');return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(p.i)},k,unb64(p.c)))}
+function staffInit(){const R=window.STAFF_DATA;S.dsr=UPA(R.dsr||[]);S.oh=R.oh||[];S.ohAll=null;if(R.cfg)S.cfg=Object.assign(S.cfg,R.cfg);if(R.ohh){S.ohHist=R.ohh.h;S.ohNames=R.ohh.n}RO=true;if(S.dsr.length&&tab==='dat')tab='ov';setMon();badge('View only · updated '+(window.STAFF_DATE||''))}
+window.mkStaff=async()=>{if(window.STAFF)return;if(!S.dsr.length&&!S.oh.length){badge('Load your data first');return}
+ const code=await ask('Access code for staff (leave empty for no code)',false);if(code===null)return;
+ const R=parts();R.cfg=Object.assign({},R.cfg);delete R.cfg.pk;const js=JSON.stringify(R);let inj;
+ if(code){if(!(window.crypto&&crypto.subtle)){badge('Locking is not available in this browser');return}inj='window.STAFF_ENC='+JSON.stringify(await encPack(js,code))+';'}
+ else inj='window.STAFF_DATA='+js.replace(/</g,'\\u003c')+';';
+ inj+='window.STAFF=1;window.STAFF_DATE='+JSON.stringify(new Date().toLocaleString())+';';
+ const i=SRC.indexOf('<script>\nconst SRC='),html=SRC.slice(0,i)+'<script>'+inj+'<\/script>\n'+SRC.slice(i);
+ await saveBlob('index.html',new Blob([html],{type:'text/html'}));badge('Staff copy created'+(code?' (locked with your code)':' (no code)'))};
+(async()=>{if(!window.STAFF)return;if(window.STAFF_ENC){for(;;){const c=await ask('Enter access code',true);if(c===null)return;try{window.STAFF_DATA=JSON.parse(await decPack(window.STAFF_ENC,c));break}catch(e){badge('Wrong code, try again')}}}
+ if(window.STAFF_DATA){staffInit();draw()}})();
+const dStaff=V.dat;V.dat=()=>window.STAFF?dStaff():dStaff()+card('Staff copy for phones','<p class="note">Creates one file (index.html) with your latest data inside. Staff open it on their phone: they can search, scan and see all results, but cannot change anything. You can lock it with an access code. When your data changes, create a new copy and send it again.</p><button class="btn" onclick="mkStaff()">⬇ Create staff copy</button>');
+
+/* ---------- Staff scanner (mobile, Scan / Lookup only) ---------- */
+async function fetchOnlineSW(cb){const out=[];for(let pg=1;pg<=15;pg++){const r=await fetch('https://sowears.net/products.json?limit=250&page='+pg);if(!r.ok)throw new Error('Website answered '+r.status);const j=await r.json(),ps=j.products||[];if(!ps.length)break;
+  ps.forEach(p=>{if(!p.title)return;const vs=p.variants||[],av=vs.filter(v=>v.available),use=av.length?av:vs;let best=null;use.forEach(v=>{if(!best||+v.price<+best.price)best=v});const pr=best?+best.price:0,pm=use.reduce((m,v)=>Math.max(m,+v.price||0),0),cp=best&&+best.compare_at_price>pr?+best.compare_at_price:0,multi=vs.length>1||(vs[0]&&vs[0].title&&vs[0].title!=='Default Title');
+   out.push([p.title,Math.round(pr),Math.round(pm),Math.round(cp),multi?vs.map(v=>String(v.option1||v.title).replace(/[:,]/g,'')+':'+(v.available?1:0)).join(','):'',p.handle||'',((p.images&&p.images[0]&&p.images[0].src)||'').split('?')[0]])});
+  if(cb)cb(out.length);if(ps.length<250)break}return out}
+window.mkLK=async()=>{if(window.STAFF)return;if(!S.oh.length){badge('Load your OH stock file first');return}
+ const code=await ask('Access code for the staff scanner (leave empty for no code)',false);if(code===null)return;
+ const hd=(S.ohHist||[]).map(x=>x.d).filter(Boolean).sort().pop(),asof=hd||S.cfg.ohDate||today();
+ const D={asof,gen:new Date().toLocaleString(),rows:S.oh.map(r=>[r.bc,r.des,r.nm,r.col,r.sz,r.cat,r.dep,r.bal,r.hold,r.pr])};
+ let onN=0;badge('Reading online prices from sowears.net…');try{const items=await fetchOnlineSW(n=>badge('Reading online prices… '+n));if(items.length){D.on={asof:today(),items};onN=items.length}}catch(e){}
+ const js=JSON.stringify(D);let inj;
+ if(code){if(!(window.crypto&&crypto.subtle)){badge('Locking is not available in this browser');return}inj='window.LK_ENC='+JSON.stringify(await encPack(js,code))+';'}
+ else inj='window.LK_DATA='+js.replace(/</g,'\\u003c')+';';
+ const tpl=document.getElementById('stpl').textContent.split('<\\/script').join('</script'),html=tpl.replace('/*LKDATA*/',()=>inj);
+ await saveBlob('SOWEARS F-10 Staff Scanner.html',new Blob([html],{type:'text/html'}));badge('Staff scanner created'+(code?' (locked)':'')+(onN?' with '+onN+' online prices':'. Online prices could not be read now; staff can load them on the phone'))};
+const lkCard=()=>card('Staff scanner for phones','<p class="note">Creates one small file, <b>SOWEARS F-10 Staff Scanner.html</b>, with your latest OH stock inside. It has only Scan / Lookup: staff scan a barcode with the phone camera (or type it) and see stock, size-wise quantities and price. It shows no sales and no stock value. Create a new file whenever you upload a new OH stock file, then send it to staff again.</p><button class="btn" data-free onclick="mkLK()">⬇ Create staff scanner</button>');
+const lkp9=V.lkp;V.lkp=()=>window.STAFF?lkp9():lkp9()+'<div style="height:14px"></div>'+lkCard();
+const dLK=V.dat;V.dat=()=>window.STAFF?dLK():dLK()+lkCard();
+draw();initSync();
+</script></body></html>
